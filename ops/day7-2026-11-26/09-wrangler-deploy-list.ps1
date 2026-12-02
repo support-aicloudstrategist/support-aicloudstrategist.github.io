@@ -5,7 +5,7 @@ $out = & npx wrangler pages deployment list --project-name=aicloudstrategist-sit
 $text = ($out | Out-String)
 Write-Host $text
 
-$expected = @('18b99e2', '92a38cd', '5c55ee1')
+$expected = @('05a20a8', '19e790b', '07ac492', '18b99e2')
 $found = $false
 foreach ($sha in $expected) {
   if ($text -match [regex]::Escape($sha)) {
@@ -15,7 +15,7 @@ foreach ($sha in $expected) {
   }
 }
 if (-not $found) {
-  Write-Host "WARN neither 92a38cd nor 5c55ee1 seen in first page of deployment list"
+  Write-Host "WARN expected deploy SHAs not seen in first page of deployment list"
 }
 
 if ($text -match 'Production') {
