@@ -37,11 +37,14 @@
 
 - Why overview: https://aicloudstrategist.com/why/
 - Resources index: https://aicloudstrategist.com/resources/
+- AI cost governance diagnostic: https://aicloudstrategist.com/resources/ai-cost-governance-diagnostic/
+- Cost governance before you cut: https://aicloudstrategist.com/resources/cloud-ai-cost-governance-before-you-cut/
 - Cloud cost ownership: https://aicloudstrategist.com/resources/what-is-cloud-cost-ownership/
 - Fixed-fee vs savings-share: https://aicloudstrategist.com/resources/why-fixed-fee-diagnostics-beat-savings-share/
 - How to read a cloud bill: https://aicloudstrategist.com/resources/how-to-read-a-cloud-bill/
 - GPU & LLM inference governance: https://aicloudstrategist.com/resources/gpu-and-llm-inference-cost-governance/
 - AI agent & automation cost checklist: https://aicloudstrategist.com/resources/ai-agent-and-cloud-automation-cost-checklist/
+- Sample diagnostic deliverable: https://aicloudstrategist.com/resources/sample-diagnostic-deliverable/
 
 ## 4. Strict boundaries (must not invent)
 

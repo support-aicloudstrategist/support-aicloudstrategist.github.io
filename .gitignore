@@ -7,3 +7,10 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .wrangler/
+
+# Local PDF build tooling (keep package.json; never commit node_modules)
+scripts/pdf-tools/node_modules/
+
+# Local PDF debug / backup artifacts
+downloads/.prestrip-debug.pdf
+*.mjs.bak

@@ -109,8 +109,8 @@
 /llm-cost-optimization/ /services/ 301
 
 # Legacy evidence URLs → live resources or services.
-/resources/ai-tool-pilot-brief /resources/#ai-tool-pilot-brief 301
-/resources/ai-tool-pilot-brief/ /resources/#ai-tool-pilot-brief 301
+/resources/ai-tool-pilot-brief /resources/ 301
+/resources/ai-tool-pilot-brief/ /resources/ 301
 /resources/cloud-ai-economics-decision-pack /resources/ 301
 /resources/cloud-ai-economics-decision-pack/ /resources/ 301
 /resources/ai-cost-savings-claim-boundary-worksheet /resources/ 301
@@ -267,3 +267,54 @@
 /payments.html /request-fit-review/ 301
 /demos/clinic-growthos-dashboard /services/ 301
 /demos/clinic-growthos-dashboard/ /services/ 301
+
+# Day7 2026-11-26: retire off-offer clinic/geo/WhatsApp/automation/publications lanes
+/resources/cloud-cost-owner-path /resources/ai-cost-governance-diagnostic/ 301
+/resources/cloud-cost-owner-path/ /resources/ai-cost-governance-diagnostic/ 301
+/resources/customer-problem-search /resources/ 301
+/resources/customer-problem-search/ /resources/ 301
+/resources/customer-problem-search/aws-cloud-bill-too-high /resources/how-to-read-a-cloud-bill/ 301
+/resources/customer-problem-search/aws-cloud-bill-too-high/ /resources/how-to-read-a-cloud-bill/ 301
+/resources/brand-trust-monitoring / 301
+/resources/brand-trust-monitoring/ / 301
+/resources/ai-automation-vs-msp-vs-in-house /resources/ 301
+/resources/ai-automation-vs-msp-vs-in-house/ /resources/ 301
+/resources/ai-workflow-auto-act-or-ask-first /resources/ 301
+/resources/ai-workflow-auto-act-or-ask-first/ /resources/ 301
+/resources/whatsapp-lead-follow-up-owner-path / 301
+/resources/whatsapp-lead-follow-up-owner-path/ / 301
+/resources/global-whatsapp-lead-follow-up-vs-crm-automation-comparison / 301
+/resources/global-whatsapp-lead-follow-up-vs-crm-automation-comparison/ / 301
+/resources/small-business-ai-automation-owner-path / 301
+/resources/small-business-ai-automation-owner-path/ / 301
+/resources/manual-work-automation-owner-path / 301
+/resources/manual-work-automation-owner-path/ / 301
+/resources/manual-data-entry-owner-path / 301
+/resources/manual-data-entry-owner-path/ / 301
+/resources/saas-exit-readiness-owner-path / 301
+/resources/saas-exit-readiness-owner-path/ / 301
+/resources/australia-nz-clinic-patient-growthos-readiness-checklist / 301
+/resources/australia-nz-clinic-patient-growthos-readiness-checklist/ / 301
+/resources/europe-healthtech-ai-trust-finops-readiness-map / 301
+/resources/europe-healthtech-ai-trust-finops-readiness-map/ / 301
+/resources/europe-healthtech-procurement-response-readiness-checklist / 301
+/resources/europe-healthtech-procurement-response-readiness-checklist/ / 301
+/resources/india-healthcare-dpdp-patient-growthos-owner-path / 301
+/resources/india-healthcare-dpdp-patient-growthos-owner-path/ / 301
+/resources/uae-healthcare-ai-pilot-readiness-owner-path / 301
+/resources/uae-healthcare-ai-pilot-readiness-owner-path/ / 301
+/resources/middle-east-healthcare-growthos-cloud-trust-readiness-map / 301
+/resources/middle-east-healthcare-growthos-cloud-trust-readiness-map/ / 301
+/resources/middle-east-healthcare-vendor-evidence-checklist / 301
+/resources/middle-east-healthcare-vendor-evidence-checklist/ / 301
+/resources/north-america-healthtech-ai-trust-finops-submission-gate / 301
+/resources/north-america-healthtech-ai-trust-finops-submission-gate/ / 301
+/resources/singapore-clinic-pdpa-cloud-trust-finops-intake / 301
+/resources/singapore-clinic-pdpa-cloud-trust-finops-intake/ / 301
+/resources/missed-patient-calls-owner-path / 301
+/resources/missed-patient-calls-owner-path/ / 301
+/resources/ivf-clinic-lead-leakage-owner-map / 301
+/resources/ivf-clinic-lead-leakage-owner-map/ / 301
+/publications /resources/ 301
+/publications/ /resources/ 301
+/publications/* /resources/ 301

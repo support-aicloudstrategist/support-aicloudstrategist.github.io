@@ -1,0 +1,2132 @@
+[
+    {
+        "path":  "/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/40e44a58612d3ad782ec35d292fa20ce.txt",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/about.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/about/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/advisory.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/advisory/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/ai-automation-agency/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/ai-automation-agency-/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/ai-cloud-cost-efficiency/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/ai-cloud-cost-review/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/ai-creative-studio/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/ai-infrastructure-cost/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/analytics/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "private"
+    },
+    {
+        "path":  "/api/contact/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "private"
+    },
+    {
+        "path":  "/audit.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/audit/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/aws-cost-optimization/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/azure-cost-optimization/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/book.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/book/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/case-studies/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/client-desk.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/client-desk/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/cloud-ai-cost-governance-diagnostic/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-anomaly-detection/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-bill-shock/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-chargeback/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-cost/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-cost-allocation/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-cost-audit/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-cost-governance/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-cost-monitoring/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-cost-optimization/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-financial-management/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-overspending/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-rightsizing/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-showback/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-spend-analysis/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-tagging-strategy/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-tco/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-trust-finops/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cloud-waste-reduction/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/company/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/company-details/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/contact.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/contact/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/container-cost-optimization/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/cut-azure-spend/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/data-handling/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/demos/clinic-growthos-dashboard/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-breach-readiness-checklist.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-breach-readiness-checklist/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-compliance-checklist-india.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-compliance-checklist-india/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-compliance-consultant-india.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-compliance-consultant-india/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-compliance-for-d2c-brands.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-compliance-for-d2c-brands/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-compliance-for-saas-india.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-compliance-for-saas-india/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-consent-flow-checklist.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-consent-flow-checklist/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-readiness-assessment.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-readiness-assessment/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-vendor-register-template.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-vendor-register-template/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-website-compliance-sprint.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/dpdp-website-compliance-sprint/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/factory-website-development-india.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/factory-website-development-india/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/finops/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/finops-consulting/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/free-business-review.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/free-business-review/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/gcp-cost-optimization/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/gcp-cost-savings/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/gpu-ai-cost-optimization/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/growth-control-os/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/guarantee.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/guarantee/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/healthcare-enquiry-leakage-scorecard/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/hi/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/hi/cloud-cost-optimization/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/how-we-work/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/index.html",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/industries.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/industries/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/kubernetes-cost-optimization/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/lead-follow-up-checklist-india.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/lead-follow-up-checklist-india/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/lead-leakage-calculator.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/lead-leakage-calculator/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/llm-cost-optimization/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/local.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/local/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/local-business-website-india.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/local-business-website-india/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/multi-cloud-cost-management/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/operations-automation-sprint.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/operations-automation-sprint/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/payments.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/payments/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/policykart.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/policykart/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/portfolio/cloud-ai-economics-sample/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/pricing.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/pricing/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/privacy",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/privacy.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/products.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/products/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/publications/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-07-10/cloud-trust-finops-operating-model.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-07-12/cloud-spend-trust-dashboard.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-07-13/cloud-cost-surprise-radar.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-09-07/cloud-bill-owner-triage.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-09-08/ai-agent-cost-spike-triage.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-09-21/cloud-cost-alert-triage-board.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-19/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-19/aws-bill-owner-action-path.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-19/clinic-missed-calls-owner-callback-path.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-20/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-20/ai-automation-small-business-owner-checklist.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-20/cloud-cost-out-of-control-owner-path.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-20/europe-healthtech-procurement-evidence-map.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-20/manual-work-automation-readiness-map.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-20/manual-work-automation-readiness-map-live.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-21/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-21/ai-tool-pilot-brief.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-21/ai-workflow-auto-act-or-ask-first.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-21/clinic-missed-call-owner-board.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-23/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-23/ai-tool-access-review.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-24/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-24/ai-output-verification-loop.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-24/saas-exit-readiness-checks.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-25/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-25/recurring-report-automation-handoff.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/publications/2026-11-25/recurring-report-automation-handoff/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/reduce-aws-bill/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/reduce-cloud-spend/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/request-fit-review/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/resources.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/resources/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/resources/ai-agent-and-cloud-automation-cost-checklist/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/resources/ai-automation-vs-msp-vs-in-house/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/ai-cost-governance-diagnostic/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/resources/ai-cost-savings-claim-boundary-worksheet/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/resources/ai-tool-pilot-brief/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/ai-workflow-auto-act-or-ask-first/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/australia-nz-clinic-patient-growthos-readiness-checklist/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/brand-trust-monitoring/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/cloud-ai-cost-governance-before-you-cut/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/resources/cloud-ai-economics-decision-pack/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/resources/cloud-cost-owner-path/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/customer-problem-search/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/resources/customer-problem-search/aws-cloud-bill-too-high/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/resources/dpdp-compliance-checklist-dental-clinics-india/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/europe-healthtech-ai-trust-finops-readiness-map/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/europe-healthtech-procurement-response-readiness-checklist/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/europe-saas-ai-finops-vs-cloud-cost-tools-comparison/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/resources/global-ai-agent-cost-overrun-owner-evidence-checklist/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/resources/global-b2b-saas-trial-to-paid-conversion-follow-up-evidence-checklist/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/resources/global-enterprise-ai-cost-anomaly-approval-runbook/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/resources/global-whatsapp-lead-follow-up-vs-crm-automation-comparison/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/global-whatsapp-lead-follow-up-vs-crm-automation-comparison/whatsapp-enquiries-not-converting-owner-checklist.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "N",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/gpu-and-llm-inference-cost-governance/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/resources/how-to-read-a-cloud-bill/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/resources/india-coaching-centre-admission-follow-up-checklist/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/india-healthcare-dpdp-patient-growthos-owner-path/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/italy-whatsapp-crm-ai-automation-diagnostic-package/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/ivf-clinic-lead-leakage-owner-map/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/kubernetes-namespace-cost-owner-dashboard-demo/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/resources/manual-data-entry-owner-path/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/manual-work-automation-owner-path/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/middle-east-healthcare-growthos-cloud-trust-readiness-map/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/middle-east-healthcare-vendor-evidence-checklist/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/missed-patient-calls-owner-path/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/north-america-healthtech-ai-trust-finops-submission-gate/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/saas-exit-readiness-owner-path/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/sample-diagnostic-deliverable/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/resources/singapore-clinic-pdpa-cloud-trust-finops-intake/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/small-business-ai-automation-owner-path/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/uae-healthcare-ai-pilot-readiness-owner-path/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/what-is-cloud-cost-ownership/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/resources/whatsapp-lead-follow-up-owner-path/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "Y",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/resources/why-fixed-fee-diagnostics-beat-savings-share/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/scope-and-limits/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/serverless-cost-optimization/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/services/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/services/cloud-ai-economics/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/services/cloud-finops/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/services/production-ai-readiness/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/small-business-automation-india.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/small-business-automation-india/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/smb-website-checklist-india.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/smb-website-checklist-india/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/terms",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/terms.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/trust-data-handling/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "keep"
+    },
+    {
+        "path":  "/webinars/dpdp-for-clinics-2026/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/website-lead-capture-sprint.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/website-lead-capture-sprint/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/whatsapp-lead-management-india.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/whatsapp-lead-management-india/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/whatsapp-link-generator.html",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/whatsapp-link-generator/",
+        "on_disk":  "N",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "N",
+        "in_static_sitemap":  "N",
+        "in_indexable_routes":  "N",
+        "proposed_disposition":  "retire"
+    },
+    {
+        "path":  "/why/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/why/engineering/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/why/finance/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/why/minimize-waste/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/why/operations/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    },
+    {
+        "path":  "/why/reduce-risk/",
+        "on_disk":  "Y",
+        "git_deleted_working_tree":  "N",
+        "in_middleware_allowlist":  "Y",
+        "in_sitemapEntries":  "Y",
+        "in_static_sitemap":  "Y",
+        "in_indexable_routes":  "Y",
+        "proposed_disposition":  "core"
+    }
+]

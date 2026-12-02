@@ -1,0 +1,27 @@
+{
+  "total": 224,
+  "core": 26,
+  "keep": 1,
+  "keep_including_core": 27,
+  "retire": 185,
+  "redirect_only": 10,
+  "private": 2,
+  "on_disk": 28,
+  "deleted_pages": 51,
+  "allowlist": 27,
+  "sitemapEntries": 26,
+  "static_sitemap": 26,
+  "indexable_routes": 26,
+  "files": [
+    "ops/day7-2026-11-26/01-url-inventory.md",
+    "ops/day7-2026-11-26/02-route-drift.md",
+    "ops/day7-2026-11-26/03-keep-retire-proposal.md"
+  ],
+  "top_drift": [
+    "51 deleted content paths need redirect confirmation",
+    "llms.txt missing home/resources/company/privacy/terms/why/*",
+    "/analytics/ and /api/contact/ private on disk",
+    "verification token in allowlist only",
+    "trailing-slash bare-path convention in middleware vs sitemaps"
+  ]
+}

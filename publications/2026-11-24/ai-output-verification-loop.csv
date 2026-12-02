@@ -1,7 +1,0 @@
-step,check,record
-1,Define the task,Decision and intended audience
-2,Trace the sources,Facts sources assumptions and unsupported claims
-3,Recompute the numbers,Dates units and totals independently checked
-4,Test constraints,Scope permissions privacy data boundaries and reversibility
-5,Review risk,Human reviewer and explicit hold rule
-6,Record the decision,Evidence reviewer decision and next check

@@ -1,6 +1,6 @@
 # Day 2 — Content/SEO asset advanced
 Asset: Keyword page outline — **cloud cost ownership** / **AI cost governance diagnostic**  
-Status: Outline complete (ready for Day 5+ draft/publish). Builds on live note: `/resources/cloud-ai-cost-governance-before-you-cut/`
+Status: Outline complete; HTML live; **SEO restart 2026-12-02** applied schema/on-page refresh (see `ops/day7-2026-11-26/13-seo-audit-restart.md` + `seo/day2-keyword-cluster.md`). Builds on: `/resources/cloud-ai-cost-governance-before-you-cut/`
 
 ## Target keywords (primary → secondary)
 1. cloud cost ownership  
