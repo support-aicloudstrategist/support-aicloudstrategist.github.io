@@ -36,6 +36,11 @@
 ## 3. Buyer education (`/why/` and `/resources/`)
 
 - Why overview: https://aicloudstrategist.com/why/
+- For finance: https://aicloudstrategist.com/why/finance/ — defend cloud and AI spend with ownership and evidence
+- For engineering: https://aicloudstrategist.com/why/engineering/ — act only where the cost signal and rollback path hold
+- For operations: https://aicloudstrategist.com/why/operations/ — turn recurring cost questions into owned next steps
+- Minimize waste: https://aicloudstrategist.com/why/minimize-waste/ — prioritize idle, duplicate, and unowned spend before capacity cuts
+- Reduce risk: https://aicloudstrategist.com/why/reduce-risk/ — use Act / Investigate / Hold gates before production changes
 - Resources index: https://aicloudstrategist.com/resources/
 - AI cost governance diagnostic: https://aicloudstrategist.com/resources/ai-cost-governance-diagnostic/
 - Cost governance before you cut: https://aicloudstrategist.com/resources/cloud-ai-cost-governance-before-you-cut/
