@@ -440,6 +440,9 @@ const sitemapEntries: Array<{ loc: string; lastmod: string }> = [
   { loc: "/resources/sample-diagnostic-deliverable/", lastmod: "2026-12-02" },
   { loc: "/resources/gpu-and-llm-inference-cost-governance/", lastmod: "2026-12-02" },
   { loc: "/resources/ai-agent-and-cloud-automation-cost-checklist/", lastmod: "2026-12-02" },
+  { loc: "/resources/ai-automation-for-small-business-owner-path/", lastmod: "2026-12-06" },
+  { loc: "/resources/ai-automation-tool-comparison-owner-path/", lastmod: "2026-12-06" },
+  { loc: "/resources/europe-healthtech-ai-trust-finops-consideration-map/", lastmod: "2026-12-06" },
   { loc: "/about/", lastmod: "2026-12-02" },
   { loc: "/how-we-work/", lastmod: "2026-12-02" },
   { loc: "/data-handling/", lastmod: "2026-12-02" },
@@ -447,6 +450,17 @@ const sitemapEntries: Array<{ loc: string; lastmod: string }> = [
   { loc: "/company/", lastmod: "2026-12-02" },
   { loc: "/privacy", lastmod: "2026-11-19" },
   { loc: "/terms", lastmod: "2026-11-19" },
+  { loc: "/publications/2026-11-25/recurring-report-automation-handoff.html", lastmod: "2026-11-25" },
+  { loc: "/publications/2026-11-25/recurring-report-automation-handoff.png", lastmod: "2026-11-25" },
+  { loc: "/publications/2026-11-25/recurring-report-automation-handoff.svg", lastmod: "2026-11-25" },
+  { loc: "/publications/2026-11-25/recurring-report-automation-handoff.csv", lastmod: "2026-11-25" },
+  { loc: "/publications/2026-11-25/recurring-report-automation-handoff-answer-card.json", lastmod: "2026-11-25" },
+  { loc: "/publications/2026-12-06/ai-workflow-exception-register.html", lastmod: "2026-12-06" },
+  { loc: "/publications/2026-12-06/ai-workflow-exception-register.png", lastmod: "2026-12-06" },
+  { loc: "/publications/2026-12-06/ai-workflow-exception-register.svg", lastmod: "2026-12-06" },
+  { loc: "/publications/2026-12-06/ai-workflow-exception-register.csv", lastmod: "2026-12-06" },
+  { loc: "/publications/2026-12-06/ai-workflow-exception-register-answer-card.json", lastmod: "2026-12-06" },
+  { loc: "/publications/2026-12-06/ai-workflow-exception-register-proof-boundary.json", lastmod: "2026-12-06" },
 ];
 
 function buildSitemapXml(origin: string): string {
