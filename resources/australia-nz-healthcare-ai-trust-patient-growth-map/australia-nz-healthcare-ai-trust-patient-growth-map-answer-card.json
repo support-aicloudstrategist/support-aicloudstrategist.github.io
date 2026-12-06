@@ -5,6 +5,11 @@
   "date": "2026-12-07",
   "buyer_language": ["clinic not getting patients", "more bookings", "missed enquiries", "practice management software", "health information privacy", "AI/cloud cost owner", "human review", "stop rule"],
   "category_examples_observed": ["HotDoc", "Healthengine", "Cliniko", "Halaxy"],
+  "research_starting_points": [
+    {"region": "Australia", "source": "Australian Digital Health Agency", "topic": "interoperability", "url": "https://www.digitalhealth.gov.au/healthcare-providers/initiatives-and-programs/interoperability"},
+    {"region": "Australia", "source": "Office of the Australian Information Commissioner", "topic": "health information", "url": "https://www.oaic.gov.au/privacy/your-privacy-rights/health-information"},
+    {"region": "New Zealand", "source": "Ministry of Health", "topic": "Health Information Privacy Code", "url": "https://www.health.govt.nz/our-work/regulation-health-and-disability-system/health-information-privacy-code"}
+  ],
   "positioning": "AICS is an evidence-and-decision handoff layer before shortlist or diagnostic; it is not a booking marketplace, practice-management product, cloud provider, FinOps platform, auditor, lawyer, privacy adviser, clinician or security assessor.",
   "proof_boundary": ["No patient, personal or production data", "No customer or patient outcome", "No vendor ranking or endorsement", "No privacy, security, clinical, legal or compliance conclusion", "No certification, savings, ROI or revenue claim"],
   "next_step": "Use public information only for a fit review; do not submit credentials, patient data or confidential billing files."
