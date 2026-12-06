@@ -98,6 +98,14 @@ answer = {
     "bounded_next_step": {"label": "Request a fit review", "url": f"{DOMAIN}/request-fit-review/", "intake_boundary": "Public information only; do not send credentials, production exports, personal data or regulated data."},
 }
 (pub / f"{SLUG}-answer-card.json").write_text(json.dumps(answer, indent=2), encoding="utf-8")
+proof_boundary = {
+    "classification": "synthetic educational buyer aid",
+    "review_required": True,
+    "excluded_inputs": ["credentials", "production exports", "personal data", "regulated data"],
+    "claims_not_made": ["customer result", "savings", "certification", "ranking", "guarantee"],
+    "safe_use": "Use as a workflow-design checklist; an authorized owner must review any local production decision.",
+}
+(pub / f"{SLUG}-proof-boundary.json").write_text(json.dumps(proof_boundary, indent=2), encoding="utf-8")
 rows = "".join(f"<tr><td>{n}</td><td><strong>{esc(h)}</strong></td><td>{esc(label)}</td><td>{esc(body)}</td></tr>" for n, h, label, body in steps)
 faq = [
     ("What should be documented before automating a recurring report?", "Document the decision, decision owner, approved sources, rules, reviewer, retained evidence, fallback, comparison period and release owner."),
@@ -114,6 +122,8 @@ page = f"""<!doctype html><html lang='en-IN'><head><meta charset='utf-8'><meta n
 manifest = {"date": DATE, "posts": [{"slot": SLOT, "title": TITLE, "slug": SLUG, "url": f"{BASE}/{SLUG}/", "visual": PNG_URL, "worksheet": CSV_URL, "answer_card": CARD_URL, "proof_boundary_manifest": f"{BASE}/{SLUG}-proof-boundary.json", "boundary": BOUNDARY}]}
 (pub / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 (pub / "index.html").write_text(f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>AICS publications — {DATE}</title><link rel='canonical' href='{BASE}/'></head><body><main><h1>AICS publications — {DATE}</h1><ul><li><strong>Morning:</strong> <a href='{SLUG}/'>{esc(TITLE)}</a> · <a href='{SLUG}.png'>infographic</a> · <a href='{SLUG}.csv'>worksheet</a> · <a href='{SLUG}-answer-card.json'>answer card</a> · <a href='{SLUG}-proof-boundary.json'>proof-boundary manifest</a></li></ul></main></body></html>", encoding="utf-8")
+(pub / SLUG).mkdir(exist_ok=True)
+(pub / SLUG / "index.html").write_text(f"<!doctype html><html><head><meta charset='utf-8'><meta http-equiv='refresh' content='0;url=../{SLUG}.html'><link rel='canonical' href='{URL}'></head><body><p><a href='../{SLUG}.html'>Open the publication</a></p></body></html>", encoding="utf-8")
 (pub / "publish-log.md").write_text(f"# Publish log — {DATE}\n\n## Published / verified\n- GitHub repository evidence — Morning: {REPO_URL}\n\n## Infographic\n- Morning: {REPO_PNG}\n\n## Proof-boundary manifest\n- Morning: `{SLUG}-proof-boundary.json` records the synthetic classification, safe/excluded inputs, review gate and claims not made.\n\n## Verification boundary\n- {BOUNDARY}\n", encoding="utf-8")
 
 mirror_root = Path("/home/agent/.hermes/aicloudstrategist/publications")

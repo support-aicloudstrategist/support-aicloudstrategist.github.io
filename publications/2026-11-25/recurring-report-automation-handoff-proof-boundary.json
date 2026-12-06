@@ -1,0 +1,18 @@
+{
+  "classification": "synthetic educational buyer aid",
+  "review_required": true,
+  "excluded_inputs": [
+    "credentials",
+    "production exports",
+    "personal data",
+    "regulated data"
+  ],
+  "claims_not_made": [
+    "customer result",
+    "savings",
+    "certification",
+    "ranking",
+    "guarantee"
+  ],
+  "safe_use": "Use as a workflow-design checklist; an authorized owner must review any local production decision."
+}
