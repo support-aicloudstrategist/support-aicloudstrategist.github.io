@@ -1,0 +1,7 @@
+gate,owner,evidence_to_record,source_or_date,decision,stop_rule
+patient-access job,product or operations,"aggregate workflow purpose; excluded decisions",internal review date,Investigate,"Hold if the job or boundary is not specific"
+data boundary,privacy/security owner,"inputs; destinations; access roles; retention question",qualified review date,Hold,"Do not send PHI, personal data or credentials"
+vendor evidence,procurement or security owner,"dated scoped security, uptime, subprocessor and permission evidence",vendor source/date,Investigate,"Hold if evidence is missing, stale or out of scope"
+human control,clinical/operations owner,"reviewer; exception route; release and rollback authority",internal review date,Hold,"No production release without named authority"
+cloud and LLM economics,FinOps/finance owner,"workload; token/GPU/API driver; allocation confidence; budget owner",billing or estimate date,Investigate,"Do not cut or commit on an unowned signal"
+submission decision,authorized decision owner,"open gap; next owner; Act/Investigate/Hold rationale",decision date,Hold,"Hold until material gaps and reversibility are clear"

@@ -1,0 +1,17 @@
+{
+  "title": "North America healthtech AI trust and FinOps submission gate",
+  "classification": "synthetic educational buyer aid",
+  "region": "North America",
+  "reviewed": "2026-12-06",
+  "buyer_questions": [
+    "What should a US or Canadian healthtech team prepare before submitting an AI vendor review?",
+    "How do patient-access growth and AI trust fit in one buyer packet?",
+    "What does FinOps add to a healthcare AI vendor submission?"
+  ],
+  "six_gates": ["patient-access job", "data boundary", "vendor evidence", "human control", "cloud and LLM economics", "submission decision"],
+  "safe_inputs": ["public workflow description", "aggregate non-personal examples", "public vendor documentation", "redacted cost categories"],
+  "excluded_inputs": ["PHI", "patient or personal data", "credentials", "production exports", "regulated records"],
+  "decision_states": ["Act", "Investigate", "Hold"],
+  "claim_boundary": "This is not legal, privacy, security, clinical, procurement, HIPAA, PIPEDA, PHIPA, compliance or FinOps advice. It does not prove patient growth, savings, ROI, certification, vendor ranking or customer outcomes.",
+  "bounded_next_step": "Request a fit review using public information only."
+}
