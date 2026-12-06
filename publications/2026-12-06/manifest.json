@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-06",
+  "posts": [
+    {
+      "slot": "evening",
+      "title": "AI Workflow Exception Register: 6 Fields That Turn Failures Into Owner Actions",
+      "slug": "ai-workflow-exception-register",
+      "url": "https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register.html",
+      "visual": "https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register.png",
+      "worksheet": "https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register.csv",
+      "answer_card": "https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register-answer-card.json",
+      "proof_boundary_manifest": "https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register-proof-boundary.json",
+      "repository": "https://github.com/support-aicloudstrategist/support-aicloudstrategist.github.io/blob/main/publications/2026-12-06/ai-workflow-exception-register.html",
+      "boundary": "Educational workflow-design material only \u2014 not legal, compliance, security, privacy, production or incident-response advice. No client result, certification, ranking, saving or guarantee is claimed."
+    }
+  ]
+}

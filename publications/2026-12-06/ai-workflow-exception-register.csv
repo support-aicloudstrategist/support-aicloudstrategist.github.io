@@ -1,0 +1,7 @@
+field,register_area,record,safe_instruction
+1,Observed event,What happened?,Record what happened without guessing the cause.
+2,Expected behavior,Approved output or state,State the approved expected output or workflow state.
+3,Scope and impact,Workflow · Time · Users · Records,Identify the affected scope; do not paste sensitive data.
+4,Evidence location,Logs · Tests · Ticket,"Link approved evidence; do not copy credentials, secrets, personal data or regulated data."
+5,Owner and decision,Retry · Review · Pause · Close,Name the authorized owner and record the decision.
+6,Follow-up and closure,Next check · Due date · Evidence · Prevention,"Record the next check, due date, closure evidence and prevention action."

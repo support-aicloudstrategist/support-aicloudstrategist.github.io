@@ -1,0 +1,54 @@
+{
+  "topic": "AI Workflow Exception Register: 6 Fields That Turn Failures Into Owner Actions",
+  "date": "2026-12-06",
+  "slot": "evening",
+  "url": "https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register.html",
+  "infographic": "https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register.png",
+  "worksheet": "https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register.csv",
+  "fields": [
+    {
+      "field": "1",
+      "register_area": "Observed event",
+      "record": "What happened?",
+      "safe_instruction": "Record what happened without guessing the cause."
+    },
+    {
+      "field": "2",
+      "register_area": "Expected behavior",
+      "record": "Approved output or state",
+      "safe_instruction": "State the approved expected output or workflow state."
+    },
+    {
+      "field": "3",
+      "register_area": "Scope and impact",
+      "record": "Workflow \u00b7 Time \u00b7 Users \u00b7 Records",
+      "safe_instruction": "Identify the affected scope; do not paste sensitive data."
+    },
+    {
+      "field": "4",
+      "register_area": "Evidence location",
+      "record": "Logs \u00b7 Tests \u00b7 Ticket",
+      "safe_instruction": "Link approved evidence; do not copy credentials, secrets, personal data or regulated data."
+    },
+    {
+      "field": "5",
+      "register_area": "Owner and decision",
+      "record": "Retry \u00b7 Review \u00b7 Pause \u00b7 Close",
+      "safe_instruction": "Name the authorized owner and record the decision."
+    },
+    {
+      "field": "6",
+      "register_area": "Follow-up and closure",
+      "record": "Next check \u00b7 Due date \u00b7 Evidence \u00b7 Prevention",
+      "safe_instruction": "Record the next check, due date, closure evidence and prevention action."
+    }
+  ],
+  "minimum_record": "Event \u00b7 Expected behavior \u00b7 Scope \u00b7 Evidence link \u00b7 Owner \u00b7 Decision \u00b7 Due date \u00b7 Closure evidence",
+  "boundary": "Educational workflow-design material only \u2014 not legal, compliance, security, privacy, production or incident-response advice. No client result, certification, ranking, saving or guarantee is claimed.",
+  "proof_boundary_manifest": "https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register-proof-boundary.json",
+  "bounded_next_step": {
+    "label": "Request a fit review",
+    "url": "https://aicloudstrategist.com/request-fit-review/",
+    "intake_boundary": "Public information only; do not send credentials, production exports, personal data or regulated data."
+  }
+}

@@ -1,0 +1,59 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='675' viewBox='0 0 1200 675'>
+<defs>
+ <pattern id='grid' width='24' height='24' patternUnits='userSpaceOnUse'><path d='M24 0H0V24' fill='none' stroke='#285577' stroke-width='1' opacity='.35'/></pattern>
+ <linearGradient id='hero' x1='0' x2='1'><stop stop-color='#0b2138'/><stop offset='.58' stop-color='#12466b'/><stop offset='1' stop-color='#0f5d6f'/></linearGradient>
+ <filter id='shadow' x='-15%' y='-15%' width='135%' height='145%'><feDropShadow dx='0' dy='7' stdDeviation='6' flood-color='#020617' flood-opacity='.35'/></filter>
+ <style>.title{font-family:Arial,sans-serif;font-size:38px;font-weight:900;fill:#fff}.subtitle{font-family:Arial,sans-serif;font-size:16px;font-weight:800;fill:#bae6fd;letter-spacing:2px}.num{font-family:Arial,sans-serif;font-size:23px;font-weight:900;fill:#082f49}.card-title{font-family:Arial,sans-serif;font-size:15px;font-weight:900;fill:#fff;letter-spacing:.4px}.label{font-family:Arial,sans-serif;font-size:13px;font-weight:800;fill:#fbbf24}.body{font-family:Arial,sans-serif;font-size:12px;font-weight:600;fill:#dbeafe}.strip-title{font-family:Arial,sans-serif;font-size:12px;font-weight:900;fill:#082f49}.strip{font-family:Arial,sans-serif;font-size:12px;font-weight:800;fill:#0f2942}.footer{font-family:Arial,sans-serif;font-size:9px;font-weight:800;fill:#dbeafe;letter-spacing:.5px}</style>
+</defs>
+<rect width='1200' height='675' fill='#081c30'/><rect width='1200' height='675' fill='url(#grid)'/>
+<rect x='55' y='30' width='1090' height='135' rx='28' fill='url(#hero)' stroke='#38bdf8' stroke-width='2'/>
+<text x='85' y='76' class='subtitle'>AICLOUDSTRATEGIST · SAFE WORKFLOW EDUCATION</text>
+<text x='85' y='120' class='title'>AI WORKFLOW EXCEPTION REGISTER</text>
+<text x='85' y='148' class='subtitle'>6 FIELDS THAT TURN FAILURES INTO OWNER ACTIONS</text>
+<g filter='url(#shadow)'>
+      <rect x='55' y='205' width='330' height='190' rx='18' fill='#102f4d' stroke='#38bdf8' stroke-width='2'/>
+      <circle cx='90' cy='241' r='22' fill='#f59e0b'/><text x='90' y='249' class='num' text-anchor='middle'>1</text>
+      <text x='119' y='237' class='card-title'><tspan x='119' dy='0'>OBSERVED EVENT</tspan></text>
+      <path d='M75 271 H365' stroke='#2b6387' stroke-width='2'/>
+      <text x='77' y='299' class='label'><tspan x='77' dy='0'>What happened?</tspan></text>
+      <text x='77' y='348' class='body'><tspan x='77' dy='0'>Record what happened without guessing</tspan><tspan x='77' dy='17'>the cause.</tspan></text>
+    </g><g filter='url(#shadow)'>
+      <rect x='435' y='205' width='330' height='190' rx='18' fill='#102f4d' stroke='#38bdf8' stroke-width='2'/>
+      <circle cx='470' cy='241' r='22' fill='#f59e0b'/><text x='470' y='249' class='num' text-anchor='middle'>2</text>
+      <text x='499' y='237' class='card-title'><tspan x='499' dy='0'>EXPECTED BEHAVIOR</tspan></text>
+      <path d='M455 271 H745' stroke='#2b6387' stroke-width='2'/>
+      <text x='457' y='299' class='label'><tspan x='457' dy='0'>Approved output or state</tspan></text>
+      <text x='457' y='348' class='body'><tspan x='457' dy='0'>State the approved expected output or</tspan><tspan x='457' dy='17'>workflow state.</tspan></text>
+    </g><g filter='url(#shadow)'>
+      <rect x='815' y='205' width='330' height='190' rx='18' fill='#102f4d' stroke='#38bdf8' stroke-width='2'/>
+      <circle cx='850' cy='241' r='22' fill='#f59e0b'/><text x='850' y='249' class='num' text-anchor='middle'>3</text>
+      <text x='879' y='237' class='card-title'><tspan x='879' dy='0'>SCOPE AND IMPACT</tspan></text>
+      <path d='M835 271 H1125' stroke='#2b6387' stroke-width='2'/>
+      <text x='837' y='299' class='label'><tspan x='837' dy='0'>Workflow · Time · Users · Records</tspan></text>
+      <text x='837' y='348' class='body'><tspan x='837' dy='0'>Identify the affected scope; do not</tspan><tspan x='837' dy='17'>paste sensitive data.</tspan></text>
+    </g><g filter='url(#shadow)'>
+      <rect x='55' y='430' width='330' height='190' rx='18' fill='#102f4d' stroke='#38bdf8' stroke-width='2'/>
+      <circle cx='90' cy='466' r='22' fill='#f59e0b'/><text x='90' y='474' class='num' text-anchor='middle'>4</text>
+      <text x='119' y='462' class='card-title'><tspan x='119' dy='0'>EVIDENCE LOCATION</tspan></text>
+      <path d='M75 496 H365' stroke='#2b6387' stroke-width='2'/>
+      <text x='77' y='524' class='label'><tspan x='77' dy='0'>Logs · Tests · Ticket</tspan></text>
+      <text x='77' y='573' class='body'><tspan x='77' dy='0'>Link approved evidence; do not copy</tspan><tspan x='77' dy='17'>credentials, secrets, personal data or</tspan><tspan x='77' dy='17'>regulated data.</tspan></text>
+    </g><g filter='url(#shadow)'>
+      <rect x='435' y='430' width='330' height='190' rx='18' fill='#102f4d' stroke='#38bdf8' stroke-width='2'/>
+      <circle cx='470' cy='466' r='22' fill='#f59e0b'/><text x='470' y='474' class='num' text-anchor='middle'>5</text>
+      <text x='499' y='462' class='card-title'><tspan x='499' dy='0'>OWNER AND DECISION</tspan></text>
+      <path d='M455 496 H745' stroke='#2b6387' stroke-width='2'/>
+      <text x='457' y='524' class='label'><tspan x='457' dy='0'>Retry · Review · Pause · Close</tspan></text>
+      <text x='457' y='573' class='body'><tspan x='457' dy='0'>Name the authorized owner and record</tspan><tspan x='457' dy='17'>the decision.</tspan></text>
+    </g><g filter='url(#shadow)'>
+      <rect x='815' y='430' width='330' height='190' rx='18' fill='#102f4d' stroke='#38bdf8' stroke-width='2'/>
+      <circle cx='850' cy='466' r='22' fill='#f59e0b'/><text x='850' y='474' class='num' text-anchor='middle'>6</text>
+      <text x='879' y='462' class='card-title'><tspan x='879' dy='0'>FOLLOW-UP AND CLOSURE</tspan></text>
+      <path d='M835 496 H1125' stroke='#2b6387' stroke-width='2'/>
+      <text x='837' y='524' class='label'><tspan x='837' dy='0'>Next check · Due date · Evidence ·</tspan><tspan x='837' dy='18'>Prevention</tspan></text>
+      <text x='837' y='573' class='body'><tspan x='837' dy='0'>Record the next check, due date,</tspan><tspan x='837' dy='17'>closure evidence and prevention action.</tspan></text>
+    </g>
+<rect x='55' y='630' width='1090' height='30' rx='10' fill='#e0f2fe' stroke='#f59e0b' stroke-width='2'/>
+<text x='74' y='650' class='strip-title'>MINIMUM RECORD</text><text x='205' y='650' class='strip'>Event · Expected behavior · Scope · Evidence link · Owner · Decision · Due date · Closure evidence</text>
+<text x='600' y='671' class='footer' text-anchor='middle'>EDUCATIONAL WORKFLOW-DESIGN MATERIAL ONLY · AUTHORIZED OWNER REVIEW REQUIRED</text>
+</svg>

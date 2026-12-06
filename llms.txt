@@ -41,3 +41,4 @@
 ## Proof policy
 Customer outcomes are published only after measured delivery and written consent. Current portfolio assets are labelled as self-tested evidence or representative samples. No savings, ROI, ranking or customer-result guarantees.
 - [Still Building the Same Report by Hand? A 6-Step Automation Handoff](https://aicloudstrategist.com/publications/2026-11-25/recurring-report-automation-handoff/) — six-step educational recurring-report automation handoff with worksheet.
+- [AI Workflow Exception Register: 6 Fields That Turn Failures Into Owner Actions](https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register.html) — six-field educational AI workflow exception register with worksheet and proof boundary.
