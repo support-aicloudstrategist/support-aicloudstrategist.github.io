@@ -5,6 +5,11 @@
 - [Home](https://aicloudstrategist.com/): Cloud and AI cost governance for product companies.
 - [Resources hub](https://aicloudstrategist.com/resources/): guides, sample diagnostic, and diagnostic overview.
 - [Why AICloudStrategist](https://aicloudstrategist.com/why/): finance, engineering, operations, waste, and risk angles.
+- [For finance](https://aicloudstrategist.com/why/finance/): defend cloud and AI spend with ownership and evidence.
+- [For engineering](https://aicloudstrategist.com/why/engineering/): act only where the cost signal and rollback path hold.
+- [For operations](https://aicloudstrategist.com/why/operations/): turn recurring cost questions into owned next steps.
+- [Minimize waste](https://aicloudstrategist.com/why/minimize-waste/): prioritize idle, duplicate, and unowned spend before capacity cuts.
+- [Reduce risk](https://aicloudstrategist.com/why/reduce-risk/): use Act / Investigate / Hold gates before production changes.
 
 ## Canonical services
 - [Cloud and AI Cost Governance Diagnostic](https://aicloudstrategist.com/services/): ownership map, decision register and 30-day action plan on a fixed fee.
