@@ -79,6 +79,7 @@ CURATED_PATHS = [
     "/resources/gcc-clinic-whatsapp-ai-receptionist-vs-booking-crm-comparison/",
     "/resources/singapore-private-clinic-pdpa-patient-follow-up-evidence-checklist/",
     "/resources/europe-healthtech-ai-trust-finops-readiness-map/",
+    "/resources/europe-healthtech-ai-trust-finops-consideration-map/",
     "/resources/singapore-private-clinic-missed-call-whatsapp-owner-evidence-checklist/",
     "/resources/singapore-clinic-missed-call-whatsapp-diagnostic-package/",
     "/resources/singapore-private-clinic-patient-growthos-vs-clinic-software-ai-receptionist-comparison/",

@@ -1,0 +1,16 @@
+{
+  "title": "Europe healthtech AI trust and FinOps consideration map",
+  "as_of": "2026-12-06",
+  "audience": "Europe and UK-EU healthtech teams preparing a pilot or procurement response",
+  "answer": "Connect the healthcare data path, AI governance and human oversight, vendor evidence, cloud or LLM cost driver, accountable owner and stop rule in one reviewable handoff.",
+  "decision_language": ["Act: evidence and ownership are clear", "Investigate: context or owner is missing", "Hold: risk exceeds confidence or reversal is unclear"],
+  "worksheet": "europe-healthtech-ai-trust-finops-consideration-map.csv",
+  "next_step": "Request a bounded fit review using public workflow context only",
+  "proof_boundary": [
+    "Synthetic buyer education only",
+    "No patient, personal, regulated, confidential or production data",
+    "Not legal, privacy, clinical, security, procurement, FinOps or compliance advice",
+    "Not certification, vendor ranking, customer proof, savings, ROI, revenue or production authorization",
+    "No outreach was sent"
+  ]
+}

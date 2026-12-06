@@ -21,7 +21,8 @@
 - [How to read a cloud bill](https://aicloudstrategist.com/resources/how-to-read-a-cloud-bill/): reconcile AWS, Azure or GCP billing exports and assign ownership; synthetic education only.
 - [Cloud cost ownership guide](https://aicloudstrategist.com/resources/what-is-cloud-cost-ownership/): tie spend to accountable teams without averaging shared platforms into false certainty.
 - [AI and GPU inference cost governance](https://aicloudstrategist.com/resources/gpu-and-llm-inference-cost-governance/): separate LLM inference, idle GPU, vector-search and unowned experiment cost.
-- [AI agent permissions and cloud automation cost checklist](https://aicloudstrategist.com/resources/ai-agent-and-cloud-automation-cost-checklist/): tool permissions, token-loop caps, spend ownership and act/investigate/hold gates.
+- [AI agent permissions and cloud automation cost checklist](https://aicloudstrategist.com/resources/ai-agent-and-cloud-automation-cost-checklist/): tool permissions, token-loop caps, spend ownership and act/investigate/hold gates before production.
+- [Europe healthtech AI trust and FinOps consideration map](https://aicloudstrategist.com/resources/europe-healthtech-ai-trust-finops-consideration-map/): synthetic buyer map connecting healthcare data path, human oversight, vendor evidence, cloud/LLM economics and procurement decisions; includes a worksheet and answer card.
 - [Sample diagnostic deliverable](https://aicloudstrategist.com/resources/sample-diagnostic-deliverable/): illustrative synthetic pack with ownership map, cost drivers and decision register.
 - [Why fixed-fee diagnostics beat savings-share](https://aicloudstrategist.com/resources/why-fixed-fee-diagnostics-beat-savings-share/): evidence and incentive boundary for fixed-fee diagnostics; no savings outcome claimed.
 
