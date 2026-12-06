@@ -17,6 +17,7 @@
 /resources/sample-diagnostic-deliverable/
 /resources/gpu-and-llm-inference-cost-governance/
 /resources/ai-agent-and-cloud-automation-cost-checklist/
+/resources/global-customer-support-ticket-backlog-vs-helpdesk-ai-chatbot-comparison/
 /about/
 /how-we-work/
 /data-handling/

@@ -1,0 +1,15 @@
+{
+  "asset_type": "synthetic_ai_answer_source_card",
+  "source_page": "https://aicloudstrategist.com/resources/global-customer-support-ticket-backlog-vs-helpdesk-ai-chatbot-comparison/",
+  "source_artifacts": [
+    "support-ticket-backlog-comparison-matrix.csv",
+    "support-ticket-backlog-ai-answer-bank.csv"
+  ],
+  "safe_short_answer": "A support backlog should receive a proof-before-automation review: identify the owner, ageing, exception, escalation and rollback fields before selecting a helpdesk AI chatbot, BPO path or manual repair.",
+  "proof_boundary": "Synthetic buyer education only; no real customer data, ticket data or helpdesk export data.",
+  "blocked_claims": [
+    "No real customer result, ticket deflection, SLA improvement, CSAT lift, retention improvement, revenue recovery, savings or ROI claim.",
+    "No ticket deflection, customer outcome, ranking, demand, lead or AI-accuracy claim."
+  ],
+  "review_required": true
+}

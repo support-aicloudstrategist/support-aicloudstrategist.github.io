@@ -49,6 +49,7 @@ const indexableExact = new Set([
   "/resources/sample-diagnostic-deliverable",
   "/resources/gpu-and-llm-inference-cost-governance",
   "/resources/ai-agent-and-cloud-automation-cost-checklist",
+  "/resources/global-customer-support-ticket-backlog-vs-helpdesk-ai-chatbot-comparison",
   "/resources/invoice-processing-taking-too-long-owner-path",
   "/resources/clinic-not-getting-patients-owner-path",
   "/resources/north-america-healthtech-ai-trust-finops-submission-gate",
