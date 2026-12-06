@@ -1,5 +1,5 @@
 
-> Independent cloud and AI cost governance diagnostics. India-first, available internationally.
+> Independent Cloud & AI Cost Governance Diagnostic. India-first, available internationally.
 
 ## Site entry
 - [Home](https://aicloudstrategist.com/): Cloud and AI cost governance for product companies.
@@ -29,7 +29,7 @@
 
 ## Commercial entry
 - [About](https://aicloudstrategist.com/about/): public identity and review ownership.
-- [Request a fit review](https://aicloudstrategist.com/request-fit-review/): public-information intake; do not submit credentials or confidential data.
+- [Request a fit review](https://aicloudstrategist.com/request-fit-review/): Request a Cloud & AI Cost Fit Review using public information only; do not submit credentials or confidential data.
 - [How we work](https://aicloudstrategist.com/how-we-work/) · [Data handling](https://aicloudstrategist.com/data-handling/) · [Scope and limits](https://aicloudstrategist.com/scope-and-limits/)
 - [Company details](https://aicloudstrategist.com/company/) · [Privacy](https://aicloudstrategist.com/privacy) · [Terms](https://aicloudstrategist.com/terms)
 
