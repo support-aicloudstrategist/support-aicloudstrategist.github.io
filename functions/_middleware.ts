@@ -63,8 +63,10 @@ const indexableExact = new Set([
   "/privacy",
   "/terms",
   "/publications/2026-11-25/",
+  "/publications/2026-11-25/recurring-report-automation-handoff",
   "/publications/2026-11-25/recurring-report-automation-handoff.html",
   "/publications/2026-12-06/",
+  "/publications/2026-12-06/ai-workflow-exception-register",
   "/publications/2026-12-06/ai-workflow-exception-register.html",
   "/40e44a58612d3ad782ec35d292fa20ce.txt",
 ]);
