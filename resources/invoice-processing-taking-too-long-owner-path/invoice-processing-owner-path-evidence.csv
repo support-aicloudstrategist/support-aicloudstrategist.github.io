@@ -1,0 +1,8 @@
+field,example_value,review_status,proof_boundary
+workflow_problem,invoice processing taking too long,synthetic,Buyer-language example only
+input_source,redacted invoice metadata or synthetic fixture,hold until reviewed,No production export requested
+approval_owner,named finance or operations owner,investigate,Owner assignment is not customer evidence
+exception_rule,duplicate or missing-field route,investigate,Illustrative control only
+human_review,authorized reviewer before release,hold until defined,No autonomous release claim
+rollback,manual fallback and reversal path,hold until tested,No production authorization claim
+decision_state,Act / Investigate / Hold,synthetic,Decision aid only; no savings or ROI claim

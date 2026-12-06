@@ -1,0 +1,23 @@
+{
+  "title": "Invoice processing taking too long?",
+  "classification": "synthetic educational buyer aid",
+  "reviewed": "2026-12-07",
+  "buyer_questions": [
+    "Why is invoice processing taking too long?",
+    "Can we automate invoice processing without sending all invoices to an AI tool?",
+    "What should we measure in a small invoice-automation test?"
+  ],
+  "owner_path": [
+    "define the invoice input and source",
+    "name the approval owner and release rule",
+    "record exception and duplicate-handling rules",
+    "set a redacted or synthetic test boundary",
+    "require human review and reversal",
+    "choose Act, Investigate or Hold"
+  ],
+  "safe_inputs": ["public workflow description", "synthetic or redacted examples", "aggregate timing categories"],
+  "excluded_inputs": ["credentials", "production invoice exports", "personal or regulated data"],
+  "decision_states": ["Act", "Investigate", "Hold"],
+  "claim_boundary": "This aid is not an invoice audit, accounting opinion, privacy, security, legal or compliance conclusion. It does not prove processing speed, savings, ROI, customer outcomes or vendor suitability.",
+  "bounded_next_step": "Request a fit review using public workflow information only."
+}
