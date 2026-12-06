@@ -52,6 +52,7 @@ const indexableExact = new Set([
   "/resources/invoice-processing-taking-too-long-owner-path",
   "/resources/clinic-not-getting-patients-owner-path",
   "/resources/north-america-healthtech-ai-trust-finops-submission-gate",
+  "/resources/australia-nz-healthcare-ai-trust-patient-growth-map",
   "/why",
   "/why/finance",
   "/why/engineering",
@@ -221,7 +222,7 @@ const legacyRedirects = new Map<string, string>([
   ["/resources/manual-work-automation-owner-path", "/"],
   ["/resources/manual-data-entry-owner-path", "/"],
   ["/resources/saas-exit-readiness-owner-path", "/"],
-  ["/resources/australia-nz-clinic-patient-growthos-readiness-checklist", "/"],
+
   ["/resources/europe-healthtech-ai-trust-finops-readiness-map", "/"],
   ["/resources/europe-healthtech-procurement-response-readiness-checklist", "/"],
   ["/resources/india-healthcare-dpdp-patient-growthos-owner-path", "/"],

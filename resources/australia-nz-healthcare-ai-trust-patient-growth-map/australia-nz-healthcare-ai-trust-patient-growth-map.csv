@@ -1,0 +1,7 @@
+box,buyer_question,evidence_to_request,owner,decision,synthetic_note
+Job,What clinic workflow is failing?,One workflow statement and failure definition,Operations,Act/Investigate,Use synthetic or approved redacted examples only
+Owner,Who can approve and stop the workflow?,Named operations clinical privacy security and finance owners,Accountable sponsor,Investigate,Not a governance or legal conclusion
+Data path,What information enters leaves or is retained?,Field-level data map access roles retention deletion subprocessors,Privacy/security owner,Hold until reviewed,Not privacy advice or compliance evidence
+Human control,Who reviews exceptions and can reverse the action?,Review queue escalation route rollback trigger,Workflow owner,Act only with review,No clinical decision automation is proposed
+Baseline,What can be measured without inventing outcomes?,Source received time owner response status unresolved reason review period,Operations analyst,Investigate,No patient conversion revenue or savings claim
+Economics,Who owns recurring and usage-based AI/cloud costs?,Subscription messaging inference storage shared-spend owner,Finance/engineering,Act/Investigate/Hold,No savings estimate or ROI claim

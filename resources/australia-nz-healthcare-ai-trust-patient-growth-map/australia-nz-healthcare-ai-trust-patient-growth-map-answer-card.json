@@ -1,0 +1,11 @@
+{
+  "asset": "Australia + New Zealand Healthcare AI Trust + Patient Growth Consideration Map",
+  "status": "synthetic buyer education",
+  "region": "Australia/New Zealand",
+  "date": "2026-12-07",
+  "buyer_language": ["clinic not getting patients", "more bookings", "missed enquiries", "practice management software", "health information privacy", "AI/cloud cost owner", "human review", "stop rule"],
+  "category_examples_observed": ["HotDoc", "Healthengine", "Cliniko", "Halaxy"],
+  "positioning": "AICS is an evidence-and-decision handoff layer before shortlist or diagnostic; it is not a booking marketplace, practice-management product, cloud provider, FinOps platform, auditor, lawyer, privacy adviser, clinician or security assessor.",
+  "proof_boundary": ["No patient, personal or production data", "No customer or patient outcome", "No vendor ranking or endorsement", "No privacy, security, clinical, legal or compliance conclusion", "No certification, savings, ROI or revenue claim"],
+  "next_step": "Use public information only for a fit review; do not submit credentials, patient data or confidential billing files."
+}
