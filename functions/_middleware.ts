@@ -229,8 +229,7 @@ const legacyRedirects = new Map<string, string>([
   ["/publications/2026-11-21", "/resources/"],
   ["/publications/2026-11-23", "/resources/"],
   ["/publications/2026-11-24", "/resources/"],
-  ["/publications/2026-11-25", "/resources/"],
-  ["/publications", "/resources/"],
+
 ]);
 
 const legacyPrefixRedirects: Array<[string, string]> = [
@@ -318,7 +317,7 @@ const legacyPrefixRedirects: Array<[string, string]> = [
   ["/resources/singapore-clinic-pdpa-cloud-trust-finops-intake/", "/"],
   ["/resources/missed-patient-calls-owner-path/", "/"],
   ["/resources/ivf-clinic-lead-leakage-owner-map/", "/"],
-  ["/publications/", "/resources/"],
+
 ];
 
 function canonicalizePathname(pathname: string): string | null {
