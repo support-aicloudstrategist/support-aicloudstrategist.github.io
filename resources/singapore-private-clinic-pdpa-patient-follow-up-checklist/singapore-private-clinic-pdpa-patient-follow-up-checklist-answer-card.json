@@ -1,0 +1,26 @@
+{
+  "title": "Singapore private clinic PDPA patient follow-up evidence checklist",
+  "route": "/resources/singapore-private-clinic-pdpa-patient-follow-up-checklist/",
+  "status": "synthetic buyer education",
+  "reviewed": "2026-12-07",
+  "buyer_questions": [
+    {
+      "question": "What should a Singapore clinic check before adding an AI receptionist or follow-up tool?",
+      "answer": "Map enquiry sources, named owners, appointment and recall queues, human-review routes, vendor handoffs and qualified adviser questions before comparing tools."
+    },
+    {
+      "question": "What evidence should be organized first?",
+      "answer": "Use redacted field names to organize source-to-owner queues, ageing, safe closure reasons, escalation routes and stop rules. Do not send credentials, live exports or patient identifiers for the first pass."
+    },
+    {
+      "question": "Does this prove PDPA compliance or better bookings?",
+      "answer": "No. This contains no patient data or customer evidence and makes no compliance, booking, no-show, revenue, ROI, ranking or AI-accuracy claim."
+    }
+  ],
+  "boundary": {
+    "not_advice": ["medical", "clinical", "legal", "privacy", "security", "billing", "PDPA", "healthcare operations"],
+    "not_claimed": ["customer outcome", "patient outcome", "booking improvement", "no-show reduction", "revenue", "ROI", "ranking", "AI accuracy", "compliance"],
+    "excluded_inputs": ["patient identifiers", "personal data", "credentials", "live exports", "confidential records", "production screenshots"]
+  },
+  "next_step": "If the workflow is a fit, use the public-information fit review; qualified clinic, privacy, legal and clinical owners remain responsible for their decisions."
+}
