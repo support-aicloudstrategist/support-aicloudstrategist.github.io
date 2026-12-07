@@ -16,4 +16,4 @@ Worksheet: https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spik
 
 **Proof boundary:** Educational cloud cost-operations material only — not financial, accounting, contractual, security, production or incident-response advice. No client result, saving, certification, ranking or guarantee is claimed.
 
-Public page: https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage.html
+Public page: https://aicloudstrategist.com/publications/2026-12-07/unexpected-cloud-cost-triage.html

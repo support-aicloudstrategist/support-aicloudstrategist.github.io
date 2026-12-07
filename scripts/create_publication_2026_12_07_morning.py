@@ -9,18 +9,19 @@ ROOT = Path(__file__).resolve().parents[1]
 DATE = "2026-12-07"
 SLOT = "morning"
 SLUG = "cloud-bill-spike-triage"
+PAGE_SLUG = "unexpected-cloud-cost-triage"
 TITLE = "Cloud Bill Spike Triage: 5 Checks Before You Act"
 HOOK = "A safe educational checklist for investigating an unexpected cloud bill increase without jumping from an alert to an unreviewed production change."
 BOUNDARY = "Educational cloud cost-operations material only — not financial, accounting, contractual, security, production or incident-response advice. No client result, saving, certification, ranking or guarantee is claimed."
 DOMAIN = "https://aicloudstrategist.com"
 BASE = f"{DOMAIN}/publications/{DATE}"
-URL = f"{BASE}/{SLUG}.html"
+URL = f"{BASE}/{PAGE_SLUG}.html"
 PNG_URL = f"{BASE}/{SLUG}.png"
 SVG_URL = f"{BASE}/{SLUG}.svg"
 CSV_URL = f"{BASE}/{SLUG}.csv"
 CARD_URL = f"{BASE}/{SLUG}-answer-card.json"
 PROOF_URL = f"{BASE}/{SLUG}-proof-boundary.json"
-REPO_URL = f"https://github.com/support-aicloudstrategist/support-aicloudstrategist.github.io/blob/main/publications/{DATE}/{SLUG}.html"
+REPO_URL = f"https://github.com/support-aicloudstrategist/support-aicloudstrategist.github.io/blob/main/publications/{DATE}/{PAGE_SLUG}.html"
 REPO_PNG = f"https://github.com/support-aicloudstrategist/support-aicloudstrategist.github.io/blob/main/publications/{DATE}/{SLUG}.png"
 
 steps = [
@@ -134,12 +135,12 @@ faq_json = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": 
 article_json = {"@context": "https://schema.org", "@type": "Article", "headline": TITLE, "description": HOOK, "image": [PNG_URL, SVG_URL], "datePublished": DATE, "dateModified": DATE, "author": {"@type": "Organization", "name": "AICloudStrategist"}, "publisher": {"@type": "Organization", "name": "AICloudStrategist"}, "mainEntityOfPage": URL}
 faq_html = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in faq)
 page = f"""<!doctype html><html lang='en-IN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{esc(TITLE)} | AICloudStrategist</title><meta name='description' content='{esc(HOOK)}'><link rel='canonical' href='{URL}'><meta name='robots' content='index,follow,max-image-preview:large'><meta property='og:type' content='article'><meta property='og:site_name' content='AICloudStrategist'><meta property='og:title' content='{esc(TITLE)}'><meta property='og:description' content='{esc(HOOK)}'><meta property='og:url' content='{URL}'><meta property='og:image' content='{PNG_URL}'><meta name='twitter:card' content='summary_large_image'><script type='application/ld+json'>{json.dumps(article_json, separators=(',', ':'))}</script><script type='application/ld+json'>{json.dumps(faq_json, separators=(',', ':'))}</script><style>body{{margin:0;background:#f5f0e8;color:#2d2d2d;font-family:Inter,Segoe UI,Arial,sans-serif}}main{{max-width:1120px;margin:auto;padding:32px 18px}}.hero{{background:linear-gradient(135deg,#a8d8ea,#d5c6e0,#ffd5c2);border:2px solid #2d2d2d;border-radius:28px;padding:36px}}.eyebrow{{color:#8e2f29;text-transform:uppercase;font-weight:900;letter-spacing:.12em;font-size:12px}}h1{{font-size:clamp(36px,6vw,58px);line-height:1.03;margin:12px 0}}.lead{{font-size:20px;line-height:1.5}}.card{{background:#fffaf2;border:1px solid #9a9086;border-radius:22px;padding:24px;margin:22px 0;box-shadow:0 12px 32px rgba(45,45,45,.08)}}img{{width:100%;height:auto;border-radius:18px;border:1px solid #2d2d2d}}table{{width:100%;border-collapse:collapse}}th,td{{border:1px solid #aaa097;padding:11px;text-align:left;vertical-align:top}}.boundary{{background:#2d2d2d;color:#fff}}a{{color:#8e2f29;font-weight:800}}.button{{display:inline-block;background:#8e2f29;color:#fff;padding:13px 18px;border-radius:10px;text-decoration:none}}</style></head><body><main><section class='hero'><p class='eyebrow'>Morning publication · cloud cost education</p><h1>{esc(TITLE)}</h1><p class='lead'>{esc(HOOK)}</p></section><section class='card'><img src='{SLUG}.png' alt='Five-check cloud bill spike triage infographic' width='1200' height='675'><p><a href='{SLUG}.png'>Open infographic</a> · <a href='{SLUG}.csv'>Download worksheet CSV</a> · <a href='{SLUG}-answer-card.json'>Read machine-readable answer card</a></p></section><section class='card'><h2>The five checks</h2><table><thead><tr><th>Check</th><th>Area</th><th>Inspect</th><th>Safe instruction</th></tr></thead><tbody>{rows}</tbody></table><p><strong>Minimum handoff:</strong> {esc(minimum)}</p></section><section class='card'><h2>Use the worksheet</h2><ol><li>Confirm the report context.</li><li>Narrow the increase to a bounded scope and time window.</li><li>Compare cause categories without declaring a cause prematurely.</li><li>Link approved evidence without copying sensitive data.</li><li>Route the decision and next check to an authorized owner.</li></ol><p><a class='button' href='{SLUG}.csv'>Download the triage worksheet</a></p></section><section class='card'><h2>Questions buyers ask</h2>{faq_html}</section><section class='card boundary'><h2>Proof and advice boundary</h2><p>{esc(BOUNDARY)}</p><p>Use approved evidence locations only. Do not submit credentials, secrets, production exports, personal data or regulated data.</p></section><section class='card'><h2>Need a bounded review?</h2><p>Share only public, non-sensitive context through the fit-review route.</p><p><a class='button' href='/request-fit-review/'>Request a fit review</a></p></section></main></body></html>"""
-(pub / f"{SLUG}.html").write_text(page, encoding="utf-8")
+(pub / f"{PAGE_SLUG}.html").write_text(page, encoding="utf-8")
 (pub / f"{SLUG}.md").write_text(f"# {TITLE}\n\n![{TITLE}]({PNG_URL})\n\n{HOOK}\n\n" + "\n".join(f"{n}. **{h}.** {body}" for n, h, _labels, body in steps) + f"\n\nMinimum handoff: {minimum}\n\nWorksheet: {CSV_URL}\n\n**Proof boundary:** {BOUNDARY}\n\nPublic page: {URL}\n", encoding="utf-8")
 
 manifest = {"date": DATE, "posts": [{"slot": SLOT, "title": TITLE, "slug": SLUG, "url": URL, "visual": PNG_URL, "worksheet": CSV_URL, "answer_card": CARD_URL, "proof_boundary_manifest": PROOF_URL, "repository": REPO_URL, "boundary": BOUNDARY}]}
 (pub / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-(pub / "index.html").write_text(f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>AICS publications — {DATE}</title><link rel='canonical' href='{BASE}/'></head><body><main><h1>AICS publications — {DATE}</h1><ul><li><strong>Morning:</strong> <a href='{SLUG}.html'>{esc(TITLE)}</a> · <a href='{SLUG}.png'>infographic</a> · <a href='{SLUG}.csv'>worksheet</a></li></ul></main></body></html>", encoding="utf-8")
+(pub / "index.html").write_text(f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>AICS publications — {DATE}</title><link rel='canonical' href='{BASE}/'></head><body><main><h1>AICS publications — {DATE}</h1><ul><li><strong>Morning:</strong> <a href='{PAGE_SLUG}.html'>{esc(TITLE)}</a> · <a href='{SLUG}.png'>infographic</a> · <a href='{SLUG}.csv'>worksheet</a></li></ul></main></body></html>", encoding="utf-8")
 (pub / "publish-log.md").write_text(f"# Publish log — {DATE}\n\n## Published / verified\n- AICS website / GitHub Pages — Morning: {URL}\n- GitHub repository / deployment evidence — Morning: {REPO_URL}\n\n## Infographic\n- {PNG_URL}\n- {REPO_PNG}\n\n## Verification boundary\n- {BOUNDARY}\n", encoding="utf-8")
 mirror_root = Path("/home/agent/.hermes/aicloudstrategist/publications")
 mirror = mirror_root / DATE
@@ -150,8 +151,8 @@ status = {"date": DATE, "timezone": "Asia/Kolkata", "successful_posts_today": 1,
 
 resources = ROOT / "resources" / "index.html"
 text = resources.read_text(encoding="utf-8")
-if f"/publications/{DATE}/{SLUG}.html" not in text:
-    card = f"<section class='section'><div class='wrap'><span class='badge'>New cloud cost aid · 7 Dec 2026</span><h2>{esc(TITLE)}</h2><article class='card' data-resource-card='{SLUG}'><p>{esc(HOOK)}</p><p><a href='/publications/{DATE}/{SLUG}.html'>Open the five-check triage →</a> · <a href='/publications/{DATE}/{SLUG}.csv'>Download worksheet CSV</a></p><p><small>{esc(BOUNDARY)}</small></p></article></div></section>"
+if f"/publications/{DATE}/{PAGE_SLUG}.html" not in text:
+    card = f"<section class='section'><div class='wrap'><span class='badge'>New cloud cost aid · 7 Dec 2026</span><h2>{esc(TITLE)}</h2><article class='card' data-resource-card='{SLUG}'><p>{esc(HOOK)}</p><p><a href='/publications/{DATE}/{PAGE_SLUG}.html'>Open the five-check triage →</a> · <a href='/publications/{DATE}/{SLUG}.csv'>Download worksheet CSV</a></p><p><small>{esc(BOUNDARY)}</small></p></article></div></section>"
     anchor = '<footer class="footer">'
     if anchor not in text:
         raise RuntimeError("resources footer anchor not found")
