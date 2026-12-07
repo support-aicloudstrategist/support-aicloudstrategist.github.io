@@ -1,0 +1,16 @@
+{
+  "title": "DPDP compliance for a clinic or lab? Start with an evidence path",
+  "url": "https://aicloudstrategist.com/resources/india-dpdp-clinic-lab-owner-path/",
+  "audience": "Indian clinics and diagnostic labs considering AI or follow-up automation",
+  "search_phrases": ["DPDP compliance for clinic", "clinic data privacy checklist India", "DPDP checklist for diagnostic lab"],
+  "checks": [
+    "State the workflow purpose in plain language",
+    "Classify inputs with synthetic or redacted examples",
+    "Name access owners and external provider handoffs",
+    "Define a human review gate for patient-facing or operational actions",
+    "Record dated evidence, questions and unresolved issues",
+    "Set an Act, Investigate or Hold decision and pause authority"
+  ],
+  "safe_next_step": "Bring one public workflow description to a fit review; do not submit patient records, diagnostic data, credentials or confidential exports.",
+  "proof_boundary": "Synthetic, no-patient-data buyer education only. Not legal advice, a DPDP assessment, certification, customer case study, compliance result, ranking, demand, savings, ROI or revenue claim."
+}

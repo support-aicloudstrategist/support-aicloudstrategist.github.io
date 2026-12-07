@@ -1,0 +1,7 @@
+check,question,owner,evidence,decision
+purpose,What workflow are we trying to improve and why?,clinic_or_lab_owner,Public workflow description and stated purpose,Act or Investigate
+input,What data is allowed and what is excluded?,data_or_operations_owner,Synthetic or redacted example with exclusions,Act or Hold
+access,Who can access it and which provider receives what?,system_owner,Role and provider handoff note,Investigate or Hold
+review,Who checks outputs before a patient-facing or operational action?,clinical_or_operations_owner,Named reviewer and exception path,Act or Hold
+evidence,What source/date/decision/unknown is recorded?,project_owner,Dated evidence register row,Act or Investigate
+pause,Who can stop the workflow when evidence or control is unclear?,accountable_owner,Written pause rule and escalation path,Act or Hold
