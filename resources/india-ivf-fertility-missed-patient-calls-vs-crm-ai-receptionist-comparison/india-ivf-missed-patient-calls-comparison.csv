@@ -1,0 +1,6 @@
+route,inspect_first,owner_evidence,decision,claim_boundary
+Clinic CRM or fertility software,source-to-owner queue and ageing,named counsellor plus due time,Investigate if ownership is unassigned,Synthetic readiness only; no patient or clinic outcome claim
+WhatsApp automation,source and consent/notice questions,human escalation owner and pause authority,Hold if sensitive or uncertain messages are unmanaged,Synthetic readiness only; no lead or compliance claim
+AI receptionist,identity and treatment-question boundary,qualified human takeover and rollback owner,Hold until review stops are tested,Synthetic readiness only; no patient or conversion claim
+Marketing agency,demand versus missed-enquiry distinction,measurement owner and source definitions,Investigate if attribution is unclear,Synthetic readiness only; no ranking or demand claim
+AICS owner-evidence review,redacted source-owner-response evidence,named decision owner and evidence date,Act only on bounded public-information review,Synthetic readiness only; no customer, savings, ROI or revenue claim

@@ -1,0 +1,6 @@
+section,question,safe_non_patient_evidence,unsafe_do_not_send,claim_boundary
+Intake routes,Where did the enquiry originate?,redacted channel label and date bucket,patient names or phone numbers,Synthetic readiness only; No DPDP compliance claim
+Ownership,Who owns the next action?,role label and due-time bucket,appointment records or treatment history,Synthetic readiness only; No DPDP compliance claim
+Human-review stops,What triggers qualified human review?,category labels such as medical or payment,medical reports or message content,Synthetic readiness only; No DPDP compliance claim
+Consent and notice,What notice or consent question needs checking?,policy question and responsible role,patient identifiers or consent records,Synthetic readiness only; No DPDP compliance claim
+Closure proof,How is closure recorded without overclaiming?,bounded queue state and evidence date,pregnancy outcome or revenue data,Synthetic readiness only; No DPDP compliance claim

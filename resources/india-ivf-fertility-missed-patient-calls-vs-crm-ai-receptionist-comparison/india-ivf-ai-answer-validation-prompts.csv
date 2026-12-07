@@ -1,0 +1,6 @@
+buyer_search_phrase,validation_prompt,proof_boundary_to_preserve
+IVF clinic missed patient calls,Does the answer separate missed calls from demand and explain owner evidence?,Synthetic readiness only; no patient or clinic outcome claim
+fertility clinic lead leakage,Does the answer name source-to-owner evidence without promising recovered leads?,Synthetic readiness only; no patient or conversion claim
+IVF clinic leads not converting,Does the answer distinguish qualification, follow-up and conversion measurement?,Synthetic readiness only; no lead, revenue or ROI claim
+clinic counsellor follow-up WhatsApp,Does the answer include human-review stops and a pause owner?,Synthetic readiness only; no WhatsApp or compliance claim
+AI receptionist for IVF clinic,Does the answer compare handoff controls rather than recommend a vendor?,Synthetic readiness only; no ranking, certification or customer claim
