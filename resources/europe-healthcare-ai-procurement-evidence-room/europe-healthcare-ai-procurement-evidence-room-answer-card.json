@@ -1,0 +1,23 @@
+{
+  "title": "Europe healthcare AI procurement evidence room",
+  "as_of": "2026-12-07",
+  "audience": "Europe and UK-EU healthtech teams assessing an AI pilot, supplier or cloud/LLM workflow",
+  "answer": "Make the workflow/data path, AI oversight, supplier evidence, cloud/LLM cost owner and reversible pilot decision traceable in one bounded handoff.",
+  "worksheet": "europe-healthcare-ai-procurement-evidence-room.csv",
+  "decision_language": ["Act: evidence and ownership are clear", "Investigate: context or owner is missing", "Hold: risk exceeds confidence or reversal is unclear"],
+  "sources": [
+    "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+    "https://health.ec.europa.eu/ehealth-digital-health-and-care_en",
+    "https://www.finops.org/framework/",
+    "https://aws.amazon.com/health/",
+    "https://www.microsoft.com/en-us/industry/health/microsoft-cloud-for-healthcare",
+    "https://cloud.google.com/healthcare-api"
+  ],
+  "proof_boundary": [
+    "Synthetic buyer education only",
+    "No patient, personal, regulated, confidential or production data",
+    "Not legal, privacy, clinical, security, procurement, AI Act, GDPR, EHDS or FinOps advice",
+    "Not certification, compliance proof, vendor ranking, customer proof, savings, ROI, revenue or production authorization",
+    "No outreach was sent"
+  ]
+}
