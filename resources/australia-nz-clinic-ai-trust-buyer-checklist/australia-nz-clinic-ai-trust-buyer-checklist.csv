@@ -1,0 +1,9 @@
+check_id,owner_question,evidence_to_record,decision_state
+1,What is the job?,Plain-language workflow and baseline definition,Investigate
+2,Who owns the handoff?,Role for enquiry ageing escalation and closure,Investigate
+3,What information crosses the boundary?,Minimum fields systems access retention and review point,Hold if unclear
+4,What does the vendor actually provide?,Category scope and documented capabilities,Investigate
+5,What evidence can be inspected?,Public product security privacy and support materials,Investigate
+6,What requires human review?,Exceptions authorised reviewer and rollback rule,Hold if unclear
+7,Who owns recurring and usage cost?,Subscription message model integration and cloud cost owner,Investigate
+8,Is the state Act Investigate or Hold?,Confidence open questions owner and next evidence,Act only when bounded

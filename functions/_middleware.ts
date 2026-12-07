@@ -55,6 +55,7 @@ const indexableExact = new Set([
   "/resources/europe-healthtech-ai-trust-finops-consideration-map",
   "/resources/north-america-healthtech-ai-trust-finops-submission-gate",
   "/resources/australia-nz-healthcare-ai-trust-patient-growth-map",
+  "/resources/australia-nz-clinic-ai-trust-buyer-checklist",
   "/why",
   "/why/finance",
   "/why/engineering",

@@ -1,0 +1,16 @@
+{
+  "asset": "Australia + New Zealand Clinic AI Trust Buyer Checklist",
+  "status": "synthetic buyer education",
+  "date": "2026-12-07",
+  "region": "Australia/New Zealand",
+  "search_language": ["clinic not getting patients", "more bookings", "missed enquiries", "practice management software", "health information privacy", "human review", "AI/cloud cost owner"],
+  "category_examples_observed": ["HotDoc", "Cliniko", "Healthengine", "Halaxy"],
+  "research_starting_points": [
+    {"source": "Australian Digital Health Agency", "topic": "interoperability", "url": "https://www.digitalhealth.gov.au/healthcare-providers/initiatives-and-programs/interoperability"},
+    {"source": "Office of the Australian Information Commissioner", "topic": "health information", "url": "https://www.oaic.gov.au/privacy/your-privacy-rights/health-information"},
+    {"source": "New Zealand Ministry of Health", "topic": "Health Information Privacy Code", "url": "https://www.health.govt.nz/our-work/regulation-health-and-disability-system/health-information-privacy-code"}
+  ],
+  "positioning": "An evidence-and-decision handoff before a clinic shortlist; not a booking marketplace, practice-management product, cloud provider, FinOps platform, auditor, lawyer, privacy adviser, clinician or security assessor.",
+  "proof_boundary": ["No patient, personal, credential, billing or production data", "No customer or patient outcome", "No vendor ranking or endorsement", "No legal, privacy, security, clinical or compliance conclusion", "No certification, savings, ROI or revenue claim"],
+  "next_step": "Use public information only; hold when owner, data boundary or human stop rule is unclear."
+}
