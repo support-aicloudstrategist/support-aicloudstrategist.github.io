@@ -5,6 +5,7 @@
   "region": "Australia/New Zealand",
   "search_language": ["clinic not getting patients", "more bookings", "missed enquiries", "practice management software", "health information privacy", "human review", "AI/cloud cost owner"],
   "category_examples_observed": ["HotDoc", "Cliniko", "Healthengine", "Halaxy"],
+  "comparison_download": "australia-nz-clinic-ai-trust-buyer-category-comparison.csv",
   "research_starting_points": [
     {"source": "Australian Digital Health Agency", "topic": "interoperability", "url": "https://www.digitalhealth.gov.au/healthcare-providers/initiatives-and-programs/interoperability"},
     {"source": "Office of the Australian Information Commissioner", "topic": "health information", "url": "https://www.oaic.gov.au/privacy/your-privacy-rights/health-information"},

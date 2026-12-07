@@ -1,0 +1,6 @@
+category,public_example_or_comparison_set,credible_for,buyer_question_before_shortlist,aics_boundary
+booking_and_practice_discovery,HotDoc; Healthengine,listing and appointment-discovery workflows,Which enquiry or booking handoff is actually in scope?,No marketplace,booking-volume or patient-growth claim
+practice_management,Cliniko; Halaxy,practice operations and record/workflow context,What system is the source of truth and who owns exceptions?,No practice-management replacement or interoperability proof
+messaging_and_follow_up,category comparison only,capturing and routing enquiries or reminders,Who reviews replies and what is the pause or rollback rule?,No patient-contact,conversion or response-time result
+cloud_and_ai_infrastructure,category comparison only,hosting,model or integration capacity,Who owns recurring usage cost and vendor evidence?,No cloud-provider,FinOps-tool,security or compliance certification claim
+AICS evidence handoff,AICloudStrategist synthetic worksheet,connecting job,data boundary,evidence,owner and decision state,What can be inspected before spend or pilot approval?,Synthetic no-patient-data education only; not legal,privacy,clinical or security advice
