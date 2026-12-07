@@ -1,0 +1,41 @@
+{
+  "title": "Europe healthtech AI shortlist packet template",
+  "reviewed": "2026-12-07",
+  "status": "synthetic buyer aid",
+  "purpose": "A compact, tool-neutral handoff for comparing healthcare AI options before a pilot or procurement response.",
+  "buyer_questions": [
+    "What workflow and data path are actually in scope?",
+    "Who reviews output, exceptions and fallback?",
+    "What dated supplier evidence is available, and what remains unanswered?",
+    "Who owns cloud, API, token or GPU cost and the review date?",
+    "What reversible next step is approved, and what is the stop rule?"
+  ],
+  "packet_fields": [
+    {"field":"workflow_and_data_path","record":"job, inputs, destinations, access roles, excluded data, source and date","owner":"workflow or data owner","decision":"Act / Investigate / Hold"},
+    {"field":"human_oversight","record":"reviewer, quality signal, exception route, fallback and rollback note","owner":"product, clinical or governance owner","decision":"Act / Investigate / Hold"},
+    {"field":"supplier_evidence","record":"scope, dated public evidence, subprocessors, security/privacy questions and gaps","owner":"security or procurement owner","decision":"Act / Investigate / Hold"},
+    {"field":"cloud_and_llm_economics","record":"workload, token/GPU/API driver, allocation confidence, budget owner and review date","owner":"engineering or FinOps owner","decision":"Act / Investigate / Hold"},
+    {"field":"decision_and_stop_rule","record":"approver, reversible action, expiry, unresolved risk and explicit pause condition","owner":"named pilot sponsor","decision":"Act / Investigate / Hold"}
+  ],
+  "category_context_not_ranking": [
+    "European Commission AI Act: risk-based, trustworthy and human-centric framing",
+    "AWS Healthcare & Life Sciences: cloud, AI, security/compliance and health-sector capabilities",
+    "Microsoft for Healthcare: trusted AI, health-data governance and connected experiences",
+    "Google Cloud Healthcare API: FHIR, HL7v2, DICOM, IAM and de-identification capabilities",
+    "FinOps Foundation Framework: flexible, non-prescriptive operating model and shared language"
+  ],
+  "aics_wedge": "AICS is an evidence-handoff layer for ownership, sources, gaps, cost drivers and reversible decisions; it is not a cloud, EHR, patient-access product, certification, legal adviser or FinOps platform.",
+  "proof_boundary": [
+    "Synthetic/no-patient-data education only",
+    "Not legal, privacy, clinical, security, procurement, AI Act, GDPR, EHDS or FinOps advice",
+    "Does not prove certification, compliance, safety, savings, ROI, ranking, demand, customer outcome or revenue",
+    "Use public workflow context only; qualified owners make final decisions"
+  ],
+  "source_urls": [
+    "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+    "https://aws.amazon.com/health/",
+    "https://www.microsoft.com/en-us/ai/health",
+    "https://cloud.google.com/healthcare-api",
+    "https://www.finops.org/framework/"
+  ]
+}
