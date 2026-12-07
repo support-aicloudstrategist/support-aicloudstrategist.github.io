@@ -1,0 +1,7 @@
+check,owner_question,evidence_to_capture,synthetic_example,stop_or_review_rule
+source,Where did the call arrive?,route or source label,main clinic line,stop if source is unknown
+named_owner,Who reviews it first?,authorized owner name or role,reception lead,escalate if no owner is assigned
+response_window,What is the intended response window?,timestamp and status,within stated operating window,review if window is undefined
+exception,What happens when routing fails?,exception reason and route,after-hours or busy line,pause if exception is not owned
+human_review,When must a person review?,review decision and reason,sensitive or uncertain case,no clinical judgement automation
+stop_rule,Who can pause the flow?,pause authority and retained evidence,operations owner,pause before changing live routing
