@@ -152,7 +152,7 @@ status = {"date": DATE, "timezone": "Asia/Kolkata", "successful_posts_today": 1,
 resources = ROOT / "resources" / "index.html"
 text = resources.read_text(encoding="utf-8")
 if f"/publications/{DATE}/{PAGE_SLUG}.html" not in text:
-    card = f"<section class='section'><div class='wrap'><span class='badge'>New cloud cost aid · 7 Dec 2026</span><h2>{esc(TITLE)}</h2><article class='card' data-resource-card='{SLUG}'><p>{esc(HOOK)}</p><p><a href='/publications/{DATE}/{PAGE_SLUG}.html'>Open the five-check triage →</a> · <a href='/publications/{DATE}/{SLUG}.csv'>Download worksheet CSV</a></p><p><small>{esc(BOUNDARY)}</small></p></article></div></section>"
+    card = f"<section class='section'><div class='wrap'><span class='badge'>New cloud cost aid · 7 Dec 2026</span><h2>{esc(TITLE)}</h2><article class='card' data-resource-card='{SLUG}'><p>{esc(HOOK)}</p><p><a href='/publications/{DATE}/{PAGE_SLUG}.html'>Open the five-check triage →</a> · <a href='/publications/{DATE}/{SLUG}.csv'>Download worksheet CSV</a> · <a href='/publications/{DATE}/{SLUG}-answer-card.json'>Answer card JSON</a> · <a href='/publications/{DATE}/{SLUG}-proof-boundary.json'>Proof boundary</a></p><p><small>{esc(BOUNDARY)}</small></p></article></div></section>"
     anchor = '<footer class="footer">'
     if anchor not in text:
         raise RuntimeError("resources footer anchor not found")
@@ -160,7 +160,7 @@ if f"/publications/{DATE}/{PAGE_SLUG}.html" not in text:
 llms = ROOT / "llms.txt"
 text = llms.read_text(encoding="utf-8")
 if URL not in text:
-    llms.write_text(text.rstrip() + f"\n- [{TITLE}]({URL}) — five-check educational cloud bill spike triage with worksheet and proof boundary.\n", encoding="utf-8")
+    llms.write_text(text.rstrip() + f"\n- [{TITLE}]({URL}) — five-check educational cloud bill spike triage with worksheet, answer card JSON and proof-boundary JSON. Worksheet: {CSV_URL}. Answer card: {CARD_URL}. Proof boundary: {PROOF_URL}. No client result, saving, certification, ranking or guarantee claim.\n", encoding="utf-8")
 sitemap = ROOT / "sitemap.xml"
 text = sitemap.read_text(encoding="utf-8")
 for link, priority in [(URL, "0.7"), (PNG_URL, "0.5"), (SVG_URL, "0.5"), (CSV_URL, "0.5"), (CARD_URL, "0.5"), (PROOF_URL, "0.5"), (f"{BASE}/", "0.6")]:
