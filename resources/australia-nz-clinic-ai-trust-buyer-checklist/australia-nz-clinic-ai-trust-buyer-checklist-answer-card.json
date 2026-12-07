@@ -5,6 +5,12 @@
   "region": "Australia/New Zealand",
   "search_language": ["clinic not getting patients", "more bookings", "missed enquiries", "practice management software", "health information privacy", "human review", "AI/cloud cost owner"],
   "category_examples_observed": ["HotDoc", "Cliniko", "Healthengine", "Halaxy"],
+  "buyer_faq": [
+    {"question": "Is this a booking or practice-management product?", "answer": "No. It is an evidence-and-decision handoff before a shortlist."},
+    {"question": "Does more bookings prove patient growth?", "answer": "No. Record a baseline and measurement owner; do not infer demand, conversion or patient outcomes."},
+    {"question": "What should a clinic share for an initial review?", "answer": "Public or synthetic examples only; do not submit patient information, credentials, confidential billing exports or production data."},
+    {"question": "What makes this useful beside vendor documentation?", "answer": "It makes owner, data-boundary, human-review and recurring/usage-cost questions inspectable across categories."}
+  ],
   "comparison_download": "australia-nz-clinic-ai-trust-buyer-category-comparison.csv",
   "research_starting_points": [
     {"source": "Australian Digital Health Agency", "topic": "interoperability", "url": "https://www.digitalhealth.gov.au/healthcare-providers/initiatives-and-programs/interoperability"},
