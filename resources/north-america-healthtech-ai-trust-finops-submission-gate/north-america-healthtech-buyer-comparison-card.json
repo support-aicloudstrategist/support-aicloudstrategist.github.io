@@ -1,0 +1,55 @@
+{
+  "title": "North America healthtech buyer comparison card",
+  "reviewed": "2026-12-07",
+  "audience": "US and Canadian healthtech, patient-access and AI procurement teams",
+  "purpose": "A synthetic, no-PHI comparison lens for deciding what evidence to assemble before a shortlist or pilot response.",
+  "buyer_questions": [
+    "What patient-access or staff-capacity job is in scope, and what is explicitly out of scope?",
+    "What dated evidence can the vendor provide for data path, permissions, availability, security and human oversight?",
+    "Who owns cloud, API, token or GPU cost, and what would make the team Act, Investigate or Hold?"
+  ],
+  "comparison_lens": [
+    {
+      "category": "Healthcare cloud and data platforms",
+      "public_examples_checked": ["AWS for Healthcare & Life Sciences", "Google Cloud Healthcare API"],
+      "buyer_signal": "Infrastructure, healthcare data services, security/privacy questions and production-readiness context.",
+      "aics_role": "Capture workflow scope, evidence source/date, unresolved question, owner and stop rule around a chosen platform.",
+      "not_claimed": "Not a cloud platform, BAA, security certification or compliance conclusion."
+    },
+    {
+      "category": "Patient-access and intake software",
+      "public_examples_checked": ["Phreesia patient intake", "Luma Health platform", "Kyruus Health category"],
+      "buyer_signal": "Patient intake/access, staff capacity, patient experience, engagement and operational workflow language.",
+      "aics_role": "Make the job, handoff, exception owner, human review and bounded decision inspectable before tool selection.",
+      "not_claimed": "Not equivalent product scope, patient-growth evidence, conversion result or vendor ranking."
+    },
+    {
+      "category": "FinOps operating practice and tooling",
+      "public_examples_checked": ["FinOps Foundation Framework"],
+      "buyer_signal": "Shared accountability, personas, business value, Inform/Optimize/Operate and cost-ownership language.",
+      "aics_role": "Record workload, allocation confidence, cost owner, evidence gap and Act/Investigate/Hold state.",
+      "not_claimed": "Not FinOps certification, tooling replacement, savings result or ROI proof."
+    },
+    {
+      "category": "AICS evidence-handoff layer",
+      "public_examples_checked": [],
+      "buyer_signal": "A cross-functional handoff is unclear: who owns the question, what source supports it and what blocks approval?",
+      "aics_role": "Provide a bounded worksheet and decision register using public workflow context first; qualified owners make legal, privacy, security, clinical, procurement and finance decisions.",
+      "not_claimed": "Not a cloud, EHR, patient-access, legal, security, compliance or FinOps platform."
+    }
+  ],
+  "sources": [
+    {"name": "FinOps Foundation Framework", "url": "https://www.finops.org/framework/"},
+    {"name": "AWS for Healthcare & Life Sciences", "url": "https://aws.amazon.com/health/"},
+    {"name": "Google Cloud Healthcare API", "url": "https://cloud.google.com/healthcare-api"},
+    {"name": "Phreesia patient intake", "url": "https://www.phreesia.com/patient-intake/"},
+    {"name": "Luma Health platform", "url": "https://www.lumahealth.io/platform"}
+  ],
+  "proof_boundary": [
+    "Synthetic buyer education only; no patient, PHI/ePHI, personal, production or credential data.",
+    "Public category examples are compare-not-rank context, not endorsements or superiority claims.",
+    "No customer, testimonial, logo, certification, compliance, demand, ranking, savings, ROI, conversion or revenue claim.",
+    "Final human review remains required before external reuse."
+  ],
+  "next_step": "Use public information for one workflow fit review; do not send credentials, patient data, regulated data or production exports."
+}
