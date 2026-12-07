@@ -35,9 +35,13 @@ def test_exactly_one_morning_post_and_infographic_workflow():
 
 
 def test_discovery_and_daily_status():
-    assert f"/publications/{DATE}/{PAGE_SLUG}.html" in (ROOT / "resources/index.html").read_text(encoding="utf-8")
-    assert f"/publications/{DATE}/{SLUG}.png" in (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    assert PAGE_SLUG in (ROOT / "llms.txt").read_text(encoding="utf-8")
+    resources = (ROOT / "resources/index.html").read_text(encoding="utf-8")
+    llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    assert f"/resources/{SLUG}/" in resources
+    assert f"/resources/{SLUG}/" in llms
+    assert f"/resources/{SLUG}/" in sitemap
+    assert f"/publications/{DATE}/{SLUG}.png" in sitemap
     status_path = Path("/home/agent/.hermes/aicloudstrategist/publications") / f"daily-publication-status-{DATE}.json"
     status = json.loads(status_path.read_text(encoding="utf-8"))
     assert status["successful_posts_today"] == 1
