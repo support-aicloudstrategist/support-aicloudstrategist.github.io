@@ -7,6 +7,7 @@
 
 ## Evidence
 - [What an AI cost governance diagnostic delivers](https://aicloudstrategist.com/resources/ai-cost-governance-diagnostic/): fixed-fee diagnostic scope, ownership map and boundaries; no savings-percent claim.
+- [AI cost governance diagnostic answer card](https://aicloudstrategist.com/resources/ai-cost-governance-diagnostic/ai-cost-governance-diagnostic-answer-card.json): machine-readable buyer questions, scope, commercial boundary and proof boundary; no customer or savings result claim.
 - [Cloud and AI cost governance before you cut](https://aicloudstrategist.com/resources/cloud-ai-cost-governance-before-you-cut/): assigned, shared and unallocated spend before an act, investigate or hold decision.
 - [How to read a cloud bill](https://aicloudstrategist.com/resources/how-to-read-a-cloud-bill/): reconcile AWS, Azure or GCP billing exports and assign ownership; synthetic education only.
 - [Cloud cost ownership guide](https://aicloudstrategist.com/resources/what-is-cloud-cost-ownership/): tie spend to accountable teams without averaging shared platforms into false certainty.

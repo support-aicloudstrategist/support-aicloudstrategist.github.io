@@ -1,0 +1,25 @@
+{
+  "title": "What an AI cost governance diagnostic delivers",
+  "url": "https://aicloudstrategist.com/resources/ai-cost-governance-diagnostic/",
+  "audience": "Product SaaS and AI companies assigning owners to cloud, AI, Kubernetes or GPU spend",
+  "buyer_questions": [
+    {
+      "question": "Is an AI cost governance diagnostic the same as a FinOps tool?",
+      "answer": "No. Tools show spend; the diagnostic maps accountable owners and the next Act, Investigate or Hold decisions. Buyers may use both."
+    },
+    {
+      "question": "Do you guarantee savings?",
+      "answer": "No. The deliverable provides evidence-backed owners and safe next actions. Outcomes depend on client implementation; there is no savings-share or savings-percent promise."
+    },
+    {
+      "question": "What does the diagnostic include?",
+      "answer": "A typical single-estate pack includes an ownership map, service or cost-driver view, decision register and a 30-day Act, Investigate or Hold plan."
+    },
+    {
+      "question": "How do we start?",
+      "answer": "Request a free fit check using public business context only. Do not submit credentials, raw billing files or confidential data through the public form."
+    }
+  ],
+  "commercial_boundary": "Fixed-fee scope is confirmed in writing after fit review. No production changes are performed through the public website.",
+  "proof_boundary": "Published service education only. Not a customer case study, savings result, ROI claim, certification, compliance assessment, audit, guarantee or revenue evidence."
+}
