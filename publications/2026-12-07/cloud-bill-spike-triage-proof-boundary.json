@@ -1,0 +1,19 @@
+{
+  "classification": "synthetic educational buyer aid",
+  "review_required": true,
+  "excluded_inputs": [
+    "credentials",
+    "secrets",
+    "production exports",
+    "personal data",
+    "regulated data"
+  ],
+  "claims_not_made": [
+    "customer result",
+    "saving",
+    "certification",
+    "ranking",
+    "guarantee"
+  ],
+  "safe_use": "Use as an educational first-pass triage aid; authorized owners and local procedures control financial and production decisions."
+}

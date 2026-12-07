@@ -1,0 +1,6 @@
+check,area,inspect,safe_instruction
+1,Confirm the signal,Period · Currency · Scope · Freshness · Window,"Check the billing period, currency, account or scope, report freshness and comparison window."
+2,Locate the change,Service · Account · Region · Tag · Time,"Break down the change by service, account, region, tag or category, and time window."
+3,Separate possible causes,Usage · Rate · Coverage · Credits · Reporting,"Compare usage, price or rate, commitment coverage, credits or refunds, and reporting or tag changes."
+4,Preserve the evidence,Timestamp · Filters · Evidence link · Owner note,"Record approved evidence locations. Do not copy credentials, secrets, personal data or regulated data."
+5,Route the decision,Monitor · Investigate · Contain · Approve change · Next check,An authorized owner controls the action and records the next check.

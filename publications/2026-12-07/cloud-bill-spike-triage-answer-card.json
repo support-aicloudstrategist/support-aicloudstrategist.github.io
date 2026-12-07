@@ -1,0 +1,48 @@
+{
+  "topic": "Cloud Bill Spike Triage: 5 Checks Before You Act",
+  "date": "2026-12-07",
+  "slot": "morning",
+  "url": "https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage.html",
+  "infographic": "https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage.png",
+  "worksheet": "https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage.csv",
+  "checks": [
+    {
+      "check": "1",
+      "area": "Confirm the signal",
+      "inspect": "Period \u00b7 Currency \u00b7 Scope \u00b7 Freshness \u00b7 Window",
+      "safe_instruction": "Check the billing period, currency, account or scope, report freshness and comparison window."
+    },
+    {
+      "check": "2",
+      "area": "Locate the change",
+      "inspect": "Service \u00b7 Account \u00b7 Region \u00b7 Tag \u00b7 Time",
+      "safe_instruction": "Break down the change by service, account, region, tag or category, and time window."
+    },
+    {
+      "check": "3",
+      "area": "Separate possible causes",
+      "inspect": "Usage \u00b7 Rate \u00b7 Coverage \u00b7 Credits \u00b7 Reporting",
+      "safe_instruction": "Compare usage, price or rate, commitment coverage, credits or refunds, and reporting or tag changes."
+    },
+    {
+      "check": "4",
+      "area": "Preserve the evidence",
+      "inspect": "Timestamp \u00b7 Filters \u00b7 Evidence link \u00b7 Owner note",
+      "safe_instruction": "Record approved evidence locations. Do not copy credentials, secrets, personal data or regulated data."
+    },
+    {
+      "check": "5",
+      "area": "Route the decision",
+      "inspect": "Monitor \u00b7 Investigate \u00b7 Contain \u00b7 Approve change \u00b7 Next check",
+      "safe_instruction": "An authorized owner controls the action and records the next check."
+    }
+  ],
+  "minimum_handoff": "Signal \u00b7 Scope \u00b7 Change window \u00b7 Evidence link \u00b7 Owner \u00b7 Decision \u00b7 Next check",
+  "boundary": "Educational cloud cost-operations material only \u2014 not financial, accounting, contractual, security, production or incident-response advice. No client result, saving, certification, ranking or guarantee is claimed.",
+  "proof_boundary_manifest": "https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage-proof-boundary.json",
+  "bounded_next_step": {
+    "label": "Request a fit review",
+    "url": "https://aicloudstrategist.com/request-fit-review/",
+    "intake_boundary": "Public information only; do not send credentials, production exports, personal data or regulated data."
+  }
+}

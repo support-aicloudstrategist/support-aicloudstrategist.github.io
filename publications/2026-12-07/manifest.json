@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-07",
+  "posts": [
+    {
+      "slot": "morning",
+      "title": "Cloud Bill Spike Triage: 5 Checks Before You Act",
+      "slug": "cloud-bill-spike-triage",
+      "url": "https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage.html",
+      "visual": "https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage.png",
+      "worksheet": "https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage.csv",
+      "answer_card": "https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage-answer-card.json",
+      "proof_boundary_manifest": "https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage-proof-boundary.json",
+      "repository": "https://github.com/support-aicloudstrategist/support-aicloudstrategist.github.io/blob/main/publications/2026-12-07/cloud-bill-spike-triage.html",
+      "boundary": "Educational cloud cost-operations material only \u2014 not financial, accounting, contractual, security, production or incident-response advice. No client result, saving, certification, ranking or guarantee is claimed."
+    }
+  ]
+}
