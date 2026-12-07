@@ -37,6 +37,7 @@
 
 ## Priority revenue-ready answer-engine routes
 These routes are the clearest buyer-to-scope paths currently published. They are educational or commercial-entry pages, not proof of demand or outcomes.
+- [Evidence before automation](https://aicloudstrategist.com/resources/#evidence-before-automation): compare tools, define one repetitive task, and inspect a sample diagnostic before spend; synthetic education only.
 - [Pricing and scope](https://aicloudstrategist.com/pricing/): published fixed-fee starting points and fit-review boundary before sensitive evidence transfer.
 - [Request a diagnostic fit check](https://aicloudstrategist.com/request-fit-review/): public-information intake; do not submit credentials or confidential data.
 - [Sample diagnostic deliverable](https://aicloudstrategist.com/resources/sample-diagnostic-deliverable/): representative synthetic pack showing ownership map, decision register and 30-day action plan.
