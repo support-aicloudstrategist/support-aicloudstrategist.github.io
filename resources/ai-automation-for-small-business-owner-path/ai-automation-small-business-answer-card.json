@@ -1,0 +1,10 @@
+{
+  "title": "AI automation for small business: safe owner path",
+  "audience": "Small-business owners evaluating one repetitive workflow",
+  "search_phrases": ["AI automation for small business", "small business AI automation", "how to automate a small business safely"],
+  "answer": "Start with one bounded, repetitive task. Name the accountable owner, define allowed inputs and spend/retry limits, compare a small synthetic or redacted test with today's manual path, and keep a human stop rule for money, identity, sensitive data, external commitments and uncertain exceptions.",
+  "checks": ["Choose one task", "Assign one owner", "Set data, spend and retry limits", "Compare a small test", "Keep a human stop and rollback rule"],
+  "decision": {"act": "Quality, ownership and cost are understood.", "investigate": "The workflow, exception path or vendor handoff is unclear.", "hold": "Data, permissions, safety or spend cannot be controlled."},
+  "proof_boundary": "Synthetic buyer education only. This is not a customer case study, productivity guarantee, savings claim, ROI result, legal opinion or compliance assessment.",
+  "updated": "2026-12-07"
+}
