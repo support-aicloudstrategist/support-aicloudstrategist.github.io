@@ -1,0 +1,37 @@
+{
+  "type": "buyer_answer_card",
+  "title": "AICloudStrategist pricing and scope",
+  "canonical_url": "https://aicloudstrategist.com/pricing/",
+  "last_verified": "2026-12-07",
+  "purpose": "A plain-language commercial boundary for the Cloud and AI Cost Governance Diagnostic.",
+  "offers": [
+    {
+      "name": "Free fit review",
+      "price": "USD 0",
+      "scope": "30-minute suitability and scoping conversation; no billing files required."
+    },
+    {
+      "name": "Single-estate diagnostic",
+      "price": "Typically USD 2,500–3,000 or INR 75,000–1,00,000 plus applicable taxes",
+      "scope": "One agreed estate and billing period; final fixed fee is confirmed in writing after scope."
+    },
+    {
+      "name": "Complex multi-cloud or GPU diagnostic",
+      "price": "Typically USD 5,500–12,000; final scope and fee are confirmed in writing",
+      "scope": "For multi-cloud, Kubernetes-heavy, GPU/model or shared-platform ownership questions."
+    }
+  ],
+  "commercial_boundary": {
+    "fee_timing": "A written fixed fee follows the fit review and precedes sensitive evidence transfer.",
+    "savings_share": "Never contingent on claimed savings.",
+    "production_changes": "Not executed by AICloudStrategist.",
+    "guarantees": "No savings, ROI or customer-outcome guarantee is claimed.",
+    "initial_intake": "Do not submit credentials, billing files or confidential information through the website form."
+  },
+  "deliverables": [
+    "Owned spend map",
+    "Act / Investigate / Hold decision register",
+    "30-day action plan"
+  ],
+  "next_step": "Use the free fit review to confirm suitability, estate boundary and the written fee before proceeding."
+}
