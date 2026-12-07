@@ -12,6 +12,18 @@
       "proof_boundary_manifest": "https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage-proof-boundary.json",
       "repository": "https://github.com/support-aicloudstrategist/support-aicloudstrategist.github.io/blob/main/publications/2026-12-07/unexpected-cloud-cost-triage.html",
       "boundary": "Educational cloud cost-operations material only \u2014 not financial, accounting, contractual, security, production or incident-response advice. No client result, saving, certification, ranking or guarantee is claimed."
+    },
+    {
+      "slot": "evening",
+      "title": "Human Review Gate: 6 Questions Before an AI Output Is Used",
+      "slug": "human-review-gate",
+      "url": "https://aicloudstrategist.com/publications/2026-12-07/human-review-gate.html",
+      "visual": "https://aicloudstrategist.com/publications/2026-12-07/human-review-gate.png",
+      "worksheet": "https://aicloudstrategist.com/publications/2026-12-07/human-review-gate.csv",
+      "answer_card": "https://aicloudstrategist.com/publications/2026-12-07/human-review-gate-answer-card.json",
+      "proof_boundary_manifest": "https://aicloudstrategist.com/publications/2026-12-07/human-review-gate-proof-boundary.json",
+      "repository": "https://github.com/support-aicloudstrategist/support-aicloudstrategist.github.io/blob/main/publications/2026-12-07/human-review-gate.html",
+      "boundary": "Educational AI workflow material only \u2014 not legal, compliance, security, privacy, financial, medical, employment, production or incident-response advice. No client result, certification, ranking, saving or guarantee is claimed."
     }
   ]
 }

@@ -1,0 +1,54 @@
+{
+  "topic": "Human Review Gate: 6 Questions Before an AI Output Is Used",
+  "date": "2026-12-07",
+  "slot": "evening",
+  "url": "https://aicloudstrategist.com/publications/2026-12-07/human-review-gate.html",
+  "infographic": "https://aicloudstrategist.com/publications/2026-12-07/human-review-gate.png",
+  "worksheet": "https://aicloudstrategist.com/publications/2026-12-07/human-review-gate.csv",
+  "questions": [
+    {
+      "question": "1",
+      "review_area": "Purpose",
+      "prompt": "What approved task is this output meant to support?",
+      "review_label": "Task + audience"
+    },
+    {
+      "question": "2",
+      "review_area": "Source",
+      "prompt": "Which approved sources support it?",
+      "review_label": "Relevant + current"
+    },
+    {
+      "question": "3",
+      "review_area": "Accuracy",
+      "prompt": "What can be verified?",
+      "review_label": "Names \u00b7 Dates \u00b7 Numbers \u00b7 Links \u00b7 Calculations \u00b7 Quotes"
+    },
+    {
+      "question": "4",
+      "review_area": "Risk",
+      "prompt": "What could go wrong if it is wrong?",
+      "review_label": "People \u00b7 Money \u00b7 Access \u00b7 Privacy \u00b7 Security \u00b7 Operations \u00b7 Reputation"
+    },
+    {
+      "question": "5",
+      "review_area": "Authority",
+      "prompt": "Who is allowed to approve or act?",
+      "review_label": "Generation \u2260 approval"
+    },
+    {
+      "question": "6",
+      "review_area": "Record",
+      "prompt": "What should be retained?",
+      "review_label": "Source \u00b7 Reviewer \u00b7 Decision \u00b7 Date \u00b7 Next step"
+    }
+  ],
+  "minimum_review_record": "Purpose \u00b7 Sources \u00b7 Checks performed \u00b7 Risk level \u00b7 Reviewer \u00b7 Decision \u00b7 Date \u00b7 Next step",
+  "boundary": "Educational AI workflow material only \u2014 not legal, compliance, security, privacy, financial, medical, employment, production or incident-response advice. No client result, certification, ranking, saving or guarantee is claimed.",
+  "proof_boundary_manifest": "https://aicloudstrategist.com/publications/2026-12-07/human-review-gate-proof-boundary.json",
+  "bounded_next_step": {
+    "label": "Request a fit review",
+    "url": "https://aicloudstrategist.com/request-fit-review/",
+    "intake_boundary": "Public information only; do not send credentials, production exports, personal data or regulated data."
+  }
+}

@@ -1,0 +1,7 @@
+question,review_area,prompt,review_label
+1,Purpose,What approved task is this output meant to support?,Task + audience
+2,Source,Which approved sources support it?,Relevant + current
+3,Accuracy,What can be verified?,Names · Dates · Numbers · Links · Calculations · Quotes
+4,Risk,What could go wrong if it is wrong?,People · Money · Access · Privacy · Security · Operations · Reputation
+5,Authority,Who is allowed to approve or act?,Generation ≠ approval
+6,Record,What should be retained?,Source · Reviewer · Decision · Date · Next step
