@@ -1,0 +1,12 @@
+{
+  "title": "Too much manual work? A safe AI automation owner path",
+  "url": "https://aicloudstrategist.com/resources/manual-work-taking-too-long-owner-path/",
+  "audience": "Teams evaluating AI automation for repetitive work",
+  "buyer_questions": [
+    {"question":"What should we automate first when manual work takes too long?","answer":"Choose one repeatable task with clear inputs, a reviewable output and a named owner. Start with a small synthetic or redacted sample."},
+    {"question":"How do we test AI automation without losing control?","answer":"Set data exclusions, permissions, retry and spend limits, a human approval step and a stop rule before comparing the test with today's manual path."},
+    {"question":"What if we cannot measure the current manual process?","answer":"Hold the decision and record a lightweight baseline: sample size, elapsed time, rework, exceptions, owner and current tool cost."}
+  ],
+  "five_checks": ["name task and owner","bound inputs and permissions","capture a small baseline","review output and exceptions","act, investigate or hold"],
+  "proof_boundary": "Synthetic buyer education only. This is not a customer case study, productivity result, savings claim, legal opinion, compliance assessment or revenue evidence."
+}
