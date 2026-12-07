@@ -43,4 +43,4 @@ def test_discovery_and_daily_status():
     assert status["successful_posts_today"] == 1
     assert status["morning"] == "published"
     assert status["evening"] == "not yet due"
-    assert status["successful_portals"] == 2
+    assert status["successful_portals"] == 1

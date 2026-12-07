@@ -141,12 +141,12 @@ page = f"""<!doctype html><html lang='en-IN'><head><meta charset='utf-8'><meta n
 manifest = {"date": DATE, "posts": [{"slot": SLOT, "title": TITLE, "slug": SLUG, "url": URL, "visual": PNG_URL, "worksheet": CSV_URL, "answer_card": CARD_URL, "proof_boundary_manifest": PROOF_URL, "repository": REPO_URL, "boundary": BOUNDARY}]}
 (pub / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 (pub / "index.html").write_text(f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>AICS publications — {DATE}</title><link rel='canonical' href='{BASE}/'></head><body><main><h1>AICS publications — {DATE}</h1><ul><li><strong>Morning:</strong> <a href='{PAGE_SLUG}.html'>{esc(TITLE)}</a> · <a href='{SLUG}.png'>infographic</a> · <a href='{SLUG}.csv'>worksheet</a></li></ul></main></body></html>", encoding="utf-8")
-(pub / "publish-log.md").write_text(f"# Publish log — {DATE}\n\n## Published / verified\n- AICS website / GitHub Pages — Morning: {URL}\n- GitHub repository / deployment evidence — Morning: {REPO_URL}\n\n## Infographic\n- {PNG_URL}\n- {REPO_PNG}\n\n## Verification boundary\n- {BOUNDARY}\n", encoding="utf-8")
+(pub / "publish-log.md").write_text(f"# Publish log — {DATE}\n\n## Published / verified\n- GitHub repository / deployment evidence — Morning: {REPO_URL}\n\n## Infographic\n- {REPO_PNG}\n\n## Verification boundary\n- {BOUNDARY}\n", encoding="utf-8")
 mirror_root = Path("/home/agent/.hermes/aicloudstrategist/publications")
 mirror = mirror_root / DATE
 mirror.mkdir(parents=True, exist_ok=True)
 shutil.copy2(pub / "publish-log.md", mirror / "publish-log.md")
-status = {"date": DATE, "timezone": "Asia/Kolkata", "successful_posts_today": 1, "target_posts_today": 2, "morning": "published", "evening": "not yet due", "successful_portals": 2, "links": [URL, REPO_URL]}
+status = {"date": DATE, "timezone": "Asia/Kolkata", "successful_posts_today": 1, "target_posts_today": 2, "morning": "published", "evening": "not yet due", "successful_portals": 1, "links": [REPO_URL]}
 (mirror_root / f"daily-publication-status-{DATE}.json").write_text(json.dumps(status, indent=2), encoding="utf-8")
 
 resources = ROOT / "resources" / "index.html"
