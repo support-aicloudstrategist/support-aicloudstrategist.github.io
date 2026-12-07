@@ -1,0 +1,7 @@
+check_id,evidence_question,why_it_matters,safe_output
+1,"Is the WhatsApp lead source and narrow intent recorded?","Source gaps make demand and ownership impossible to inspect.","Source and intent register"
+2,"Does every open conversation have a named owner, next action and due time?","Shared inbox activity is not ownership evidence.","Owned follow-up queue"
+3,"Are business-hours, after-hours and aged conversations separated?","Different response windows need different review.","Response-window queue"
+4,"Are identity, payment, complaint, sensitive-data and uncertain-intent messages routed to a human?","High-risk or unclear messages should not be AI-only.","Human-review and escalation log"
+5,"Are outcomes recorded as bounded states instead of implied conversions?","A sent reply is not proof of a sale or lead conversion.","Outcome-state register"
+6,"Who can pause automation and restore human handoff when a stop rule fires?","Reversibility must be owned before production use.","Pause and rollback register"
