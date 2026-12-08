@@ -2,7 +2,16 @@
   "title": "North America healthtech AI trust and FinOps submission gate",
   "classification": "synthetic educational buyer aid",
   "region": "North America",
-  "reviewed": "2026-12-06",
+  "reviewed": "2026-12-08",
+  "research_note": "2026-12-08 refresh: public category language was checked against the existing source register; live external retrieval was unavailable in this run because DNS resolution failed for several sources and HHS returned HTTP 403. No ranking, demand or outcome conclusion is made.",
+  "buyer_language": [
+    "patient access and intake",
+    "staff capacity and patient experience",
+    "security, privacy and vendor evidence",
+    "interoperability and data-path questions",
+    "cloud, API, token or GPU cost ownership",
+    "human review, exception handling and rollback"
+  ],
   "buyer_questions": [
     "What should a US or Canadian healthtech team prepare before submitting an AI vendor review?",
     "How do patient-access growth and AI trust fit in one buyer packet?",

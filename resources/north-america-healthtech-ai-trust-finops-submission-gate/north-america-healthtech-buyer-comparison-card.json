@@ -1,7 +1,16 @@
 {
   "title": "North America healthtech buyer comparison card",
-  "reviewed": "2026-12-07",
   "audience": "US and Canadian healthtech, patient-access and AI procurement teams",
+  "reviewed": "2026-12-08",
+  "research_note": "2026-12-08 refresh: category-language hypotheses were retained from the public source register. Live retrieval was partially blocked in this run (DNS failure for several sources; HHS HTTP 403), so search position, demand and vendor performance are unverified.",
+  "buyer_language": [
+    "patient access and intake",
+    "staff capacity and patient experience",
+    "security, privacy and vendor evidence",
+    "interoperability and data-path questions",
+    "cloud, API, token or GPU cost ownership",
+    "human review, exception handling and rollback"
+  ],
   "purpose": "A synthetic, no-PHI comparison lens for deciding what evidence to assemble before a shortlist or pilot response.",
   "buyer_questions": [
     "What patient-access or staff-capacity job is in scope, and what is explicitly out of scope?",
