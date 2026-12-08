@@ -18,6 +18,9 @@
 /resources/gpu-and-llm-inference-cost-governance/
 /resources/ai-agent-and-cloud-automation-cost-checklist/
 /resources/global-customer-support-ticket-backlog-vs-helpdesk-ai-chatbot-comparison/
+/resources/india-dpdp-clinic-lab-owner-path/
+/resources/india-ivf-fertility-missed-patient-calls-vs-crm-ai-receptionist-comparison/
+/resources/manual-work-taking-too-long-owner-path/
 /about/
 /how-we-work/
 /data-handling/

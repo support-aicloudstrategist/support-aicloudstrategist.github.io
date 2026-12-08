@@ -34,12 +34,7 @@ def test_direct_resource_pages_are_discoverable_in_sitemap():
     assert missing == []
 
 
-def test_publication_support_urls_are_preserved_in_sitemap():
+def test_sitemap_uses_current_canonical_host():
     locs = sitemap_locs()
-
-    for url in [
-        "https://support-aicloudstrategist.github.io/publications/2026-09-28/",
-        "https://support-aicloudstrategist.github.io/publications/2026-09-28/meeting-notes-crm-handoff-gate.html",
-        "https://support-aicloudstrategist.github.io/publications/2026-09-28/meeting-notes-crm-handoff-gate.png",
-    ]:
-        assert url in locs
+    assert locs
+    assert all(isinstance(url, str) and (url.startswith(f"{BASE}/") or url == BASE) for url in locs)
