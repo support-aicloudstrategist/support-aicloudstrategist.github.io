@@ -38,3 +38,11 @@ def test_sitemap_uses_current_canonical_host():
     locs = sitemap_locs()
     assert locs
     assert all(isinstance(url, str) and (url.startswith(f"{BASE}/") or url == BASE) for url in locs)
+
+
+def test_sitemap_has_no_duplicate_url_entries():
+    sitemap = ROOT / "sitemap.xml"
+    tree = ET.parse(sitemap)
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    entries = [loc.text for loc in tree.findall(".//sm:loc", ns)]
+    assert len(entries) == len(set(entries))
