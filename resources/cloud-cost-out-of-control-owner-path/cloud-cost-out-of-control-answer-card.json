@@ -1,0 +1,11 @@
+{
+  "title": "Cloud costs out of control owner path",
+  "query_phrases": ["cloud costs out of control", "why is my cloud bill so high", "unexpected cloud bill increase"],
+  "answer": "Before cutting cloud spend, confirm the billing window and scope, separate usage from rates and commitments, name the accountable service and finance owners, check workload impact, record an Act/Investigate/Hold gate, and preserve rollback for any authorized change.",
+  "checks": ["billing window and scope", "usage, rates and commitments", "accountable owner", "workload impact", "review gate", "rollback path"],
+  "decision_states": ["Act", "Investigate", "Hold"],
+  "safe_first_pass": "Use public, redacted or synthetic field names only; do not submit credentials, secrets, production exports, personal data or regulated data.",
+  "proof_boundary": "Synthetic buyer education only. No customer savings, ROI, compliance, ranking, certification or guaranteed reduction claim.",
+  "next_step": "Use the checks to prepare a bounded fit-review conversation.",
+  "next_step_url": "https://aicloudstrategist.com/request-fit-review/"
+}
