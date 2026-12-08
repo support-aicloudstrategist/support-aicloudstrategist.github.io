@@ -1,0 +1,65 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Before You Automate a Business Workflow: 6 Questions",
+  "description": "A practical educational checklist for defining triggers, inputs, rules, exceptions, human review, and evidence before automating a recurring business workflow.",
+  "image": [
+    "https://aicloudstrategist.com/publications/2026-12-08/workflow-automation-questions.png",
+    "https://aicloudstrategist.com/publications/2026-12-08/workflow-automation-questions.svg"
+  ],
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": {
+    "@type": "Organization",
+    "name": "AICloudStrategist"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AICloudStrategist"
+  },
+  "mainEntityOfPage": "https://aicloudstrategist.com/publications/2026-12-08/workflow-automation-questions.html",
+  "about": [
+    "workflow automation",
+    "human review",
+    "exception handling",
+    "decision evidence"
+  ],
+  "hasPart": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Trigger",
+      "text": "What exact event starts the workflow?"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Inputs",
+      "text": "Which fields, files, permissions, and source systems are required?"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Rules",
+      "text": "Which decisions are deterministic, and which require judgement?"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Exceptions",
+      "text": "What can fail, arrive late, be missing, or conflict?"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Human Gate",
+      "text": "Which high-impact, unusual, or irreversible actions require authorized review?"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "Evidence",
+      "text": "What input, output, status, owner, timestamp, and decision record must be retained?"
+    }
+  ]
+}

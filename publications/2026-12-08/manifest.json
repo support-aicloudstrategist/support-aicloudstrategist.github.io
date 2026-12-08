@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-08",
+  "posts": [
+    {
+      "slot": "morning",
+      "title": "Before You Automate a Business Workflow: 6 Questions",
+      "slug": "workflow-automation-questions",
+      "url": "https://aicloudstrategist.com/publications/2026-12-08/workflow-automation-questions.html",
+      "visual": "https://aicloudstrategist.com/publications/2026-12-08/workflow-automation-questions.png",
+      "worksheet": "https://aicloudstrategist.com/publications/2026-12-08/workflow-automation-questions.csv",
+      "answer_card": "https://aicloudstrategist.com/publications/2026-12-08/workflow-automation-questions-answer-card.json",
+      "proof_boundary_manifest": "https://aicloudstrategist.com/publications/2026-12-08/workflow-automation-questions-proof-boundary.json",
+      "repository": "https://github.com/support-aicloudstrategist/support-aicloudstrategist.github.io/blob/main/publications/2026-12-08/workflow-automation-questions.html",
+      "boundary": "Educational workflow-design material only \u2014 not legal, compliance, security, privacy, financial, employment, safety, production, or professional advice. No client result, certification, ranking, saving, or guarantee is claimed."
+    }
+  ]
+}

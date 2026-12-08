@@ -1,0 +1,7 @@
+number,question,workflow_answer,owner,evidence,status
+1,"Trigger: What exact event starts the workflow?",,,,
+2,"Inputs: Which fields, files, permissions, and source systems are required?",,,,
+3,"Rules: Which decisions are deterministic, and which require judgement?",,,,
+4,"Exceptions: What can fail, arrive late, be missing, or conflict?",,,,
+5,"Human Gate: Which high-impact, unusual, or irreversible actions require authorized review?",,,,
+6,"Evidence: What input, output, status, owner, timestamp, and decision record must be retained?",,,,
