@@ -28,8 +28,11 @@ ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
 listed={node.text.replace(BASE,"") for node in root.findall("s:url/s:loc",ns)}
 expected=set(ROUTES)
 failures=[r for r in results if r["status"] != 200 or not r["indexable_header"]]
-if listed != expected:
-    failures.append({"sitemap_missing":sorted(expected-listed),"sitemap_extra":sorted(listed-expected)})
+# The sitemap is a site-wide index, while ROUTES is the deliberately smaller
+# acquisition-critical set. Extra valid sitemap URLs are expected; only a
+# missing priority route should fail the monitor.
+if not expected.issubset(listed):
+    failures.append({"sitemap_missing":sorted(expected-listed)})
 
 report={"ok":not failures,"base":BASE,"routes_checked":len(results),"results":results,"failures":failures}
 out=ROOT / "monitoring" / "latest-technical.json"; out.parent.mkdir(exist_ok=True); out.write_text(json.dumps(report,indent=2)+"\n")
