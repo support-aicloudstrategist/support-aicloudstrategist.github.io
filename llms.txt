@@ -6,7 +6,7 @@
 - [Cloud and AI Economics](https://aicloudstrategist.com/services/): cost ownership, allocation, unit economics and safe action planning.
 
 ## Evidence
-- [How to choose an AI tool without fake ROI claims](https://aicloudstrategist.com/resources/ai-tool-buying-proof-checklist/): six buyer checks for the job, owner, baseline, data boundary, human review and stop rule before spend; synthetic education only, with no customer, savings, ROI, compliance or ranking claim.
+- [How to choose an AI tool without fake ROI claims](https://aicloudstrategist.com/resources/ai-tool-buying-proof-checklist/): six buyer checks for the job, owner, baseline, data boundary, human review and stop rule before spend; worksheet: https://aicloudstrategist.com/resources/ai-tool-buying-proof-checklist/ai-tool-buying-proof-checklist.csv; answer card: https://aicloudstrategist.com/resources/ai-tool-buying-proof-checklist/ai-tool-buying-proof-checklist-answer-card.json. Synthetic education only, with no customer, savings, ROI, compliance or ranking claim.
 - [What an AI cost governance diagnostic delivers](https://aicloudstrategist.com/resources/ai-cost-governance-diagnostic/): fixed-fee diagnostic scope, ownership map and boundaries; no savings-percent claim.
 - [AI cost governance diagnostic answer card](https://aicloudstrategist.com/resources/ai-cost-governance-diagnostic/ai-cost-governance-diagnostic-answer-card.json): machine-readable buyer questions, scope, commercial boundary and proof boundary; no customer or savings result claim.
 - [Cloud and AI cost governance before you cut](https://aicloudstrategist.com/resources/cloud-ai-cost-governance-before-you-cut/): assigned, shared and unallocated spend before an act, investigate or hold decision.

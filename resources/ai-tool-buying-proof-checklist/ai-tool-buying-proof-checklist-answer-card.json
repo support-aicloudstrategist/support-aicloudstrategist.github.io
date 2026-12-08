@@ -1,0 +1,11 @@
+{
+  "title": "AI tool buying proof checklist",
+  "query_phrases": ["how to choose an AI tool", "AI tool buying checklist", "compare AI tools without fake ROI"],
+  "answer": "Before buying an AI tool, define one exact job, name the result owner and pause authority, capture a dated baseline, mark data that must stay out, define human-review cases, and set a spend limit, timebox, failure threshold and rollback path.",
+  "decision_states": ["Act", "Investigate", "Hold"],
+  "safe_first_pass": "Use synthetic or redacted examples and field names; do not submit credentials, confidential data, patient data or production exports.",
+  "proof_boundary": "Synthetic buyer education only. No customer, demand, vendor-performance, savings, ROI, certification, legal-compliance, ranking or revenue claim.",
+  "worksheet_url": "https://aicloudstrategist.com/resources/ai-tool-buying-proof-checklist/ai-tool-buying-proof-checklist.csv",
+  "next_step": "Use the worksheet to prepare a bounded fit-review conversation.",
+  "next_step_url": "https://aicloudstrategist.com/request-fit-review/"
+}

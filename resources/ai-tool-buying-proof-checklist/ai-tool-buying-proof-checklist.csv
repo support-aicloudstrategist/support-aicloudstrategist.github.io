@@ -1,0 +1,7 @@
+check_id,evidence_question,why_it_matters,safe_output
+1,"What exact recurring job, trigger, input, output and exception are changing?","A vague AI goal cannot be tested or owned.","One-job pilot brief"
+2,"Who owns the result and who can pause the workflow?","Tool administration is not accountability or rollback authority.","Named owner and pause authority"
+3,"What small baseline evidence exists before testing?","A baseline prevents demos or invented comparisons becoming outcome claims.","Dated baseline register"
+4,"What confidential, personal, regulated or credential-bearing data must stay out?","Redacted or synthetic inputs reduce avoidable exposure during evaluation.","Data-boundary register"
+5,"Which cases require human review, hold or escalation?","Uncertain, sensitive or high-risk outputs should not be AI-only.","Review and escalation gate"
+6,"What spend limit, timebox, failure threshold and rollback path stop the test?","A bounded experiment preserves reversibility before production access.","Stop and rollback register"
