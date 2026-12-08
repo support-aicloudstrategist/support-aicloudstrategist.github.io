@@ -1,0 +1,7 @@
+{
+  "asset":"exception-register-before-automation",
+  "status":"synthetic_internal_education",
+  "claims_not_made":["customer result","production control","audit","legal advice","compliance advice","security advice","privacy advice","savings","ROI","certification","ranking","guarantee"],
+  "inputs_used":"Invented worksheet rows only; no client, patient, personal, credential, production, or regulated data.",
+  "safe_next_step":"Use the worksheet to map a real workflow with an authorized owner; keep sensitive records out of the first discussion and require human review before external reuse."
+}

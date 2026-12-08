@@ -1,0 +1,12 @@
+{
+  "@context":"https://schema.org",
+  "@type":"Article",
+  "headline":"Before Automation: Build an Exception Register",
+  "description":"A practical exception-register template for deciding what an automated workflow must hold, escalate, or send to human review.",
+  "datePublished":"2026-12-08",
+  "mainEntityOfPage":"https://aicloudstrategist.com/publications/2026-12-08/exception-register-before-automation.html",
+  "about":["workflow automation","exception handling","human review","rollback"],
+  "fields":["signal","impact","action","owner","evidence","deadline","rollback"],
+  "decision_rule":"Do not automate a high-impact exception until its owner, bounded action, review deadline, and stop or rollback rule are explicit.",
+  "asset_boundary":"Synthetic educational material; not customer proof or a production control."
+}

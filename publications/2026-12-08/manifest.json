@@ -13,5 +13,17 @@
       "repository": "https://github.com/support-aicloudstrategist/support-aicloudstrategist.github.io/blob/main/publications/2026-12-08/workflow-automation-questions.html",
       "boundary": "Educational workflow-design material only \u2014 not legal, compliance, security, privacy, financial, employment, safety, production, or professional advice. No client result, certification, ranking, saving, or guarantee is claimed."
     }
+    ,{
+      "slot": "evening",
+      "title": "Before Automation: Build an Exception Register",
+      "slug": "exception-register-before-automation",
+      "url": "https://aicloudstrategist.com/publications/2026-12-08/exception-register-before-automation.html",
+      "visual": "https://aicloudstrategist.com/publications/2026-12-08/exception-register-before-automation.svg",
+      "worksheet": "https://aicloudstrategist.com/publications/2026-12-08/exception-register-before-automation.csv",
+      "answer_card": "https://aicloudstrategist.com/publications/2026-12-08/exception-register-before-automation-answer-card.json",
+      "proof_boundary_manifest": "https://aicloudstrategist.com/publications/2026-12-08/exception-register-before-automation-proof-boundary.json",
+      "repository": "https://github.com/support-aicloudstrategist/support-aicloudstrategist.github.io/blob/main/publications/2026-12-08/exception-register-before-automation.html",
+      "boundary": "Synthetic educational workflow-design material only; not customer proof, a production control, advice, savings/ROI evidence, certification, ranking, or guarantee."
+    }
   ]
 }

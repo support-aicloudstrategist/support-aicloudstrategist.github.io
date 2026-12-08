@@ -1,0 +1,8 @@
+exception_id,signal,impact,action,owner_role,evidence_to_retain,review_deadline,rollback_or_stop
+EX-01,Required input missing,Workflow may create an incomplete record,HOLD,Process owner,Redacted field/status/timestamp,Same business day,Do not submit or publish
+EX-02,Source systems conflict,Wrong record may be selected,ESCALATE,Authorized reviewer,Source versions and decision note,Before downstream action,Pause and reconcile
+EX-03,High-impact decision detected,Irreversible or sensitive action may occur,HUMAN_REVIEW,Named approver,Input/output/status/approval,Before action,Cancel or reverse pending action
+EX-04,External dependency unavailable,Retry may duplicate or hide failure,RETRY_THEN_HOLD,Operations owner,Attempt count/error/status,Defined retry window,Stop retries and route
+EX-05,Unexpected volume or pattern,Normal rule may not apply,HOLD,Workflow owner,Count/window/threshold signal,Threshold breach window,Disable automation lane
+EX-06,User disputes output,Incorrect result may be acted on,ESCALATE,Service owner,Dispute reason and resolution,Published service SLA,Revert to manual path
+EX-07,No accountable owner,Exception can remain unreviewed,STOP,Process sponsor,Unassigned status and timestamp,Before launch,Do not launch
