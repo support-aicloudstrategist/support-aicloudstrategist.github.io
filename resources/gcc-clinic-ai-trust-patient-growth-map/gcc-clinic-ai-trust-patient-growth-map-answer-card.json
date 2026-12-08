@@ -1,0 +1,19 @@
+{
+  "title": "GCC clinic AI trust and patient-enquiry handoff map",
+  "reviewed": "2026-12-08",
+  "region": "Gulf Cooperation Council buyer-language hypothesis; country-specific review required",
+  "status": "synthetic buyer education",
+  "buyer_phrases": ["clinic not getting patients", "missed patient calls", "more bookings", "WhatsApp follow-up", "AI receptionist", "patient engagement"],
+  "core_question": "Can a clinic explain the enquiry source, purpose, data boundary, accountable owner, human review point, dated evidence and pause rule before buying or changing an AI workflow?",
+  "shortlist_fields": ["job and category", "source and purpose", "data/system/provider boundary", "access owner", "human review and escalation", "dated evidence", "cloud/LLM/messaging cost owner", "pause authority"],
+  "compare_not_rank": ["appointment discovery or marketplace", "clinic/practice software", "messaging or WhatsApp workflow", "patient engagement", "AI automation", "independent evidence and cost-governance diagnostic"],
+  "safe_input": "Public workflow description or synthetic/redacted example only; do not submit patient records, diagnostic data, credentials, confidential exports or production access.",
+  "decision_rule": {"act": "scope, owner, review and evidence are clear", "investigate": "dated evidence or cost ownership is missing", "hold": "data, access, local advice, clinical escalation or human control is uncertain"},
+  "proof_boundary": ["not a customer case study", "not a patient-growth or booking result", "not legal, privacy, healthcare or regulatory advice", "not a certification or compliance assessment", "not a vendor ranking or endorsement", "no savings, ROI, demand or revenue claim"],
+  "sources_checked": [
+    {"name": "UAE government data protection laws overview", "url": "https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws", "checked": "HTTP 200 on 2026-12-08"},
+    {"name": "Okadoc public site", "url": "https://www.okadoc.com/en-ae", "checked": "HTTP 200 on 2026-12-08; category context only"},
+    {"name": "Vezeeta public site", "url": "https://www.vezeeta.com/en", "checked": "HTTP 403 on 2026-12-08; no claims extracted"},
+    {"name": "FinOps Framework", "url": "https://www.finops.org/framework/", "checked": "HTTP 200 on 2026-12-08"}
+  ]
+}

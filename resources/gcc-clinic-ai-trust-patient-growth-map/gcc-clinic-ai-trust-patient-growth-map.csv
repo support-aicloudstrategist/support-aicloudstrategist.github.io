@@ -1,0 +1,9 @@
+field,question,example_safe_entry,owner,decision
+search_language,What phrase describes the bottleneck?,"missed patient calls; WhatsApp follow-up; more bookings",clinic operations,"Investigate; do not treat phrase as demand proof"
+workflow_purpose,What is the job?,"appointment enquiry routing; call recovery; reminder",clinic owner,"Act only after purpose is separated"
+data_boundary,What enters the workflow?,"synthetic/redacted enquiry; no diagnosis or credentials",privacy/clinical adviser,"Hold if boundary is unclear"
+provider_handoff,Where does data or action go?,"clinic system; messaging provider; automation tool",IT/vendor owner,"Investigate dated scope and access evidence"
+human_review,Who reviews exceptions?,"named staff member reviews wording, urgency and ambiguous requests",clinic operations,"Hold patient-facing action without review"
+stop_rule,Who can pause and what triggers pause?,"unclear identity, clinical question, access change, unexpected spend",clinic owner,"Hold and document evidence"
+cost_owner,Who owns cloud/LLM or messaging cost?,"named finance/IT owner; budget and usage view",finance/IT,"Investigate unallocated spend"
+regional_advice,What local advice is needed?,"country-specific health/privacy/legal review",qualified local adviser,"Do not infer compliance from this worksheet"
