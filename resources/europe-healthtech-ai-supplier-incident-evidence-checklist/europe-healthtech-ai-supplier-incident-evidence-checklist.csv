@@ -1,0 +1,7 @@
+lane,buyer_question,evidence_to_request,owner,source_or_date,gap_or_stop_rule,decision_state
+incident,"Who tells us about an incident, and when?","Event definition; route; notification commitment; escalation contact",Security or procurement,"Public source + date","Hold if route or scope is unclear",Investigate
+access,"Who can access the workflow and its data?","Roles; privileged access; subprocessors; environments",Security or privacy,"Supplier evidence + date","Hold if access scope cannot be bounded",Investigate
+recovery_exit,"Can we recover or leave?","Recovery responsibility; export; deletion/return; dependencies",Technology owner,"Supplier evidence + date","Hold if no reversible exit path is identified",Hold
+ai_oversight,"Who reviews the output and changes?","Human reviewer; evaluation signal; change notice; fallback",Clinical or workflow owner,"Internal owner + date","Hold if no qualified reviewer or fallback exists",Hold
+cost,"Who owns AI/cloud spend?","Workload; token/GPU/API driver; allocation confidence; budget owner",Finance or engineering,"Billing/source + date","Investigate if spend is unallocated",Investigate
+decision,"Who can approve the next step?","Approver; expiry; unresolved gap; Act/Investigate/Hold state",Accountable sponsor,"Decision record + date","Hold if evidence owner and expiry are missing",Hold

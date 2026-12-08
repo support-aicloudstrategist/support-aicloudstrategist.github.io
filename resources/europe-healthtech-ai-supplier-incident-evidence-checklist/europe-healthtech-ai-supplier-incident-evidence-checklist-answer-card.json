@@ -1,0 +1,11 @@
+{
+  "title": "Europe healthtech AI supplier incident evidence checklist",
+  "reviewed": "2026-12-08",
+  "region": "Europe",
+  "buyer_questions": ["supplier incident notification", "third-party access and subprocessors", "cloud AI recovery and exit", "human oversight and change control", "AI/cloud cost ownership", "procurement decision gate"],
+  "evidence_lanes": ["incident", "access", "recovery_exit", "ai_oversight", "cost", "decision"],
+  "safe_next_step": "Use public, non-sensitive workflow information to populate owner, source, date, gap and decision state.",
+  "category_references": ["AWS", "Microsoft Azure", "Google Cloud", "OneTrust", "Drata", "FinOps Foundation"],
+  "claim_boundary": "Synthetic, tool-neutral buyer education only. This does not prove DORA, NIS2, GDPR or AI Act applicability or compliance; certification; security; clinical safety; procurement approval; customer outcomes; savings; ROI; ranking; demand; or revenue.",
+  "data_boundary": "Do not submit credentials, patient data, personal data, regulated data, confidential supplier material or production exports."
+}
