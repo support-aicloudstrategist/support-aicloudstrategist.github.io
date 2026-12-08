@@ -1,0 +1,31 @@
+{
+  "title": "India clinic AI and DPDP shortlist packet",
+  "reviewed": "2026-12-08",
+  "region": "India",
+  "purpose": "Synthetic, no-patient-data worksheet for comparing roles and evidence before a clinic or lab buys AI, follow-up or cloud services.",
+  "buyer_language": [
+    "DPDP compliance for a clinic or lab",
+    "clinic data privacy checklist India",
+    "AI receptionist for clinic",
+    "patient follow-up reminders",
+    "missed calls and patient queues",
+    "ABDM consent",
+    "who owns the cloud or LLM bill?",
+    "how do we pause automation safely?"
+  ],
+  "category_lens": [
+    {"category":"Clinic OS / EMR / ABDM platform","buyer_checks":["workflow and system boundary","consent and access questions","export and rollback evidence"],"example_public_category_signal":"Eka Care publicly describes a modern clinic OS, patient queues, ABDM connectivity and consent-based record exchange.","compare_not_rank":"Do not infer suitability, compliance or superiority from category language."},
+    {"category":"Patient engagement / follow-up platform","buyer_checks":["source-to-queue ownership","message review and exception route","safe closure and pause rule"],"example_public_category_signal":"Eka Care publicly describes automated follow-up reminders and conversational patient engagement.","compare_not_rank":"Ask each supplier for dated, workflow-specific evidence."},
+    {"category":"AI assistant / automation vendor","buyer_checks":["input exclusion boundary","human approval point","tool permissions, spend cap and rollback"],"example_public_category_signal":"Category label only; no vendor feature claim is made here.","compare_not_rank":"AICS does not recommend a tool from this packet."},
+    {"category":"Privacy or legal adviser","buyer_checks":["written scope and jurisdiction","qualified review owner","questions left unresolved"],"example_public_category_signal":"Adviser role, not a product comparison.","compare_not_rank":"This packet is not legal advice or a DPDP assessment."},
+    {"category":"Independent evidence and cost-governance diagnostic","buyer_checks":["dated evidence register","cloud/LLM cost owner","Act / Investigate / Hold decision with stop authority"],"example_public_category_signal":"AICS publishes this as its bounded diagnostic role, not as a clinic OS or compliance certifier.","compare_not_rank":"No customer outcome or savings claim is made."}
+  ],
+  "minimum_evidence_fields": ["workflow purpose", "data categories and exclusions", "source/date", "access owner", "vendor handoff", "human review gate", "cloud/LLM cost owner", "pause and rollback authority", "unresolved question"],
+  "safe_first_input": "Public workflow description or synthetic example only. Do not submit patient records, diagnostic results, credentials, confidential exports or production access.",
+  "proof_boundary": "Synthetic/no-patient-data education only; not legal advice, a DPDP assessment, certification, compliance result, vendor ranking, customer case study, patient-growth result, savings, ROI, demand or revenue evidence.",
+  "sources_checked": [
+    {"name":"Eka Care","url":"https://www.eka.care/","observed":"AI-Native Healthcare Platform, modern clinic OS, automated follow-up reminders, patient queues, ABDM and consent-based record exchange; public vendor language only."},
+    {"name":"FinOps Foundation Framework","url":"https://www.finops.org/framework/","observed":"financial accountability, collaboration, business value, Inform/Optimize/Operate, personas, scopes and maturity."},
+    {"name":"Practo Provider","url":"https://www.practo.com/provider/solutions","observed":"challenge-gated in this run; no feature or ranking inference retained."}
+  ]
+}
