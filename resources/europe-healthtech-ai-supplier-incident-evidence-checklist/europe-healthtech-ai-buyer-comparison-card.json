@@ -7,7 +7,10 @@
   "buyer_language": [
     "Who can answer our supplier incident and exit questions?",
     "Can we compare cloud, GRC and healthcare-platform options on the same evidence fields?",
-    "Who reviews the AI output and owns the cloud or LLM spend?"
+    "Who reviews the AI output and owns the cloud or LLM spend?",
+    "What evidence belongs in a healthtech AI supplier questionnaire?",
+    "Can we export the workflow and leave the platform?",
+    "What should be Act / Investigate / Hold before a pilot?"
   ],
   "comparison_rule": "Compare roles and evidence fields; do not rank vendors or infer product performance.",
   "categories": [
