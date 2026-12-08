@@ -1,0 +1,54 @@
+{
+  "title": "Europe healthtech AI buyer comparison card",
+  "reviewed": "2026-12-08",
+  "region": "Europe",
+  "status": "synthetic buyer education",
+  "purpose": "Help procurement, security, clinical operations and finance compare the role of common consideration paths before a healthtech AI pilot.",
+  "buyer_language": [
+    "Who can answer our supplier incident and exit questions?",
+    "Can we compare cloud, GRC and healthcare-platform options on the same evidence fields?",
+    "Who reviews the AI output and owns the cloud or LLM spend?"
+  ],
+  "comparison_rule": "Compare roles and evidence fields; do not rank vendors or infer product performance.",
+  "categories": [
+    {
+      "category": "Cloud and healthcare-platform paths",
+      "examples": ["AWS Healthcare & Life Sciences", "Microsoft for Healthcare", "Google Cloud Healthcare API"],
+      "buyer_role": "Infrastructure, data and healthcare-platform capabilities",
+      "ask_for": ["workflow and data-path scope", "access and supplier-chain evidence", "recovery and exit responsibilities", "AI/model change controls", "workload and API/token/GPU cost owner"],
+      "boundary": "Public category references are not a completed supplier questionnaire or compliance conclusion."
+    },
+    {
+      "category": "Privacy, GRC and compliance-evidence paths",
+      "examples": ["OneTrust", "Drata"],
+      "buyer_role": "Evidence, control and assurance workflow categories",
+      "ask_for": ["control scope", "evidence owner and date", "unresolved gaps", "subprocessor and access scope", "qualified legal or security review"],
+      "boundary": "A platform or public trust page does not itself prove legal applicability, certification or healthcare safety."
+    },
+    {
+      "category": "FinOps operating-framework path",
+      "examples": ["FinOps Foundation Framework"],
+      "buyer_role": "Financial accountability, allocation and operating vocabulary",
+      "ask_for": ["workload and cost driver", "allocation confidence", "budget owner", "review date", "Act / Investigate / Hold decision"],
+      "boundary": "A framework is not a vendor ranking, implementation result or savings claim."
+    },
+    {
+      "category": "AICS evidence-handoff diagnostic",
+      "examples": ["AICloudStrategist"],
+      "buyer_role": "Tool-neutral bridge across supplier evidence, human control, reversible exit and cloud/AI cost ownership",
+      "ask_for": ["named owner", "dated source", "bounded scope", "unresolved question", "approver and stop rule"],
+      "boundary": "AICS is not a cloud, EHR, GRC platform, certification, legal adviser or clinical adviser."
+    }
+  ],
+  "safe_next_step": "Use the accompanying synthetic worksheet with a public description of one workflow. Do not submit patient, personal, regulated, credential or production data.",
+  "proof_boundary": "No customer, patient, production, compliance, certification, ranking, demand, savings, ROI or revenue claim. Qualified advisers decide legal, privacy, security and clinical questions.",
+  "sources_reviewed": [
+    "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+    "https://www.finops.org/framework/",
+    "https://aws.amazon.com/health/",
+    "https://www.microsoft.com/en-us/ai/health",
+    "https://cloud.google.com/healthcare-api",
+    "https://www.onetrust.com/products/privacy-management-software/",
+    "https://drata.com/"
+  ]
+}
