@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "asset_type": "synthetic_buyer_education",
+  "title": "Clinic not getting patients? Enquiry-follow-up owner path",
+  "canonical_url": "https://aicloudstrategist.com/resources/clinic-not-getting-patients-owner-path/",
+  "search_phrases": [
+    "clinic not getting patients",
+    "clinic getting enquiries but no bookings",
+    "missed patient calls",
+    "how to follow up clinic enquiries"
+  ],
+  "answer": "Before buying more ads or automation, check whether enquiries arrive in multiple places, have a named follow-up owner, receive a defined response, and are reviewed when unresolved. Use synthetic or redacted examples and keep a human stop rule.",
+  "owner_checks": [
+    "source: where did the enquiry arrive?",
+    "owner: who is accountable for the next response?",
+    "response: what timing and handoff rule applies?",
+    "exception: what happens when information is missing or a request is unusual?",
+    "review: who checks quality before any automated message is used?",
+    "stop: who can pause the workflow and what evidence triggers a hold?"
+  ],
+  "safe_next_step": "Bring a public description of one enquiry handoff to a fit review; do not submit patient data, credentials or confidential records.",
+  "proof_boundary": "Synthetic, no-patient-data buyer education only. This is not a clinic case study, patient-growth result, medical advice, privacy or compliance assessment, ranking, demand, conversion, savings, ROI or revenue evidence."
+}

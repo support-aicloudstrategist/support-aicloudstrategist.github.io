@@ -1,0 +1,7 @@
+check,owner_question,synthetic_evidence_to_record,decision_gate
+source,Where did each enquiry arrive?,channel and received timestamp,Act only when source is visible
+owner,Who owns the next response?,named role and handoff time,Hold if ownership is unclear
+response,What response rule applies?,response status and elapsed time,Investigate missing baseline
+exception,What happens when context is missing?,exception category and escalation path,Hold unsafe or ambiguous cases
+review,Who checks the output before use?,reviewer and approval status,Act only with human review
+stop,Who can pause the workflow?,pause authority and trigger,Stop on privacy quality or spend uncertainty
