@@ -1,0 +1,7 @@
+check,buyer_question,evidence_to_record,owner,stop_rule,decision_state
+window,"What billing window and scope are we reviewing?","Account or subscription; currency; billing period; comparison window; data freshness",Finance or cloud owner,"Hold if the scope or comparison window is unknown",Investigate
+cause,"Is the increase usage, rate, commitment, credits or reporting?","Usage delta; rate card; commitment coverage; credits/refunds; tag or report changes",Cloud or FinOps owner,"Investigate if the driver cannot be separated from the evidence",Investigate
+ownership,"Who owns the service, product and bill?","Named service owner; product owner; finance owner; source date",Accountable sponsor,"Hold if no accountable owner can verify the evidence",Hold
+impact,"What workload or customer-facing dependency could a change affect?","Dependencies; criticality; maintenance window; rollback owner",Engineering or operations owner,"Hold before shutdown, resize or policy change if impact is unreviewed",Hold
+review_gate,"Who approves Act, Investigate or Hold?","Approver; unresolved gap; decision state; expiry or review date",Accountable sponsor,"Hold if approval authority or an unresolved gap is missing",Hold
+rollback,"What is the reversible boundary for an authorized test?","Change scope; stop condition; rollback steps; observation window",Change owner,"Hold if a rollback path and stop condition are not written",Hold
