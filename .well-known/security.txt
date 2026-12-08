@@ -1,0 +1,4 @@
+Contact: mailto:contact@aicloudstrategist.com
+Policy: https://aicloudstrategist.com/data-handling/
+Canonical: https://aicloudstrategist.com/.well-known/security.txt
+Expires: 2027-12-08T00:00:00.000Z
