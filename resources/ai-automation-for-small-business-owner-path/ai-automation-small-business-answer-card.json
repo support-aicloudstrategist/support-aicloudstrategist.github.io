@@ -6,5 +6,5 @@
   "checks": ["Choose one task", "Assign one owner", "Set data, spend and retry limits", "Compare a small test", "Keep a human stop and rollback rule"],
   "decision": {"act": "Quality, ownership and cost are understood.", "investigate": "The workflow, exception path or vendor handoff is unclear.", "hold": "Data, permissions, safety or spend cannot be controlled."},
   "proof_boundary": "Synthetic buyer education only. This is not a customer case study, productivity guarantee, savings claim, ROI result, legal opinion or compliance assessment.",
-  "updated": "2026-12-07"
+  "updated": "2026-12-09"
 }

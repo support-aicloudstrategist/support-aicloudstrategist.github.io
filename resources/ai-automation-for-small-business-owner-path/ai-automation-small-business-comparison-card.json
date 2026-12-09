@@ -1,0 +1,35 @@
+{
+  "title": "AI automation for small business: compare the next safe move",
+  "audience": "Small-business owners deciding whether to automate one repetitive task",
+  "search_phrases": [
+    "AI automation for small business",
+    "small business AI automation",
+    "how to automate a small business safely"
+  ],
+  "decision_options": [
+    {
+      "option": "Inspect the current manual task first",
+      "use_when": "The task, owner, baseline or exception pattern is still unclear.",
+      "evidence_to_capture": ["trigger and input", "current time/rework", "named owner", "exception examples"],
+      "stop_rule": "Hold automation until a reviewer can explain the current path and failure boundary."
+    },
+    {
+      "option": "Run a narrow, human-reviewed test",
+      "use_when": "One repetitive task has bounded inputs and a reviewer can compare outputs.",
+      "evidence_to_capture": ["sample size", "quality/rework notes", "tool and cloud cost", "review decisions"],
+      "stop_rule": "Pause if quality, permissions, external commitments or spend cannot be controlled."
+    },
+    {
+      "option": "Compare tools or vendors",
+      "use_when": "The workflow is understood but ownership, data handling, limits or rollback differ by option.",
+      "evidence_to_capture": ["data path", "permission model", "retry/spend caps", "export and rollback path"],
+      "stop_rule": "Do not rank vendors from marketing claims; require comparable evidence for the actual task."
+    }
+  ],
+  "human_control": [
+    "Money, identity, sensitive data, legal or medical interpretation, external commitments and irreversible changes stay with a qualified human owner.",
+    "The automation is not the accountable owner; a named person must be able to pause it."
+  ],
+  "proof_boundary": "Synthetic buyer education only. This comparison is not a customer case study, productivity guarantee, savings claim, ROI result, vendor ranking, legal opinion or compliance assessment.",
+  "updated": "2026-12-09"
+}
