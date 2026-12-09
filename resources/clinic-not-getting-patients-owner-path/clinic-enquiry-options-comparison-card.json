@@ -1,0 +1,40 @@
+{
+  "title": "Clinic enquiry follow-up: compare the next safe move",
+  "slug": "clinic-not-getting-patients-owner-path",
+  "updated": "2026-12-09",
+  "search_intent": [
+    "clinic not getting patients",
+    "clinic getting enquiries but no bookings",
+    "how to follow up clinic enquiries",
+    "missed patient calls"
+  ],
+  "purpose": "A compare-not-buy-first aid for deciding whether the next step is better demand evidence, a named follow-up owner, a narrow human-reviewed test, or a tool comparison.",
+  "options": [
+    {
+      "option": "Check demand and enquiry capture first",
+      "use_when": "The clinic cannot reconcile where enquiries arrive or whether the reported demand signal is complete.",
+      "evidence_to_collect": ["source", "received time", "service requested", "duplicate or unresolved status"],
+      "stop_rule": "Do not claim conversion improvement or buy another tool until the source and counting rule are agreed."
+    },
+    {
+      "option": "Assign a named follow-up owner and response rule",
+      "use_when": "Enquiries exist but ownership, response timing or escalation is unclear.",
+      "evidence_to_collect": ["authorized owner", "response window", "exception reason", "review date"],
+      "stop_rule": "Hold if a human owner, escalation route or approved data boundary is missing."
+    },
+    {
+      "option": "Run one narrow, human-reviewed workflow test",
+      "use_when": "The clinic has synthetic or redacted examples and can compare a bounded baseline without patient data.",
+      "evidence_to_collect": ["baseline definition", "test input boundary", "reviewer", "rollback condition"],
+      "stop_rule": "Pause on unsafe output, an unowned exception or any request for credentials, confidential or patient data."
+    },
+    {
+      "option": "Compare CRM, messaging or AI-receptionist tools",
+      "use_when": "The workflow problem is defined and the buyer can compare tools against the same ownership, evidence and review questions.",
+      "evidence_to_collect": ["role fit", "export and retention questions", "human controls", "total cost owner"],
+      "stop_rule": "Do not treat feature lists, vendor claims or this synthetic card as proof of bookings, patient growth, compliance or ROI."
+    }
+  ],
+  "aics_role": "Tool-neutral evidence and ownership handoff before a scoped fit review; not a clinic, medical, privacy, legal or compliance adviser.",
+  "proof_boundary": "Synthetic buyer education only. No patient data, customer result, booking, conversion, ranking, demand, savings, ROI, revenue, certification or compliance claim. Final human review is required."
+}
