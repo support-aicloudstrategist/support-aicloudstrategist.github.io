@@ -1,0 +1,30 @@
+{
+  "title": "AI meeting notes: assign now, review first or hold?",
+  "classification": "synthetic educational comparison card",
+  "reviewed": "2026-12-09",
+  "comparison": [
+    {
+      "option": "Assign the action now",
+      "use_when": "The source, decision status, named owner, due date and required evidence are all explicit and the action is reversible.",
+      "evidence_to_capture": ["source meeting or speaker", "decision versus suggestion", "named owner", "due date", "linked evidence"],
+      "minimum_control": "The accountable human owner confirms the note before it becomes a commitment."
+    },
+    {
+      "option": "Review and clarify first",
+      "use_when": "The note is plausible but attribution, scope, priority, owner, deadline or evidence is incomplete.",
+      "evidence_to_capture": ["uncertain statement", "clarifying question", "reviewer", "revised action state"],
+      "minimum_control": "Keep the item unassigned or marked pending until a human resolves the ambiguity."
+    },
+    {
+      "option": "Hold and escalate",
+      "use_when": "The action could affect access, money, employment, health, safety, privacy, legal obligations or production systems.",
+      "evidence_to_capture": ["sensitivity or risk reason", "authorized decision-maker", "pause rule", "approval or rejection"],
+      "minimum_control": "Do not let an AI-generated note trigger the sensitive action without explicit human authorization."
+    }
+  ],
+  "decision_states": ["Assign", "Review", "Hold"],
+  "safe_inputs": ["public meeting-process description", "synthetic or redacted notes", "aggregate workflow categories"],
+  "excluded_inputs": ["credentials", "confidential meeting transcripts", "personal or regulated data"],
+  "claim_boundary": "This is a synthetic workflow-design aid. It is not legal, employment, privacy, security, financial, health, safety or compliance advice, and it does not prove transcription accuracy, productivity, savings, ROI, customer outcomes or tool suitability.",
+  "bounded_next_step": "Request a fit review using public workflow information only."
+}
