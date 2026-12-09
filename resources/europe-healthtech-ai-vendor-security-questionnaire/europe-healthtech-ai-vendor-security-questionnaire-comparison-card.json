@@ -1,0 +1,58 @@
+{
+  "title": "Europe healthcare AI vendor questionnaire: compare the next evidence step",
+  "reviewed": "2026-12-09",
+  "region": "Europe",
+  "purpose": "A synthetic, no-patient-data decision aid for choosing what to do after a healthcare AI vendor questionnaire reveals an evidence gap.",
+  "decision_rule": "Choose the smallest reversible next step that resolves the highest-risk unknown; do not treat category presence, marketing material or a completed-looking form as proof.",
+  "options": [
+    {
+      "option": "Inspect the current workflow first",
+      "use_when": "The purpose, data path, owner, baseline or exception route is still unclear.",
+      "minimum_evidence": ["Public workflow description", "Named accountable owner", "Synthetic or redacted fields", "Known stop/pause condition"],
+      "hold_if": "The team cannot state what data leaves the boundary or who can pause the workflow."
+    },
+    {
+      "option": "Run a narrow human-reviewed pilot",
+      "use_when": "The workflow is bounded, the reviewer and fallback are named, and the supplier evidence gap is small enough to test safely.",
+      "minimum_evidence": ["Written scope and excluded data", "Human reviewer and exception route", "Time-box and spend limit", "Rollback/export assumption", "Quality signal and review date"],
+      "hold_if": "Patient, regulated, credential or production data would be needed before the controls are verified."
+    },
+    {
+      "option": "Compare cloud or healthcare-platform paths",
+      "use_when": "The decision concerns infrastructure, interoperability, storage, APIs or a broader healthcare capability.",
+      "category_context": ["AWS Healthcare & Life Sciences", "Microsoft for Healthcare", "Google Cloud Healthcare API"],
+      "minimum_evidence": ["Data location and access assumptions", "Subprocessor and retention questions", "Integration owner", "Cloud/API/token/GPU cost driver", "Exit or portability assumption"],
+      "hold_if": "A capability page is being used as a security, clinical, privacy or compliance conclusion."
+    },
+    {
+      "option": "Compare patient-access or workflow-product paths",
+      "use_when": "The decision concerns intake, scheduling, patient communications or operational workflow rather than core infrastructure.",
+      "category_context": ["Luma Health", "Phreesia"],
+      "minimum_evidence": ["Workflow owner and user boundary", "Human review and escalation", "Data-path and retention questions", "Support/incident route", "Cost and volume driver"],
+      "hold_if": "A product category is being treated as evidence of fit, safety, outcome or regulatory approval."
+    },
+    {
+      "option": "Use an independent evidence handoff before shortlisting",
+      "use_when": "Multiple options remain plausible and procurement, security, clinical and finance owners need one comparable record.",
+      "category_context": ["FinOps Foundation Framework as a non-prescriptive operating-model reference"],
+      "minimum_evidence": ["Source and date for each claim", "Unresolved question and owner", "Allocation confidence for cloud/AI spend", "Act/Investigate/Hold state", "Reversal condition"],
+      "hold_if": "The handoff would imply endorsement, certification, legal advice, ranking or customer proof."
+    }
+  ],
+  "safe_first_share": "Use public workflow context and synthetic or redacted fields only. Do not upload patient, personal, regulated, credential or production data.",
+  "proof_boundary": [
+    "Synthetic buyer education only",
+    "Category context is compare-not-rank and does not imply endorsement or performance",
+    "Not legal, privacy, security, clinical, procurement, AI Act, GDPR, EHDS or FinOps advice",
+    "No compliance, certification, customer outcome, savings, ROI, ranking, demand or revenue claim"
+  ],
+  "source_urls": [
+    "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+    "https://aws.amazon.com/health/",
+    "https://www.microsoft.com/en-us/industry/health/microsoft-cloud-for-healthcare",
+    "https://cloud.google.com/healthcare-api",
+    "https://www.lumahealth.io/",
+    "https://www.phreesia.com/",
+    "https://www.finops.org/framework/"
+  ]
+}
