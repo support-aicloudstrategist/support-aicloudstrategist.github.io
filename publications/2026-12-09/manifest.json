@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-09",
+  "posts": [
+    {
+      "slot": "morning",
+      "title": "AI Meeting Notes to Action Gate: 7 Checks Before Assigning Work",
+      "slug": "ai-meeting-action-gate",
+      "url": "https://aicloudstrategist.com/publications/2026-12-09/ai-meeting-action-gate.html",
+      "visual": "https://aicloudstrategist.com/publications/2026-12-09/ai-meeting-action-gate.png",
+      "worksheet": "https://aicloudstrategist.com/publications/2026-12-09/ai-meeting-action-gate.csv",
+      "answer_card": "https://aicloudstrategist.com/publications/2026-12-09/ai-meeting-action-gate-answer-card.json",
+      "proof_boundary_manifest": "https://aicloudstrategist.com/publications/2026-12-09/ai-meeting-action-gate-proof-boundary.json",
+      "repository": "https://github.com/support-aicloudstrategist/support-aicloudstrategist.github.io/blob/main/publications/2026-12-09/ai-meeting-action-gate.html",
+      "boundary": "Educational workflow-design material only — not legal, compliance, security, privacy, financial, employment, health, safety, production, or professional advice. No client result, certification, ranking, saving, or guarantee is claimed."
+    }
+  ]
+}

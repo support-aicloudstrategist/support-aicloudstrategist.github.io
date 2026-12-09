@@ -1,0 +1,11 @@
+{
+  "asset_type": "educational_workflow_checklist",
+  "customer_claims": false,
+  "client_results": false,
+  "certifications": false,
+  "rankings": false,
+  "savings_or_roi": false,
+  "professional_advice": false,
+  "human_review_required_for_sensitive_actions": true,
+  "boundary": "Educational workflow-design material only — not legal, compliance, security, privacy, financial, employment, health, safety, production, or professional advice. No client result, certification, ranking, saving, or guarantee is claimed."
+}

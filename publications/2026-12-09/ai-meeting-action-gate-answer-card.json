@@ -1,0 +1,38 @@
+{
+  "title": "AI Meeting Notes to Action Gate: 7 Checks Before Assigning Work",
+  "slot": "morning",
+  "date": "2026-12-09",
+  "checks": [
+    {
+      "check": "Source",
+      "question": "Identify the meeting, date, and source recording or transcript."
+    },
+    {
+      "check": "Fact vs inference",
+      "question": "Separate what participants actually said from the AI tool’s interpretation."
+    },
+    {
+      "check": "Decision",
+      "question": "Confirm whether a point was a decision, a suggestion, or an unresolved question."
+    },
+    {
+      "check": "Owner",
+      "question": "Assign one named owner, or mark the action “Unassigned.”"
+    },
+    {
+      "check": "Due date",
+      "question": "Record an explicit date, or mark it “TBD.” Do not invent a deadline."
+    },
+    {
+      "check": "Evidence",
+      "question": "Link the relevant transcript excerpt, document, ticket, or approved note."
+    },
+    {
+      "check": "Human review",
+      "question": "Require review before actions involving customers, money, contracts, legal/compliance, privacy, security, employment, health, or safety."
+    }
+  ],
+  "safe_handoff": "Only move a task forward when its source, status, owner, date, and evidence are clear.",
+  "boundary": "Educational workflow-design material only — not legal, compliance, security, privacy, financial, employment, health, safety, production, or professional advice. No client result, certification, ranking, saving, or guarantee is claimed.",
+  "source": "AICloudStrategist educational publication"
+}

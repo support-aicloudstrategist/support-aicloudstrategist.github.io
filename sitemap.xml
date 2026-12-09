@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aicloudstrategist.com/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://aicloudstrategist.com/services/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://aicloudstrategist.com/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://aicloudstrategist.com/services/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://aicloudstrategist.com/pricing/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://aicloudstrategist.com/request-fit-review/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://aicloudstrategist.com/why/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -11,105 +11,23 @@
   <url><loc>https://aicloudstrategist.com/why/minimize-waste/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://aicloudstrategist.com/why/reduce-risk/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://aicloudstrategist.com/resources/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/ai-tool-buying-proof-checklist/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/ai-tool-buying-proof-checklist/ai-tool-buying-proof-checklist.csv</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/resources/ai-tool-buying-proof-checklist/ai-tool-buying-proof-checklist-answer-card.json</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://aicloudstrategist.com/resources/what-is-cloud-cost-ownership/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://aicloudstrategist.com/resources/cloud-ai-cost-governance-before-you-cut/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/cloud-cost-out-of-control-owner-path/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/cloud-cost-out-of-control-owner-path/cloud-cost-out-of-control-owner-path.csv</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/resources/cloud-cost-out-of-control-owner-path/cloud-cost-out-of-control-answer-card.json</loc><lastmod>2026-12-08</lastmod></url>
-
+  <url><loc>https://aicloudstrategist.com/resources/ai-cost-governance-diagnostic/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://aicloudstrategist.com/resources/why-fixed-fee-diagnostics-beat-savings-share/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://aicloudstrategist.com/resources/how-to-read-a-cloud-bill/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://aicloudstrategist.com/resources/sample-diagnostic-deliverable/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://aicloudstrategist.com/resources/gpu-and-llm-inference-cost-governance/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://aicloudstrategist.com/resources/ai-agent-and-cloud-automation-cost-checklist/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://aicloudstrategist.com/resources/global-customer-support-ticket-backlog-vs-helpdesk-ai-chatbot-comparison/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-
-  <url><loc>https://aicloudstrategist.com/resources/gcc-clinic-ai-trust-patient-growth-map/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/gcc-clinic-ai-trust-patient-growth-map/gcc-clinic-ai-trust-patient-growth-map.csv</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/gcc-clinic-ai-trust-patient-growth-map/gcc-clinic-ai-trust-patient-growth-map-answer-card.json</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://aicloudstrategist.com/resources/india-dpdp-clinic-lab-owner-path/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://aicloudstrategist.com/resources/india-ivf-fertility-missed-patient-calls-vs-crm-ai-receptionist-comparison/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-
-  <url><loc>https://aicloudstrategist.com/resources/australia-nz-clinic-ai-trust-buyer-checklist/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/australia-nz-healthcare-ai-trust-patient-growth-map/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/clinic-not-getting-patients-owner-path/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/clinic-not-getting-patients-owner-path/clinic-enquiry-owner-path.svg</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/resources/clinic-not-getting-patients-owner-path/clinic-enquiry-owner-path.csv</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/resources/clinic-not-getting-patients-owner-path/clinic-enquiry-owner-path-answer-card.json</loc><lastmod>2026-12-08</lastmod></url>
-
-  <url><loc>https://aicloudstrategist.com/resources/europe-healthcare-ai-procurement-evidence-room/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/europe-healthtech-ai-supplier-incident-evidence-checklist/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/europe-healthtech-ai-supplier-incident-evidence-checklist/europe-healthtech-ai-supplier-incident-evidence-checklist.csv</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/resources/europe-healthtech-ai-supplier-incident-evidence-checklist/europe-healthtech-ai-supplier-incident-evidence-checklist-answer-card.json</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/resources/europe-healthtech-ai-supplier-incident-evidence-checklist/europe-healthtech-ai-buyer-comparison-card.json</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/resources/europe-healthtech-ai-trust-finops-consideration-map/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/europe-healthtech-ai-trust-finops-readiness-map/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/invoice-processing-taking-too-long-owner-path/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/missed-patient-calls-owner-path/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/north-america-healthtech-ai-trust-finops-submission-gate/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/singapore-private-clinic-pdpa-patient-follow-up-checklist/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/whatsapp-lead-follow-up-owner-path/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://aicloudstrategist.com/resources/manual-work-taking-too-long-owner-path/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://aicloudstrategist.com/about/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://aicloudstrategist.com/how-we-work/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://aicloudstrategist.com/data-handling/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://aicloudstrategist.com/scope-and-limits/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://aicloudstrategist.com/company/</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://aicloudstrategist.com/company/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://aicloudstrategist.com/privacy</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://aicloudstrategist.com/terms</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-08/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-08/workflow-automation-questions.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-08/workflow-automation-questions.png</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-08/workflow-automation-questions.svg</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-08/workflow-automation-questions.csv</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-08/workflow-automation-questions-answer-card.json</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-08/workflow-automation-questions-proof-boundary.json</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-08/exception-register-before-automation.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-08/exception-register-before-automation.svg</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-08/exception-register-before-automation.csv</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-08/exception-register-before-automation-answer-card.json</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-08/exception-register-before-automation-proof-boundary.json</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-11-25/</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-11-25/recurring-report-automation-handoff/</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-11-25/recurring-report-automation-handoff.png</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-11-25/recurring-report-automation-handoff.svg</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-11-25/recurring-report-automation-handoff.csv</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-11-25/recurring-report-automation-handoff-proof-boundary.json</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-11-25/recurring-report-automation-handoff-answer-card.json</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-11-25/recurring-report-automation-handoff.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-06/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register.png</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register.svg</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register.csv</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register-answer-card.json</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-06/ai-workflow-exception-register-proof-boundary.json</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/ai-automation-for-small-business-owner-path/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/ai-automation-for-small-business-owner-path/ai-automation-small-business-owner-path.svg</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/ai-automation-for-small-business-owner-path/ai-automation-small-business-answer-card.json</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/manual-work-taking-too-long-owner-path/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/manual-work-taking-too-long-owner-path/manual-work-taking-too-long-owner-path.svg</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/manual-work-taking-too-long-owner-path/manual-work-taking-too-long-answer-card.json</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/ai-automation-tool-comparison-owner-path/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/ai-cost-governance-diagnostic/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/ai-cost-governance-diagnostic/ai-cost-governance-diagnostic-answer-card.json</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-07/unexpected-cloud-cost-triage.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage.png</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage.svg</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage.csv</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage-answer-card.json</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-07/cloud-bill-spike-triage-proof-boundary.json</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/cloud-bill-spike-triage/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-07/human-review-gate.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-07/human-review-gate.png</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-07/human-review-gate.svg</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-07/human-review-gate.csv</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-07/human-review-gate-answer-card.json</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/publications/2026-12-07/human-review-gate-proof-boundary.json</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/india-dpdp-clinic-lab-owner-path/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/india-dpdp-clinic-lab-owner-path/india-dpdp-clinic-lab-owner-path.csv</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/india-dpdp-clinic-lab-owner-path/india-dpdp-clinic-lab-owner-path.svg</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/india-dpdp-clinic-lab-owner-path/india-dpdp-clinic-lab-answer-card.json</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://aicloudstrategist.com/resources/india-dpdp-clinic-lab-owner-path/india-clinic-ai-dpdp-shortlist-packet.json</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

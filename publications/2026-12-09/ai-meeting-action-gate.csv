@@ -1,0 +1,8 @@
+check,review_question,status,evidence_or_note
+Source,"Identify the meeting, date, and source recording or transcript.",Review,
+Fact vs inference,Separate what participants actually said from the AI tool’s interpretation.,Review,
+Decision,"Confirm whether a point was a decision, a suggestion, or an unresolved question.",Review,
+Owner,"Assign one named owner, or mark the action “Unassigned.”",Review,
+Due date,"Record an explicit date, or mark it “TBD.” Do not invent a deadline.",Review,
+Evidence,"Link the relevant transcript excerpt, document, ticket, or approved note.",Review,
+Human review,"Require review before actions involving customers, money, contracts, legal/compliance, privacy, security, employment, health, or safety.",Review,
