@@ -1,0 +1,53 @@
+{
+  "title": "Europe healthtech AI buyer comparison card",
+  "as_of": "2026-12-09",
+  "region": "Europe and UK-EU healthtech buyers",
+  "purpose": "Compare category roles before a healthcare AI, patient-access or cloud/LLM shortlist without ranking vendors.",
+  "buyer_language_observed": [
+    "How do we assess a healthcare AI vendor?",
+    "Can we trust the AI with health data and human review?",
+    "How do we reduce missed calls, referral leakage or manual follow-up?",
+    "Who owns the cloud, API, token or GPU bill?",
+    "What evidence is needed before a pilot or procurement response?"
+  ],
+  "category_comparison": [
+    {
+      "category": "Patient access and operational AI",
+      "public_examples": ["Luma Health", "Phreesia"],
+      "public_language_observed": ["patient experience", "scheduling", "referrals", "inbound and outbound AI communication", "intake", "payments", "fewer calls and manual tasks"],
+      "buyer_check": "Confirm workflow scope, EHR/system boundary, human escalation, evidence owner and what is not being claimed.",
+      "aics_role": "Independent evidence handoff across options; not a patient-access platform or outcome claim.",
+      "source_urls": ["https://www.lumahealth.io/", "https://www.phreesia.com/"]
+    },
+    {
+      "category": "Cloud and healthcare data platforms",
+      "public_examples": ["AWS Healthcare & Life Sciences", "Microsoft for Healthcare", "Google Cloud Healthcare API"],
+      "public_language_observed": ["healthcare data", "cloud", "AI", "interoperability", "security and compliance capabilities"],
+      "buyer_check": "Map data path, access, supplier evidence, exit/reversibility and accountable technical/privacy owners.",
+      "aics_role": "Tool-neutral review packet; not a cloud provider, security assessor or certification.",
+      "source_urls": ["https://aws.amazon.com/health/", "https://www.microsoft.com/en-us/industry/health/microsoft-cloud-for-healthcare", "https://cloud.google.com/healthcare-api"]
+    },
+    {
+      "category": "Governance and technology cost practice",
+      "public_examples": ["FinOps Foundation Framework"],
+      "public_language_observed": ["financial accountability", "business value", "personas", "Inform, Optimize and Operate", "maturity"],
+      "buyer_check": "Name workload, cost driver, allocation confidence, budget owner, review date and stop rule before an optimisation action.",
+      "aics_role": "A bounded diagnostic and evidence handoff; not a FinOps certification or savings result.",
+      "source_urls": ["https://www.finops.org/framework/"]
+    }
+  ],
+  "europe_context": [
+    "The European Commission describes the AI Act as a risk-based framework for trustworthy AI.",
+    "The European Commission describes EHDS as a framework for use and exchange of electronic health data, with interoperability and data-protection/security provisions.",
+    "These public sources are context for questions, not a legal, privacy, clinical, security, procurement, AI Act, GDPR or EHDS conclusion."
+  ],
+  "decision_gate": ["Act: evidence, owner and reversal are clear", "Investigate: context, evidence or owner is missing", "Hold: data boundary, human stop rule or cost ownership is unclear"],
+  "proof_boundary": [
+    "Public category language and synthetic buyer education only",
+    "No vendor ranking, endorsement or market-share conclusion",
+    "No customer, patient, production, credential or confidential data",
+    "No certification, compliance, security, clinical, legal, privacy or procurement conclusion",
+    "No conversion, booking, savings, ROI, revenue or patient-outcome claim",
+    "No outreach was sent"
+  ]
+}

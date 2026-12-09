@@ -1,12 +1,13 @@
 {
   "title": "Europe healthtech AI procurement readiness map",
   "region": "Europe",
-  "reviewed": "2026-12-07",
+  "reviewed": "2026-12-09",
   "answer": "A shortlist packet should connect workflow and data path, human oversight, dated supplier evidence, cloud or LLM cost ownership and a reversible decision with a stop rule.",
   "decision_language": ["Act: evidence and ownership are clear", "Investigate: context, evidence or owner is missing", "Hold: risk exceeds confidence or reversal is unclear"],
   "worksheet": "europe-healthtech-ai-trust-finops-readiness-map.csv",
   "next_step": "Request a bounded fit review using public workflow context only",
-  "category_context": ["AWS Healthcare & Life Sciences", "Microsoft for Healthcare", "Google Cloud Healthcare API", "FinOps Foundation Framework"],
+  "category_context": ["Luma Health and Phreesia patient-access/operational AI category language", "AWS Healthcare & Life Sciences", "Microsoft for Healthcare", "Google Cloud Healthcare API", "FinOps Foundation Framework"],
   "proof_boundary": ["Synthetic buyer education only", "No patient, personal, production, credential or confidential data", "Not legal, privacy, clinical, security, procurement, AI Act, GDPR, EHDS or FinOps advice", "No certification, ranking, customer outcome, savings, ROI or revenue claim"],
-  "source_urls": ["https://aws.amazon.com/health/", "https://www.microsoft.com/en-us/ai/health", "https://cloud.google.com/healthcare-api", "https://www.finops.org/framework/", "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", "https://health.ec.europa.eu/ehealth-digital-health-and-care_en"]
+  "source_urls": ["https://www.lumahealth.io/", "https://www.phreesia.com/", "https://aws.amazon.com/health/", "https://www.microsoft.com/en-us/industry/health/microsoft-cloud-for-healthcare", "https://cloud.google.com/healthcare-api", "https://www.finops.org/framework/", "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", "https://health.ec.europa.eu/ehealth-digital-health-and-care_en"],
+  "comparison_card": "europe-healthtech-ai-buyer-comparison-card.json"
 }
