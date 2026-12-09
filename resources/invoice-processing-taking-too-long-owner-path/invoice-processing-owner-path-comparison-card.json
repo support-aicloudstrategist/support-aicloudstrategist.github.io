@@ -1,0 +1,30 @@
+{
+  "title": "Invoice processing: manual queue or narrow automation test?",
+  "classification": "synthetic educational comparison card",
+  "reviewed": "2026-12-09",
+  "comparison": [
+    {
+      "option": "Keep the current manual queue",
+      "use_when": "The input, approval owner, exception rule or reversal path is still unclear.",
+      "evidence_to_capture": ["sample input categories", "approval handoff", "exception reasons", "elapsed handling-time bands"],
+      "minimum_control": "Name one owner and a hold/escalation rule before changing the workflow."
+    },
+    {
+      "option": "Run a narrow automation test",
+      "use_when": "A redacted or synthetic sample, authorized reviewer and bounded test outcome are available.",
+      "evidence_to_capture": ["test scope", "human review outcome", "exceptions", "reversals", "elapsed handling-time bands"],
+      "minimum_control": "Keep production access out of scope until the reviewer accepts the data boundary and stop rule."
+    },
+    {
+      "option": "Buy or switch tools first",
+      "use_when": "Only after the job, owner, data boundary, exception handling and rollback requirements are written down.",
+      "evidence_to_capture": ["required workflow capability", "export/exit path", "spend owner", "vendor questions"],
+      "minimum_control": "Do not treat a feature checklist or demo as proof of accounting, privacy, compliance, savings or fit."
+    }
+  ],
+  "decision_states": ["Act", "Investigate", "Hold"],
+  "safe_inputs": ["public workflow description", "synthetic or redacted examples", "aggregate timing categories"],
+  "excluded_inputs": ["credentials", "production invoice exports", "personal or regulated data"],
+  "claim_boundary": "This is a synthetic comparison aid. It is not an invoice audit, accounting opinion, privacy, security, legal or compliance conclusion, and it does not prove processing speed, savings, ROI, customer outcomes or vendor suitability.",
+  "bounded_next_step": "Request a fit review using public workflow information only."
+}
