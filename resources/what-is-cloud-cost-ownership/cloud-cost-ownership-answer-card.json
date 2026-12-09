@@ -1,0 +1,29 @@
+{
+  "title": "What is cloud cost ownership?",
+  "url": "https://aicloudstrategist.com/resources/what-is-cloud-cost-ownership/",
+  "audience": "Finance, engineering and operations teams connecting AWS, Azure, GCP, Kubernetes or GPU spend to accountable owners",
+  "buyer_questions": [
+    {
+      "question": "Is showback the same as ownership?",
+      "answer": "No. Showback reports a number to a team; ownership names who can defend, change, approve or hold the spend."
+    },
+    {
+      "question": "What if two teams share a cluster?",
+      "answer": "Document the split rule or mark the spend shared or unallocated. Do not invent a 50/50 average and call it governance."
+    },
+    {
+      "question": "Where does AI or GPU spend fit?",
+      "answer": "Separate assigned product inference, shared platform training or GPU capacity and unallocated experiments; name who owns idle capacity and production use."
+    },
+    {
+      "question": "What should we do when cloud costs suddenly rise?",
+      "answer": "Confirm the time window and material change, name the owner, then separate assigned, shared and unallocated spend before cutting or committing."
+    }
+  ],
+  "safe_first_pass": [
+    "Use owners, aggregates and a scoped evidence plan; do not submit credentials, personal data or raw billing files through a public form.",
+    "Classify each material bucket as Act, Investigate or Hold only when the evidence supports that next move."
+  ],
+  "commercial_boundary": "A fit review is a suitability and scoping conversation. Fixed-fee scope is confirmed in writing after review; no production changes are performed through the public website.",
+  "proof_boundary": "Educational buyer aid only. The illustrative example is not a client case and this card makes no customer, savings, ROI, certification, compliance, ranking or revenue claim."
+}
