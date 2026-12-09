@@ -1,0 +1,19 @@
+{
+  "title": "Healthcare AI vendor security questionnaire: Europe buyer checklist",
+  "region": "Europe",
+  "reviewed": "2026-12-09",
+  "answer": "A healthcare AI vendor questionnaire should connect the workflow and data path, access and retention, human oversight, supplier evidence, incident recovery and exit, cloud or LLM cost ownership, an accountable approver and a stop rule.",
+  "evidence_lanes": [
+    "Purpose and data path: inputs, destinations, access, retention, deletion and excluded data",
+    "Human control: reviewer, decision boundary, quality signal, fallback and pause authority",
+    "Supplier evidence: security/privacy material, subprocessors, support scope and unresolved questions",
+    "Incident and exit: notification, recovery, export/exit assumptions and dependency owner",
+    "Cloud and AI economics: workload, token/GPU/API driver, allocation confidence, budget owner and limit",
+    "Decision gate: Act, Investigate or Hold with confidence, risk, owner and reversal conditions"
+  ],
+  "safe_first_share": "Use a public workflow description and synthetic or redacted fields only; do not send patient, personal, regulated, credential or production data.",
+  "next_step": "Request a bounded fit review using public workflow context only",
+  "category_context": ["European Commission AI Act", "AWS Healthcare & Life Sciences", "Microsoft for Healthcare", "Google Cloud Healthcare API", "Luma Health", "Phreesia", "FinOps Foundation Framework"],
+  "proof_boundary": ["Synthetic buyer education only", "Not legal, privacy, security, clinical, procurement, AI Act, GDPR, EHDS or FinOps advice", "No compliance, certification, ranking, endorsement, customer outcome, savings, ROI or revenue claim"],
+  "source_urls": ["https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", "https://aws.amazon.com/health/", "https://www.microsoft.com/en-us/industry/health/microsoft-cloud-for-healthcare", "https://cloud.google.com/healthcare-api", "https://www.lumahealth.io/", "https://www.phreesia.com/", "https://www.finops.org/framework/"]
+}
