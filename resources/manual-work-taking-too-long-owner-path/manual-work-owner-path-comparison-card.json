@@ -1,0 +1,40 @@
+{
+  "title": "Too much manual work? Compare the next safe move",
+  "slug": "manual-work-taking-too-long-owner-path",
+  "reviewed": "2026-12-09",
+  "search_phrases": [
+    "too much manual work",
+    "manual work taking too long",
+    "how to automate repetitive work safely"
+  ],
+  "decision_prompt": "Before buying automation, compare inspecting the current manual path, running a narrow human-reviewed test, or comparing tools.",
+  "options": [
+    {
+      "option": "Inspect the current manual path first",
+      "best_when": "The task, owner, baseline, exceptions or current cost is still unclear.",
+      "evidence_to_capture": ["one repeatable task", "named quality owner", "sample elapsed time", "rework and exceptions", "current tool or labour cost"],
+      "safe_boundary": "Do not expand scope or send credentials and sensitive production data; hold when the baseline is unknown."
+    },
+    {
+      "option": "Run a narrow human-reviewed test",
+      "best_when": "The input and output are bounded and a reviewer can check every result before use.",
+      "evidence_to_capture": ["redacted or synthetic sample", "allowed inputs", "review decisions", "errors and missing context", "retry and spend limits"],
+      "safe_boundary": "Keep a pause owner and rollback path; a test is not proof of productivity, savings or ROI."
+    },
+    {
+      "option": "Compare tools or implementation routes",
+      "best_when": "The job and controls are already clear enough to compare fit, ownership and total operating burden.",
+      "evidence_to_capture": ["required integrations", "data retention and access questions", "human review controls", "ongoing owner", "exit and rollback conditions"],
+      "safe_boundary": "Compare category roles and evidence, not vendor rankings; do not infer outcomes from feature lists."
+    }
+  ],
+  "minimum_gate_before_act": [
+    "one named owner can pause the workflow",
+    "inputs and excluded data are documented",
+    "a small baseline or test sample exists",
+    "exceptions and human review are visible",
+    "spend, retry and rollback limits are written"
+  ],
+  "proof_boundary": "Synthetic buyer education only. This card is not a customer case study, productivity measurement, savings claim, ROI analysis, ranking, demand signal, compliance assessment or vendor endorsement.",
+  "safe_next_step": "Bring a public description of one repetitive workflow to a bounded fit review; do not send credentials, billing exports, personal data or regulated data."
+}
