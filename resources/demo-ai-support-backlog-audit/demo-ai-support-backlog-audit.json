@@ -1,0 +1,18 @@
+{
+  "title": "Demo AI support backlog audit",
+  "slug": "/resources/demo-ai-support-backlog-audit/",
+  "reviewed": "2026-12-10",
+  "asset_type": "synthetic_demo",
+  "buyer_question": "What should we inspect before buying a helpdesk AI chatbot when support tickets are piling up?",
+  "illustrative_findings": [
+    {"lane":"queue_age","finding":"Age bands and customer-impact risk must be visible before automation selection.","status":"investigate"},
+    {"lane":"ownership","finding":"A queue without a named accountable owner is not ready for automatic routing or closure.","status":"hold"},
+    {"lane":"human_review","finding":"Customer-impacting replies, refunds, access and safety matters require human review.","status":"hold"},
+    {"lane":"reversible_test","finding":"A narrow classification test on approved synthetic inputs is a safer first move than automatic customer replies.","status":"act"}
+  ],
+  "allowed_use": ["workflow education", "demo walkthrough", "pre-fit-review discussion"],
+  "blocked_claims": ["client result", "ticket deflection", "SLA improvement", "CSAT improvement", "staffing reduction", "savings", "ROI", "ranking", "demand", "revenue"],
+  "data_boundary": "Invented synthetic rows only; no client tickets, customer data, credentials or production exports.",
+  "review_required": true,
+  "human_control": "No automatic customer reply, ticket closure or production change is authorized by this demo."
+}
