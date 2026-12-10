@@ -1,0 +1,30 @@
+{
+  "asset_type": "synthetic_proof_boundary",
+  "source_page": "https://aicloudstrategist.com/resources/global-customer-support-ticket-backlog-vs-helpdesk-ai-chatbot-comparison/",
+  "purpose": "Make the evidence boundary explicit before a buyer forwards or reuses the support-backlog comparison.",
+  "allowed_use": [
+    "Use as synthetic buyer education.",
+    "Use as a discussion prompt for queue ownership, ageing, exceptions, escalation, human review and rollback.",
+    "Use with redacted or synthetic worksheet fields only."
+  ],
+  "not_evidence_of": [
+    "customer support outcomes",
+    "ticket deflection",
+    "SLA improvement",
+    "CSAT improvement",
+    "retention improvement",
+    "revenue recovery",
+    "savings",
+    "ROI",
+    "ranking or demand",
+    "AI accuracy"
+  ],
+  "required_before_claim": [
+    "dated source data",
+    "named owner",
+    "defined baseline",
+    "reviewed measurement method",
+    "written permission for any public result"
+  ],
+  "review_required": true
+}
