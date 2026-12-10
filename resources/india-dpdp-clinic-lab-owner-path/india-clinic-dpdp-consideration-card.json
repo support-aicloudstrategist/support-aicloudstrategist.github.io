@@ -1,0 +1,57 @@
+{
+  "title": "India clinic/lab DPDP and AI consideration card",
+  "reviewed": "2026-12-10",
+  "region": "India",
+  "type": "synthetic_no_patient_data_buyer_aid",
+  "buyer_questions": [
+    "What does DPDP compliance for a clinic or lab require us to evidence before buying software?",
+    "Is a clinic OS, healthcare CRM, AI receptionist or privacy adviser the right role for this problem?",
+    "Where do patient or lab inputs go, who can access them, and who can pause the workflow?",
+    "Who owns API, token, cloud or LLM spend before an AI workflow reaches production?"
+  ],
+  "consideration_lanes": [
+    {
+      "role": "Clinic OS / EMR / ABDM platform",
+      "ask_for": ["workflow and system boundary", "access and export controls", "consent/notice questions for qualified review"],
+      "do_not_infer": "Category language is not proof of suitability, compliance or legal sufficiency."
+    },
+    {
+      "role": "Patient engagement / follow-up platform",
+      "ask_for": ["source-to-queue ownership", "message review and exception route", "pause and rollback authority"],
+      "do_not_infer": "Automation or reminder language is not evidence of patient-growth, booking or conversion outcomes."
+    },
+    {
+      "role": "AI automation vendor",
+      "ask_for": ["input exclusions", "tool permissions and spend cap", "human approval point and failure handling"],
+      "do_not_infer": "An AI label is not evidence of safe production operation."
+    },
+    {
+      "role": "Privacy/legal adviser",
+      "ask_for": ["written scope and jurisdiction", "qualified reviewer", "open questions and assumptions"],
+      "do_not_infer": "This card is not legal advice or a DPDP assessment."
+    },
+    {
+      "role": "Independent evidence and cost-governance diagnostic",
+      "ask_for": ["dated evidence register", "accountable owner", "Act/Investigate/Hold decision and stop authority"],
+      "do_not_infer": "AICS is not an EMR, healthcare CRM, certification body or legal adviser; no customer outcome or savings claim is made."
+    }
+  ],
+  "minimum_evidence_fields": [
+    "workflow purpose", "allowed and excluded data", "source and date", "access owner",
+    "vendor handoff", "human review gate", "cloud/API/token/LLM cost owner",
+    "pause or rollback authority", "unresolved question"
+  ],
+  "safe_first_input": "Public workflow description or synthetic example only. Do not submit patient records, diagnostic results, credentials, confidential exports or production access.",
+  "decision_rule": {
+    "act": "Scope, owner, evidence and human review are clear.",
+    "investigate": "A source, date, owner, vendor handoff or cost boundary is missing.",
+    "hold": "Patient/diagnostic data, production access, legal interpretation or pause authority is unresolved."
+  },
+  "sources_checked": [
+    {"name": "Ministry of Electronics and Information Technology — DPDP Act page", "url": "https://www.meity.gov.in/content/digital-personal-data-protection-act-2023", "observed": "Official framework page reachable (HTTP 200); no statutory interpretation retained."},
+    {"name": "Eka Care", "url": "https://www.eka.care/", "observed": "Public clinic-OS, patient-queue, ABDM and consent-oriented category language; context only."},
+    {"name": "Practo Provider", "url": "https://www.practo.com/providers", "observed": "Public provider-software category page reachable (HTTP 200); context only."},
+    {"name": "FinOps Foundation Framework", "url": "https://www.finops.org/framework/", "observed": "Framework vocabulary used for financial accountability and ownership; no vendor ranking."}
+  ],
+  "proof_boundary": "Synthetic/no-patient-data education and public category research only; not legal advice, a DPDP assessment, certification, compliance result, vendor ranking, demand, customer case study, patient-growth result, savings, ROI or revenue evidence."
+}
