@@ -5,7 +5,8 @@
   "buyer_questions": [
     {"question":"Why are clinic calls being missed?","answer":"Possible causes include unstaffed windows, unclear ownership, absent callback rules, routing failures or unresolved exceptions. Map the handoff before buying another tool."},
     {"question":"Should a clinic automate missed-call follow-up?","answer":"Define the authorized owner, response window, escalation path, safe input boundary and human review first. Use synthetic or redacted examples."},
-    {"question":"What should a clinic measure before claiming improvement?","answer":"Record call source, received time, assigned owner, response status, exception reason and review period. Treat results as an internal benchmark until measured in an approved real workflow."}
+    {"question":"What should a clinic measure before claiming improvement?","answer":"Record call source, received time, assigned owner, response status, exception reason and review period. Treat results as an internal benchmark until measured in an approved real workflow."},
+    {"question":"Is an AI receptionist for a clinic the first fix?","answer":"Not necessarily. First check whether the missed-call problem is demand, routing, staffing, ownership or callback follow-through. Compare an AI receptionist only after the current handoff, review owner and pause rule are explicit."}
   ],
   "owner_path_checks": ["source","named_owner","response_window","exception","human_review","stop_rule"],
   "proof_boundary": "Synthetic buyer education only. No patient data, customer result, patient-growth, conversion, medical, privacy, compliance, savings, ROI, ranking, demand or revenue claim."
