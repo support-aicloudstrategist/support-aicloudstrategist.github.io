@@ -60,10 +60,10 @@ def test_support_ticket_backlog_asset_preserves_truth_boundaries_and_routes():
         "No real customer, prospect, buyer, support ticket, helpdesk export, email thread, chat transcript, refund, chargeback, incident, payment record, testimonial, logo, certification, platform partnership, customer outcome, ranking, demand, lead, customer, revenue, savings, ROI, support cost reduction, ticket-deflection, SLA or CSAT claim is made",
     ]:
         assert boundary in source
-    assert "/free-business-review/?package=global-customer-support-ticket-backlog-vs-helpdesk-ai-chatbot-comparison" in source
-    assert "/resources/global-b2b-saas-customer-onboarding-implementation-delay-checklist/" in source
-    assert "/resources/global-ai-vendor-security-questionnaire-answer-source-map/" in source
-    assert "/growth-control-os/" in source
+    assert "/request-fit-review/?package=global-customer-support-ticket-backlog-vs-helpdesk-ai-chatbot-comparison" in source
+    assert "/resources/ai-cost-governance-diagnostic/" in source
+    assert "/resources/sample-diagnostic-deliverable/" in source
+    assert "/services/" in source
     assert "/llms.txt" in source
 
 
