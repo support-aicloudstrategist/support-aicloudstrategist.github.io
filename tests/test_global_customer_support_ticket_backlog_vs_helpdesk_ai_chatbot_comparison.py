@@ -31,6 +31,7 @@ def test_support_ticket_backlog_asset_has_seo_schema_and_buyer_language():
         "Download synthetic AI-answer bank CSV",
         "Download AI-answer source card JSON",
         "Comparison matrix before spend",
+        "Open the synthetic AI support backlog audit demo",
         "Truth boundary",
     ]:
         assert marker in source
