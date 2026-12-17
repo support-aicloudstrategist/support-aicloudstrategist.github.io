@@ -14,6 +14,14 @@
 - Verification performed: local assertions **5/5**; `pytest -q tests/test_resources_sitemap_coverage.py` returned **3 passed**; `git diff --check` passed; pushed `756d2974`; raw GitHub page/card returned HTTP 200 with the new marker. Custom-domain routes returned HTTP 200 but cache-stale content without the marker, so deployment propagation is not claimed.
 - Proof boundary: synthetic/no-patient-data buyer education only; no customer, patient, health/personal/production data, testimonial, logo, certification, compliance, clinical, legal/privacy/security/procurement advice, ranking, demand, lead, revenue, savings, ROI, appointment/no-show or outcome claim. No outreach.
 
+## 2026-12-17 North America Patient GrowthOS / AI trust / FinOps refresh
+
+- Decision: strengthen North America buyer discovery and trust before outreach by refreshing the existing no-PHI submission gate around Patient GrowthOS wording, patient-access workflow, AI vendor evidence and cloud/LLM cost ownership.
+- Created: `docs/research/north-america-healthtech-patient-growthos-cloud-trust-finops-2026-12-17.md` with checked-source disclosure, buyer-language hypotheses, compare-not-rank category map and credibility/stop-rule requirements.
+- Updated: submission-gate page metadata/structured data, answer card, comparison card and sitemap freshness to 2026-12-17.
+- Verification: JSON parse, HTML parser, `git diff --check` and `pytest -q tests/test_resources_sitemap_coverage.py` (3 passed). No outreach or spend.
+- Proof boundary: synthetic/no-PHI education only; no customer, patient, testimonial, logo, certification, compliance, ranking, demand, savings, ROI or revenue claim.
+
 ## 2026-12-17 Europe Patient GrowthOS shortlist-readiness research asset
 
 - Decision: strengthen Europe / UK-EU buyer trust before any outreach by packaging the patient-access, AI-governance, procurement-evidence and cloud/LLM-cost questions buyers are likely to compare.

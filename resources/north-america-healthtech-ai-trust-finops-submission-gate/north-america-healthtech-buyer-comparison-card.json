@@ -1,8 +1,8 @@
 {
   "title": "North America healthtech buyer comparison card",
   "audience": "US and Canadian healthtech, patient-access and AI procurement teams",
-  "reviewed": "2026-12-08",
-  "research_note": "2026-12-08 refresh: category-language hypotheses were retained from the public source register. Live retrieval was partially blocked in this run (DNS failure for several sources; HHS HTTP 403), so search position, demand and vendor performance are unverified.",
+  "reviewed": "2026-12-17",
+  "research_note": "2026-12-17 North America refresh: direct HTTP checks succeeded for Phreesia, Luma Health, Waystar, Notable and Vanta Healthcare category pages; Bing did not render a dependable result list, FinOps Foundation returned HTTP 403 and the CMS/ONC endpoints tested returned HTTP 404. Search position, demand and vendor performance remain unverified.",
   "buyer_language": [
     "patient access and intake",
     "staff capacity and patient experience",
