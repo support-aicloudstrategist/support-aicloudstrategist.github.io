@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-17 Europe patient-access AI shortlist readiness refresh
+
+- Decision: sharpen the existing Europe healthtech buyer path around patient-access workflow evidence before any shortlist or outreach, using the verified internal research rather than adding another duplicate asset.
+- Updated: `/resources/europe-healthtech-ai-trust-finops-readiness-map/` title, description, Article freshness, visible review marker and machine-readable answer card; aligned `llms.txt` and sitemap freshness to `2026-12-17`.
+- Verification performed: local assertions **5/5**; `pytest -q tests/test_resources_sitemap_coverage.py` returned **3 passed**; `git diff --check` passed; pushed `756d2974`; raw GitHub page/card returned HTTP 200 with the new marker. Custom-domain routes returned HTTP 200 but cache-stale content without the marker, so deployment propagation is not claimed.
+- Proof boundary: synthetic/no-patient-data buyer education only; no customer, patient, health/personal/production data, testimonial, logo, certification, compliance, clinical, legal/privacy/security/procurement advice, ranking, demand, lead, revenue, savings, ROI, appointment/no-show or outcome claim. No outreach.
+
 ## 2026-12-17 Europe Patient GrowthOS shortlist-readiness research asset
 
 - Decision: strengthen Europe / UK-EU buyer trust before any outreach by packaging the patient-access, AI-governance, procurement-evidence and cloud/LLM-cost questions buyers are likely to compare.
