@@ -1,8 +1,8 @@
 {
-  "title": "Europe healthtech AI procurement readiness map",
-  "region": "Europe",
-  "reviewed": "2026-12-09",
-  "answer": "A shortlist packet should connect workflow and data path, human oversight, dated supplier evidence, cloud or LLM cost ownership and a reversible decision with a stop rule.",
+  "title": "Europe healthtech patient-access AI shortlist readiness map",
+  "region": "Europe and UK-EU healthtech",
+  "reviewed": "2026-12-17",
+  "answer": "A patient-access AI shortlist packet should connect one workflow and data path, human oversight, dated supplier evidence, cloud or LLM cost ownership and a reversible decision with a stop rule.",
   "decision_language": ["Act: evidence and ownership are clear", "Investigate: context, evidence or owner is missing", "Hold: risk exceeds confidence or reversal is unclear"],
   "worksheet": "europe-healthtech-ai-trust-finops-readiness-map.csv",
   "next_step": "Request a bounded fit review using public workflow context only",
