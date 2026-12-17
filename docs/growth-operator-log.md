@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-17 Invoice-processing buyer path fit-review bridge
+
+- Decision: close the handoff gap on the refreshed invoice-processing owner path by making its machine-readable card carry the verified fit-review route and making page CTAs source-tagged.
+- Updated: `/resources/invoice-processing-taking-too-long-owner-path/` now routes three fit-review CTAs with `source=invoice-processing-owner-path`; its answer card review date is `2026-12-17` and states the commercial boundary (suitability/scoping conversation, no audit, free pilot or savings promise).
+- Verification performed: focused resource/link tests returned **4 passed**; local HTML/JSON/assets assertions passed; `git diff --check` passed; pushed commit; raw GitHub page and answer card returned HTTP 200 with the new markers. Custom-domain and support-mirror checks returned 403, so public custom-domain propagation is not claimed.
+- Proof boundary: synthetic buyer education and route attribution only; no invoice audit, accounting, privacy, compliance, customer, savings, ROI or revenue claim. No outreach.
+
 ## 2026-12-17 Europe patient-access shortlist to diagnostic scope bridge
 
 - Decision: close the revenue-readiness gap on the refreshed Europe healthtech readiness map by making the existing, published pricing route explicit without implying that a healthcare project is suitable or that an outcome is guaranteed.
