@@ -1,0 +1,22 @@
+{
+  "title": "Europe healthtech AI supplier incident tabletop worksheet",
+  "reviewed": "2026-12-17",
+  "region": "Europe",
+  "buyer_pain_language": [
+    "What happens when our healthcare AI supplier has an incident?",
+    "Who tells us, who pauses the workflow, and who owns the fallback?",
+    "Can we recover or leave without losing evidence or control?",
+    "Did the model, workflow or cloud/API/GPU cost profile change?"
+  ],
+  "category_context": {
+    "cloud_healthcare_platforms": ["AWS", "Microsoft Azure", "Google Cloud"],
+    "privacy_gRC_evidence": ["OneTrust", "Drata"],
+    "financial_accountability_vocabulary": ["FinOps Foundation"],
+    "patient_access_operational_ai": ["Luma Health", "Phreesia"]
+  },
+  "asset_purpose": "Synthetic, tool-neutral tabletop for turning a supplier incident scenario into owned evidence, a pause/fallback decision and a dated next step.",
+  "minimum_fields": ["trigger", "scope", "owner", "source_or_date", "pause_or_fallback", "recovery_exit", "change_or_cost_signal", "decision_state", "expiry"],
+  "safe_next_step": "Use a public, non-sensitive description of one workflow; record owners and gaps without credentials, patient data, personal data, regulated data or production exports.",
+  "claim_boundary": "This does not prove DORA, NIS2, GDPR or AI Act applicability or compliance; certification; security; clinical safety; procurement approval; customer outcomes; savings; ROI; ranking; demand; or revenue.",
+  "status": "synthetic_public_buyer_aid"
+}
