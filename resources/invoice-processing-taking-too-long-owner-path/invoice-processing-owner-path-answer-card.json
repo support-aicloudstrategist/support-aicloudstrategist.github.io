@@ -1,7 +1,7 @@
 {
   "title": "Invoice processing taking too long?",
   "classification": "synthetic educational buyer aid",
-  "reviewed": "2026-12-07",
+  "reviewed": "2026-12-17",
   "buyer_questions": [
     "Why is invoice processing taking too long?",
     "Can we automate invoice processing without sending all invoices to an AI tool?",
@@ -19,5 +19,7 @@
   "excluded_inputs": ["credentials", "production invoice exports", "personal or regulated data"],
   "decision_states": ["Act", "Investigate", "Hold"],
   "claim_boundary": "This aid is not an invoice audit, accounting opinion, privacy, security, legal or compliance conclusion. It does not prove processing speed, savings, ROI, customer outcomes or vendor suitability.",
-  "bounded_next_step": "Request a fit review using public workflow information only."
+  "bounded_next_step": "Request a fit review using public workflow information only.",
+  "commercial_route": "https://aicloudstrategist.com/request-fit-review/?source=invoice-processing-owner-path",
+  "commercial_boundary": "The fit review is a suitability and scoping conversation, not an invoice audit, accounting opinion, free pilot or savings promise. Paid work starts only after an accepted written scope."
 }
