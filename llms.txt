@@ -53,6 +53,7 @@
 
 ## Priority revenue-ready answer-engine routes
 These routes are the clearest buyer-to-scope paths currently published. They are educational or commercial-entry pages, not proof of demand or outcomes.
+- [AI Data Boundary Map: 6 Decisions Before Connecting a Business Assistant](https://aicloudstrategist.com/publications/2026-12-17/ai-data-boundary-map.html) — six practical decisions for read, write, protection, approval, logging and stop boundaries before connecting an assistant to business systems. Infographic: https://aicloudstrategist.com/publications/2026-12-17/ai-data-boundary-map.png. Educational operating guidance only; not legal, compliance, privacy, cybersecurity or professional advice, and no customer outcome, certification, ranking, saving or guarantee claim.
 - [Evidence before automation](https://aicloudstrategist.com/resources/#evidence-before-automation): compare tools, define one repetitive task, and inspect a sample diagnostic before spend; synthetic education only.
 - [Pricing and scope](https://aicloudstrategist.com/pricing/): published fixed-fee starting points and fit-review boundary before sensitive evidence transfer.
 - [Request a diagnostic fit check](https://aicloudstrategist.com/request-fit-review/): public-information intake; do not submit credentials or confidential data.
