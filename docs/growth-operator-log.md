@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-17 Manual-work route deployment gate repair
+
+- Decision: remove the live delivery bottleneck found during public verification: the refreshed manual-work owner path was present in the repository but absent from the edge middleware's indexable route set, causing the canonical page to return HTTP 404.
+- Updated: `functions/_middleware.ts` now permits `/resources/manual-work-taking-too-long-owner-path`; added a regression test so the current route cannot be accidentally treated as a legacy redirect.
+- Verification performed: focused middleware regression and resource/sitemap coverage tests passed locally; `git diff --check` passed. Public propagation is pending deployment verification.
+- Proof boundary: routing/indexability repair only; no ranking, demand, lead, customer, savings, ROI or revenue claim.
+
 ## 2026-12-17 Invoice-processing buyer path fit-review bridge
 
 - Decision: close the handoff gap on the refreshed invoice-processing owner path by making its machine-readable card carry the verified fit-review route and making page CTAs source-tagged.
