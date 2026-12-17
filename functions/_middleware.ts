@@ -444,8 +444,8 @@ function injectGeoScript(response: Response, geo: { country: string; currency: "
 const sitemapEntries: Array<{ loc: string; lastmod: string }> = [
   { loc: "/", lastmod: "2026-12-02" },
   { loc: "/services/", lastmod: "2026-12-02" },
-  { loc: "/pricing/", lastmod: "2026-12-02" },
-  { loc: "/request-fit-review/", lastmod: "2026-12-02" },
+  { loc: "/pricing/", lastmod: "2026-12-17" },
+  { loc: "/request-fit-review/", lastmod: "2026-12-17" },
   { loc: "/why/", lastmod: "2026-12-02" },
   { loc: "/why/finance/", lastmod: "2026-12-02" },
   { loc: "/why/engineering/", lastmod: "2026-12-02" },
