@@ -470,7 +470,7 @@ const sitemapEntries: Array<{ loc: string; lastmod: string }> = [
   { loc: "/resources/ai-automation-tool-comparison-owner-path/", lastmod: "2026-12-07" },
   { loc: "/resources/australia-nz-healthcare-ai-trust-patient-growth-map/", lastmod: "2026-12-07" },
   { loc: "/resources/invoice-processing-taking-too-long-owner-path/", lastmod: "2026-12-17" },
-  { loc: "/resources/whatsapp-lead-follow-up-owner-path/", lastmod: "2026-12-07" },
+  { loc: "/resources/whatsapp-lead-follow-up-owner-path/", lastmod: "2026-12-17" },
   { loc: "/resources/australia-nz-clinic-ai-trust-buyer-checklist/", lastmod: "2026-12-07" },
   { loc: "/resources/singapore-private-clinic-pdpa-patient-follow-up-checklist/", lastmod: "2026-12-07" },
   { loc: "/resources/global-customer-support-ticket-backlog-vs-helpdesk-ai-chatbot-comparison/", lastmod: "2026-12-07" },
