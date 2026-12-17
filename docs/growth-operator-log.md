@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-17 Europe patient-access shortlist to diagnostic scope bridge
+
+- Decision: close the revenue-readiness gap on the refreshed Europe healthtech readiness map by making the existing, published pricing route explicit without implying that a healthcare project is suitable or that an outcome is guaranteed.
+- Updated: `/resources/europe-healthtech-ai-trust-finops-readiness-map/` now links the free fit review to `/pricing/` when the agreed question is cloud or AI cost governance; synchronized the answer card commercial route/boundary and `llms.txt` wording.
+- Verification performed: asset assertions **6/6**; `pytest -q tests/test_resources_sitemap_coverage.py` returned **3 passed**; `pytest -q tests/test_llms_local_link_integrity.py` returned **1 passed**; `git diff --check` passed. Public propagation is not claimed before push/deployment.
+- Proof boundary: commercial routing only; synthetic/no-patient-data education and published pricing boundary. No healthcare suitability, compliance, clinical, customer, ranking, demand, savings, ROI or revenue claim. No outreach.
+
 ## 2026-12-17 Europe patient-access AI shortlist readiness refresh
 
 - Decision: sharpen the existing Europe healthtech buyer path around patient-access workflow evidence before any shortlist or outreach, using the verified internal research rather than adding another duplicate asset.
