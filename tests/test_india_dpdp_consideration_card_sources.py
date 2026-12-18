@@ -39,3 +39,13 @@ def test_india_owner_path_is_registered_as_a_public_edge_route():
     route = "/resources/india-dpdp-clinic-lab-owner-path"
     assert f'  "{route}",' in middleware
     assert f'{{ loc: "{route}/", lastmod: "2026-12-18" }}' in middleware
+
+
+def test_india_owner_path_has_bounded_pricing_handoff():
+    page = ROOT / "resources/india-dpdp-clinic-lab-owner-path/index.html"
+    html = page.read_text(encoding="utf-8")
+    assert '/pricing/?source=india-dpdp-clinic-lab-owner-path' in html
+    assert "published pricing" in html
+
+    llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    assert 'https://aicloudstrategist.com/pricing/?source=india-dpdp-clinic-lab-owner-path' in llms

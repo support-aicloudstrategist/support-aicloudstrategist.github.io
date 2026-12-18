@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-18 India clinic/lab pricing handoff
+
+- Decision: close the buyer-path gap between the India clinic/lab DPDP evidence aid and the published diagnostic scope/pricing route.
+- Updated: added a source-tagged pricing link to the owner page and synchronized the `llms.txt` entry; added regression coverage. No outreach or spend.
+- Proof boundary: navigation and commercial scoping only; synthetic/no-patient-data education remains not legal advice, a DPDP assessment, certification, ranking, demand, customer, savings, ROI or revenue evidence.
+
+
 ## 2026-12-18 India clinic/lab owner-route edge delivery repair
 
 - Decision: fix the public delivery bottleneck found after the refreshed India clinic/lab DPDP owner path remained absent from the edge middleware's indexable route set.
