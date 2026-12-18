@@ -1,13 +1,17 @@
 {
   "title": "India clinic/lab DPDP and AI consideration card",
-  "reviewed": "2026-12-10",
+  "reviewed": "2026-12-18",
   "region": "India",
   "type": "synthetic_no_patient_data_buyer_aid",
   "buyer_questions": [
     "What does DPDP compliance for a clinic or lab require us to evidence before buying software?",
-    "Is a clinic OS, healthcare CRM, AI receptionist or privacy adviser the right role for this problem?",
-    "Where do patient or lab inputs go, who can access them, and who can pause the workflow?",
-    "Who owns API, token, cloud or LLM spend before an AI workflow reaches production?"
+    "Where do patient, enquiry or lab inputs go, who can access them, and who can pause the workflow?",
+    "Is a clinic OS, patient-engagement platform, AI receptionist, privacy adviser or independent diagnostic the right role?",
+    "How do we keep appointment reminders, enquiry follow-up, diagnostics and marketing purposes separate?",
+    "What should we ask an AI vendor about human review, failure handling, vendor handoff and deletion or retention?",
+    "Who owns API, token, cloud or LLM spend before an AI workflow reaches production?",
+    "How can we test a narrow workflow without sending patient records or giving production credentials?",
+    "How do we compare patient-growth promises with inspectable workflow evidence?"
   ],
   "consideration_lanes": [
     {
