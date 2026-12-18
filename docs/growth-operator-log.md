@@ -1,5 +1,11 @@
 # AICS growth value operator log
 
+## 2026-12-18 Homepage AI data-boundary commercial attribution
+
+- Decision: close the last handoff gap on the homepage's newest AI Data Boundary Map feature by preserving source attribution when a buyer moves from education to workflow scoping or pricing.
+- Updated: the homepage feature now links to source-tagged fit-review and pricing routes; added regression coverage for both routes.
+- Proof boundary: attribution and navigation only; no customer, demand, ranking, lead, revenue, savings, ROI, certification or guarantee claim.
+
 ## 2026-12-18 AI data-boundary map commercial handoff
 
 - Decision: close the commercial handoff gap on the homepage-linked AI Data Boundary Map by connecting its safe operating checklist to the existing fit-review and published pricing routes.
