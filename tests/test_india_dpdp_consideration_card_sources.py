@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 
@@ -18,3 +19,16 @@ def test_india_consideration_card_has_run_scoped_source_register():
     assert "Vanta — Healthcare" in sources
     assert "context only" in sources["Vanta — Healthcare"]["observed"]
     assert "not AICS proof" in sources["Phreesia — Patient Intake"]["observed"]
+
+
+def test_india_owner_path_exposes_four_bounded_faq_answers():
+    page = ROOT / "resources/india-dpdp-clinic-lab-owner-path/index.html"
+    html = page.read_text(encoding="utf-8")
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html)
+    graphs = [json.loads(block) for block in blocks]
+    faq = next(item for graph in graphs for item in graph["@graph"] if item["@type"] == "FAQPage")
+    questions = {item["name"]: item["acceptedAnswer"]["text"] for item in faq["mainEntity"]}
+
+    assert len(questions) == 4
+    assert "How should we compare clinic software and AI automation roles?" in questions
+    assert "does not rank vendors" in questions["How should we compare clinic software and AI automation roles?"]

@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-18 India clinic/lab FAQ answer-engine handoff
+
+- Decision: close the structured-discoverability gap on the refreshed India clinic/lab DPDP owner path, whose machine-readable consideration card now covers eight buyer questions while the page FAQ exposed only three.
+- Updated: added a fourth bounded FAQ answer for comparing clinic software and AI automation roles; added a regression test requiring four questions and the explicit no-ranking boundary.
+- Verification performed: focused pytest returned `5 passed`; JSON-LD parsed with 4 FAQ questions; `git diff --check` passed. Public propagation is not claimed until deployment refreshes the page.
+- Proof boundary: structured buyer education and trust wording only; no legal, DPDP, compliance, vendor-ranking, patient-growth, customer, demand, savings, ROI or revenue claim.
+
 ## 2026-12-18 India clinic/lab source-register trust repair
 
 - Decision: remove an inaccurate source-access claim from the India clinic/lab consideration card before using it as a buyer-facing trust asset.
