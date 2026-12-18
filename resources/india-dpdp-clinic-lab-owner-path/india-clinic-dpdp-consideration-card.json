@@ -52,10 +52,10 @@
     "hold": "Patient/diagnostic data, production access, legal interpretation or pause authority is unresolved."
   },
   "sources_checked": [
-    {"name": "Ministry of Electronics and Information Technology — DPDP Act page", "url": "https://www.meity.gov.in/content/digital-personal-data-protection-act-2023", "observed": "Official framework page reachable (HTTP 200); no statutory interpretation retained."},
-    {"name": "Eka Care", "url": "https://www.eka.care/", "observed": "Public clinic-OS, patient-queue, ABDM and consent-oriented category language; context only."},
-    {"name": "Practo Provider", "url": "https://www.practo.com/providers", "observed": "Public provider-software category page reachable (HTTP 200); context only."},
-    {"name": "FinOps Foundation Framework", "url": "https://www.finops.org/framework/", "observed": "Framework vocabulary used for financial accountability and ownership; no vendor ranking."}
+    {"name": "Ministry of Electronics and Information Technology — Data Protection Framework", "url": "https://www.meity.gov.in/data-protection-framework", "observed": "Access denied in this run; no statutory interpretation retained and no conclusion inferred."},
+    {"name": "FinOps Foundation Framework", "url": "https://www.finops.org/framework/", "observed": "Public framework overview rendered; flexible, non-prescriptive operating-model language used for cost accountability context only."},
+    {"name": "Phreesia — Patient Intake", "url": "https://www.phreesia.com/patient-intake/", "observed": "Public patient-intake category language; context only, not AICS proof or an endorsement."},
+    {"name": "Vanta — Healthcare", "url": "https://www.vanta.com/solutions/healthcare", "observed": "Public healthcare trust/compliance category language; context only, not AICS proof or an endorsement."}
   ],
   "proof_boundary": "Synthetic/no-patient-data education and public category research only; not legal advice, a DPDP assessment, certification, compliance result, vendor ranking, demand, customer case study, patient-growth result, savings, ROI or revenue evidence."
 }

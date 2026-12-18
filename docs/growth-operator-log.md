@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-18 India clinic/lab source-register trust repair
+
+- Decision: remove an inaccurate source-access claim from the India clinic/lab consideration card before using it as a buyer-facing trust asset.
+- Updated: `india-clinic-dpdp-consideration-card.json` now records the MeitY access limitation from this run and labels FinOps, Phreesia and Vanta as public context only; added a regression test for the run-scoped source register.
+- Verification performed: focused pytest returned `4 passed`; JSON parsing and `git diff --check` passed. Public propagation is not claimed until deployment refreshes the card.
+- Proof boundary: source-register accuracy and buyer education only; no legal, DPDP, compliance, customer, patient-growth, ranking, demand, lead, savings, ROI or revenue claim.
+
 ## 2026-12-18 Homepage AI data-boundary commercial attribution
 
 - Decision: close the last handoff gap on the homepage's newest AI Data Boundary Map feature by preserving source attribution when a buyer moves from education to workflow scoping or pricing.
