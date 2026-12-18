@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-18 Rollback answer-card edge sitemap repair
+
+- Bottleneck addressed: the latest rollback publication's machine-readable answer card was in the static sitemap but missing from the middleware-generated sitemap used for edge delivery.
+- Shipped: added `/publications/2026-12-18/ai-workflow-rollback-plan-answer-card.json` with `2026-12-18` freshness and a regression assertion. No outreach or spend.
+- Verification: focused middleware/publication/resource/sitemap suite **9 passed**, `git diff --check` passed, push `b3d9b0a2`; raw GitHub middleware/test HTTP **200** with the marker. Canonical sitemap and answer card returned HTTP **200** but remained cache-stale without the marker, so deployment propagation is not claimed.
+- Proof boundary: answer-engine/edge discoverability only; no customer, ranking, demand, savings, ROI, revenue or outcome claim.
+
 ## 2026-12-18 Rollback publication asset discoverability repair
 
 - Bottleneck addressed: the new AI Workflow Rollback Plan's HTML page was in the static sitemap, but its linked PNG/SVG trust assets were not, weakening image/asset discovery despite edge sitemap coverage.
