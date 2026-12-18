@@ -21,3 +21,10 @@ def test_current_resource_routes_are_not_legacy_redirects():
 def test_current_resource_routes_are_indexable():
     for route in CURRENT_RESOURCE_ROUTES:
         assert f'  "{route}",' in MIDDLEWARE
+
+
+def test_latest_rollback_answer_card_is_in_edge_sitemap():
+    assert (
+        '{ loc: "/publications/2026-12-18/ai-workflow-rollback-plan-answer-card.json", '
+        'lastmod: "2026-12-18" }'
+    ) in MIDDLEWARE

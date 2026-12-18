@@ -528,6 +528,7 @@ const sitemapEntries: Array<{ loc: string; lastmod: string }> = [
   { loc: "/publications/2026-12-18/ai-workflow-rollback-plan.html", lastmod: "2026-12-18" },
   { loc: "/publications/2026-12-18/ai-workflow-rollback-plan.png", lastmod: "2026-12-18" },
   { loc: "/publications/2026-12-18/ai-workflow-rollback-plan.svg", lastmod: "2026-12-18" },
+  { loc: "/publications/2026-12-18/ai-workflow-rollback-plan-answer-card.json", lastmod: "2026-12-18" },
 ];
 
 function buildSitemapXml(origin: string): string {
