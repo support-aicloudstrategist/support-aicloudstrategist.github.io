@@ -1,5 +1,11 @@
 # AICS growth value operator log
 
+## 2026-12-18 Clinic owner-path pricing handoff
+
+- Bottleneck addressed: the refreshed clinic-not-getting-patients owner path offered a fit review but did not expose the published diagnostic scope/pricing route for buyers who were ready to understand paid next steps.
+- Shipped: added a source-tagged pricing link to the page, answer card and `llms.txt`; added regression coverage. No outreach or spend.
+- Verification: focused bridge tests, JSON parsing and `git diff --check` passed locally. Pricing is a scope reference only; no patient-growth, booking, compliance, savings, ROI or revenue claim.
+
 ## 2026-12-18 Clinic owner-path edge freshness repair
 
 - Bottleneck addressed: the refreshed clinic enquiry owner path had a current static sitemap date, but the edge middleware sitemap still exposed `2026-12-06`, creating conflicting freshness signals.
