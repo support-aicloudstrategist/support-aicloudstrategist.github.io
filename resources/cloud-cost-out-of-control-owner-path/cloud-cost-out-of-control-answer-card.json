@@ -6,6 +6,7 @@
   "decision_states": ["Act", "Investigate", "Hold"],
   "safe_first_pass": "Use public, redacted or synthetic field names only; do not submit credentials, secrets, production exports, personal data or regulated data.",
   "proof_boundary": "Synthetic buyer education only. No customer savings, ROI, compliance, ranking, certification or guaranteed reduction claim.",
-  "next_step": "Use the checks to prepare a bounded fit-review conversation.",
-  "next_step_url": "https://aicloudstrategist.com/request-fit-review/"
+  "next_step": "Use the checks to prepare a bounded fit-review conversation, then review the published fixed-scope diagnostic boundary.",
+  "next_step_url": "https://aicloudstrategist.com/request-fit-review/",
+  "pricing_context": "https://aicloudstrategist.com/pricing#fixed-scope-diagnostics"
 }

@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-18 Cloud-cost owner path pricing handoff
+
+- Decision: close the commercial handoff gap on the high-intent cloud-cost / AI API spend owner path without implying a saving or outcome.
+- Updated: added a bounded `/pricing#fixed-scope-diagnostics` link to the owner page, `pricing_context` to its answer card and matching `llms.txt` wording; added regression coverage. No outreach or spend.
+- Verification performed: focused pytest returned **3 passed**; JSON parse, local HTTP checks returned **200** for page/card/`llms.txt` with the pricing marker; `git diff --check` passed. Deployment propagation is not claimed.
+- Proof boundary: commercial routing and synthetic buyer education only; no customer, savings, ROI, compliance, ranking, demand or revenue claim.
+
 ## 2026-12-18 India clinic/lab pricing handoff
 
 - Decision: close the buyer-path gap between the India clinic/lab DPDP evidence aid and the published diagnostic scope/pricing route.
