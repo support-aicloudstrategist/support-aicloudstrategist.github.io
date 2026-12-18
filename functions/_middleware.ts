@@ -70,6 +70,9 @@ const indexableExact = new Set([
   "/publications/2026-12-17/",
   "/publications/2026-12-17/ai-data-boundary-map",
   "/publications/2026-12-17/ai-data-boundary-map.html",
+  "/publications/2026-12-18/",
+  "/publications/2026-12-18/ai-workflow-rollback-plan",
+  "/publications/2026-12-18/ai-workflow-rollback-plan.html",
   "/why",
   "/why/finance",
   "/why/engineering",
@@ -500,6 +503,9 @@ const sitemapEntries: Array<{ loc: string; lastmod: string }> = [
   { loc: "/publications/2026-12-17/ai-data-boundary-map.html", lastmod: "2026-12-17" },
   { loc: "/publications/2026-12-17/ai-data-boundary-map.png", lastmod: "2026-12-17" },
   { loc: "/publications/2026-12-17/ai-data-boundary-map.svg", lastmod: "2026-12-17" },
+  { loc: "/publications/2026-12-18/ai-workflow-rollback-plan.html", lastmod: "2026-12-18" },
+  { loc: "/publications/2026-12-18/ai-workflow-rollback-plan.png", lastmod: "2026-12-18" },
+  { loc: "/publications/2026-12-18/ai-workflow-rollback-plan.svg", lastmod: "2026-12-18" },
 ];
 
 function buildSitemapXml(origin: string): string {
