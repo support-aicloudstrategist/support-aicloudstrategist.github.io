@@ -777,3 +777,10 @@ Purpose: track autonomous work that improves AICloudStrategist credibility, top-
   - Updates `/resources/`, `llms.txt`, curated sitemap paths and regenerated `sitemap.xml`.
 - Proof boundary: demo/synthetic template only; no clients, testimonials, PHI, patient data, HIPAA compliance proof, SOC 2/HITRUST certification, savings, ROI, ranking, procurement approval, partnership or patient outcome claimed; no outreach was sent.
 
+## 2026-12-18 AI Workflow Rollback Plan answer-engine asset
+
+- Bottleneck addressed: the new rollback publication was indexable as HTML and image assets, but lacked a linked machine-readable buyer card for answer-engine discovery.
+- Shipped: added `ai-workflow-rollback-plan-answer-card.json`, linked it from the publication, synchronized `llms.txt` and `sitemap.xml`, and added regression coverage. No outreach or spend.
+- Verification: focused pytest returned `4 passed`; JSON and sitemap parsing plus `git diff --check` passed; after deployment propagation, the answer card, publication, sitemap and `llms.txt` each returned HTTP 200 with expected markers.
+- Proof boundary: structured educational operating guidance and bounded commercial routing only; no customer outcome, certification, ranking, savings, ROI or guarantee claim.
+
