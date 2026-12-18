@@ -249,21 +249,21 @@ const legacyRedirects = new Map<string, string>([
   ["/resources/ai-automation-vs-msp-vs-in-house", "/resources/"],
   ["/resources/ai-tool-pilot-brief", "/resources/"],
   ["/resources/ai-workflow-auto-act-or-ask-first", "/resources/"],
-  ["/resources/whatsapp-lead-follow-up-owner-path", "/"],
+
   ["/resources/global-whatsapp-lead-follow-up-vs-crm-automation-comparison", "/"],
   ["/resources/small-business-ai-automation-owner-path", "/"],
   ["/resources/manual-work-automation-owner-path", "/"],
   ["/resources/manual-data-entry-owner-path", "/"],
   ["/resources/saas-exit-readiness-owner-path", "/"],
 
-  ["/resources/europe-healthtech-ai-trust-finops-readiness-map", "/"],
+
   ["/resources/europe-healthtech-procurement-response-readiness-checklist", "/"],
   ["/resources/india-healthcare-dpdp-patient-growthos-owner-path", "/"],
   ["/resources/uae-healthcare-ai-pilot-readiness-owner-path", "/"],
   ["/resources/middle-east-healthcare-growthos-cloud-trust-readiness-map", "/"],
   ["/resources/middle-east-healthcare-vendor-evidence-checklist", "/"],
   ["/resources/singapore-clinic-pdpa-cloud-trust-finops-intake", "/"],
-  ["/resources/missed-patient-calls-owner-path", "/"],
+
   ["/resources/ivf-clinic-lead-leakage-owner-map", "/"],
   ["/publications/2026-11-19", "/resources/"],
   ["/publications/2026-11-20", "/resources/"],

@@ -1,0 +1,23 @@
+from pathlib import Path
+
+
+MIDDLEWARE = (Path(__file__).resolve().parents[1] / "functions" / "_middleware.ts").read_text(
+    encoding="utf-8"
+)
+
+CURRENT_RESOURCE_ROUTES = (
+    "/resources/europe-healthtech-ai-trust-finops-readiness-map",
+    "/resources/missed-patient-calls-owner-path",
+    "/resources/whatsapp-lead-follow-up-owner-path",
+)
+
+
+def test_current_resource_routes_are_not_legacy_redirects():
+    """A live resource must not be shadowed by a redirect to the homepage."""
+    for route in CURRENT_RESOURCE_ROUTES:
+        assert f'["{route}", "/"]' not in MIDDLEWARE
+
+
+def test_current_resource_routes_are_indexable():
+    for route in CURRENT_RESOURCE_ROUTES:
+        assert f'  "{route}",' in MIDDLEWARE
