@@ -479,7 +479,7 @@ const sitemapEntries: Array<{ loc: string; lastmod: string }> = [
   { loc: "/resources/australia-nz-healthcare-ai-trust-patient-growth-map/", lastmod: "2026-12-07" },
   { loc: "/resources/invoice-processing-taking-too-long-owner-path/", lastmod: "2026-12-17" },
   { loc: "/resources/india-dpdp-clinic-lab-owner-path/", lastmod: "2026-12-18" },
-  { loc: "/resources/whatsapp-lead-follow-up-owner-path/", lastmod: "2026-12-17" },
+  { loc: "/resources/whatsapp-lead-follow-up-owner-path/", lastmod: "2026-12-18" },
   { loc: "/resources/cloud-cost-out-of-control-owner-path/", lastmod: "2026-12-18" },
   { loc: "/resources/australia-nz-clinic-ai-trust-buyer-checklist/", lastmod: "2026-12-07" },
   { loc: "/resources/singapore-private-clinic-pdpa-patient-follow-up-checklist/", lastmod: "2026-12-07" },
