@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-18 AI data-boundary map commercial handoff
+
+- Decision: close the commercial handoff gap on the homepage-linked AI Data Boundary Map by connecting its safe operating checklist to the existing fit-review and published pricing routes.
+- Updated: the publication now carries source-tagged fit-review and pricing CTAs with a no-sensitive-data intake boundary; `llms.txt` carries the same machine-readable routes; added regression coverage.
+- Verification performed: focused bridge plus resource/sitemap tests **5 passed**; HTML link assertions and `git diff --check` passed; pushed `8eeb57a7`; raw GitHub page and `llms.txt` returned HTTP 200 with the new markers. Canonical routes returned HTTP 200 but cache-stale content without the markers, so custom-domain propagation is not claimed.
+- Proof boundary: commercial routing and safety wording only; no customer, demand, ranking, lead, revenue, savings, ROI, certification or guarantee claim.
+
 ## 2026-12-18 Manual-work owner path pricing bridge
 
 - Decision: close the commercial handoff gap on the refreshed manual-work buyer path by connecting its safe owner checklist to the published pricing route without implying an automation outcome.
