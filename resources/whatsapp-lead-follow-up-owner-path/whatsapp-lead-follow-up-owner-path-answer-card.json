@@ -1,10 +1,12 @@
 {
   "title": "WhatsApp lead follow-up owner path before automation",
-  "query_phrases": ["WhatsApp lead follow-up", "WhatsApp leads not converting", "how to follow up with WhatsApp leads"],
-  "answer": "Before automating WhatsApp lead follow-up, map the source and intent, assign a named owner, set a response window, route sensitive or uncertain messages to a human, record bounded outcome states, and define a pause and rollback owner.",
+  "query_phrases": ["WhatsApp lead follow-up", "WhatsApp leads not converting", "how to follow up with WhatsApp leads", "WhatsApp leads not converting what to check"],
+  "answer": "If WhatsApp leads are not converting, first map the source and intent, assign a named owner, set a response window, route sensitive or uncertain messages to a human, record bounded outcome states, and define a pause and rollback owner before automating.",
   "decision_states": ["Act", "Investigate", "Hold"],
   "safe_first_pass": "Use redacted field names and queue states; do not submit credentials, customer identifiers, message content or production exports.",
   "proof_boundary": "Synthetic buyer education only. No customer, message, lead, conversion, revenue, ROI, ranking, demand, legal, privacy, compliance or AI-accuracy claim.",
-  "next_step": "Use the worksheet to prepare a bounded fit-review conversation.",
-  "next_step_url": "https://aicloudstrategist.com/request-fit-review/"
+  "next_step": "Use the worksheet to prepare a bounded fit-review conversation; inspect fixed-scope diagnostic pricing before sharing sensitive evidence.",
+  "next_step_url": "https://aicloudstrategist.com/request-fit-review/",
+  "pricing_context_url": "https://aicloudstrategist.com/pricing#fixed-scope-diagnostics",
+  "reviewed": "2026-12-18"
 }
