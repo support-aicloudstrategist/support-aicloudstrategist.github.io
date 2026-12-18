@@ -1,5 +1,11 @@
 # AICS growth value operator log
 
+## 2026-12-18 Clinic owner-path edge freshness repair
+
+- Bottleneck addressed: the refreshed clinic enquiry owner path had a current static sitemap date, but the edge middleware sitemap still exposed `2026-12-06`, creating conflicting freshness signals.
+- Shipped: aligned the middleware route entry to `2026-12-18` and added regression coverage for the public route and freshness. No outreach or spend.
+- Proof boundary: delivery/freshness consistency only; synthetic/no-patient-data education—not patient growth, bookings, privacy/compliance, ranking, demand, savings, ROI, revenue or customer evidence.
+
 ## 2026-12-18 Cloud-cost owner path source-tagged pricing handoff
 
 - Bottleneck addressed: the high-intent cloud-cost / AI API spend page linked to pricing, but the commercial handoff had no route-specific source tag for measuring buyer-path interest.

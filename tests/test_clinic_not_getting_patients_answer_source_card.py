@@ -76,3 +76,10 @@ def test_clinic_source_card_discoverable_from_resources_hub_and_llms():
         assert JSON_REL in source
         assert CSV_REL in source
     assert 'data-resource-card="clinic-not-getting-patients-ai-answer-source-card"' in resources
+
+
+def test_clinic_owner_path_edge_route_and_freshness_are_current():
+    middleware = (ROOT / "functions/_middleware.ts").read_text(encoding="utf-8")
+    route = "/resources/clinic-not-getting-patients-owner-path"
+    assert f'  "{route}",' in middleware
+    assert f'{{ loc: "{route}/", lastmod: "2026-12-18" }}' in middleware
