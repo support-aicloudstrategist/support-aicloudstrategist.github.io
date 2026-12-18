@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-18 Cloud-cost owner path source-tagged pricing handoff
+
+- Bottleneck addressed: the high-intent cloud-cost / AI API spend page linked to pricing, but the commercial handoff had no route-specific source tag for measuring buyer-path interest.
+- Shipped: changed the HTML, answer card and `llms.txt` pricing links to `/pricing/?source=cloud-cost-out-of-control-owner-path#fixed-scope-diagnostics`; added regression coverage. No outreach or spend.
+- Verification: focused pytest returned **3 passed**, local JSON/link checks and `git diff --check` passed. Public page, answer card and `llms.txt` returned HTTP 200 before this change; post-publish propagation is not claimed.
+- Proof boundary: source-tagged navigation only; no customer, demand, savings, ROI, compliance, ranking or revenue claim.
+
 ## 2026-12-18 Cloud-cost owner path pricing handoff
 
 - Decision: close the commercial handoff gap on the high-intent cloud-cost / AI API spend owner path without implying a saving or outcome.
