@@ -1,0 +1,29 @@
+{
+  "title": "AI workflow rollback plan: six checks before an automation goes live",
+  "url": "https://aicloudstrategist.com/publications/2026-12-18/ai-workflow-rollback-plan.html",
+  "audience": "Business owners and operators evaluating one workflow automation before production",
+  "buyer_questions": [
+    {
+      "question": "What should an automation rollback plan define?",
+      "answer": "Define the trigger that pauses or rolls back the workflow, the owner who decides, the last known-good state, the ordered restoration steps, verification checks and the learning record before restart."
+    },
+    {
+      "question": "Who should own a rollback decision?",
+      "answer": "Name a specific accountable person who can stop, restore or continue the workflow; do not leave the decision to an unnamed group or an untested automated path."
+    },
+    {
+      "question": "How should rollback be tested?",
+      "answer": "Start in a safe environment, keep a manual fallback, and verify restored data, configuration, permissions, notifications and handoffs before production use."
+    },
+    {
+      "question": "Does this plan guarantee an automation outcome?",
+      "answer": "No. It is educational operating guidance for defining evidence and control boundaries, not a customer result, savings, ROI, certification, ranking or guarantee."
+    }
+  ],
+  "checks": ["trigger", "owner", "last known-good state", "restoration steps", "verification", "learning record"],
+  "safe_first_pass": "Use public, redacted or synthetic workflow context only; do not submit credentials, secrets, production exports, personal data or regulated data.",
+  "commercial_boundary": "Use the public-information fit review for suitability and workflow scoping. Published diagnostic scope and pricing are reviewed before sensitive evidence is shared; no production change is performed through the public form.",
+  "proof_boundary": "Educational operating guidance only. Not legal, compliance, privacy, cybersecurity, financial or professional advice; no customer outcome, certification, ranking, savings, ROI or guarantee claim.",
+  "next_step_url": "https://aicloudstrategist.com/request-fit-review/?source=ai-workflow-rollback-plan",
+  "pricing_context": "https://aicloudstrategist.com/pricing/?source=ai-workflow-rollback-plan#fixed-scope-diagnostics"
+}
