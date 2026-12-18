@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-18 Manual-work owner path pricing bridge
+
+- Decision: close the commercial handoff gap on the refreshed manual-work buyer path by connecting its safe owner checklist to the published pricing route without implying an automation outcome.
+- Updated: `/resources/manual-work-taking-too-long-owner-path/` now carries source-tagged fit-review and pricing CTAs; its answer card exposes the same bounded pricing route and commercial boundary.
+- Verification performed: focused bridge test, JSON parse and `git diff --check` passed locally.
+- Proof boundary: synthetic buyer education and source attribution only; no productivity, savings, ROI, customer, revenue or automation-result claim.
+
 ## 2026-12-17 Manual-work route deployment gate repair
 
 - Decision: remove the live delivery bottleneck found during public verification: the refreshed manual-work owner path was present in the repository but absent from the edge middleware's indexable route set, causing the canonical page to return HTTP 404.

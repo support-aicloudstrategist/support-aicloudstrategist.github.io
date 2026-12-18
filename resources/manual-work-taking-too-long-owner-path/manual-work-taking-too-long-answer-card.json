@@ -9,5 +9,7 @@
     {"question":"What should remain human when automating repetitive work?","answer":"Keep a named person responsible for exceptions, sensitive decisions, quality approval, spend limits and pausing or rolling back the workflow."}
   ],
   "five_checks": ["name task and owner","bound inputs and permissions","capture a small baseline","review output and exceptions","act, investigate or hold"],
-  "proof_boundary": "Synthetic buyer education only. This is not a customer case study, productivity result, savings claim, legal opinion, compliance assessment or revenue evidence."
+  "proof_boundary": "Synthetic buyer education only. This is not a customer case study, productivity result, savings claim, legal opinion, compliance assessment or revenue evidence.",
+  "commercial_route": "https://aicloudstrategist.com/pricing/?source=manual-work-owner-path",
+  "commercial_boundary": "Pricing is for a bounded cloud and AI cost governance diagnostic; suitability, scope and written fee are confirmed after the free fit review. No automation result or savings promise is implied."
 }
