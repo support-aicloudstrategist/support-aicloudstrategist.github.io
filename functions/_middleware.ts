@@ -94,6 +94,8 @@ const indexableExact = new Set([
   "/40e44a58612d3ad782ec35d292fa20ce.txt",
 ]);
 
+const publicationIndexHtml = "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>AICloudStrategist publications — 2026-12-18</title><meta name='description' content='AICloudStrategist safe educational publication for 2026-12-18.'><link rel='canonical' href='https://aicloudstrategist.com/publications/2026-12-18/'><meta name='robots' content='index,follow'></head><body><main><h1>AICloudStrategist publications — 2026-12-18</h1><ul><li><a href='ai-workflow-rollback-plan.html'>AI Workflow Rollback Plan: 6 Checks Before an Automation Goes Live</a></li></ul></main></body></html>";
+
 /** Private HTML routes served with noindex (token-gated dashboards, etc.). */
 const privateExact = new Set(["/analytics"]);
 
@@ -544,6 +546,19 @@ export const onRequest: PagesFunction = async (context) => {
         "Content-Type": "application/xml; charset=utf-8",
         "Cache-Control": "public, max-age=0, must-revalidate",
         "X-AICS-Sitemap": "middleware-26",
+      },
+    });
+  }
+
+  // Cloudflare Pages does not consistently expose nested index.html files;
+  // keep the dated publication hub live and crawlable at its canonical URL.
+  if (pathname === "/publications/2026-12-18/") {
+    return new Response(publicationIndexHtml, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "X-AICS-Publication-Index": "middleware-1",
       },
     });
   }
