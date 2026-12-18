@@ -1,0 +1,22 @@
+{
+  "title": "Synthetic no-PHI patient-access AI pilot owner dashboard",
+  "classification": "DEMO / SYNTHETIC educational evidence packet",
+  "reviewed": "2026-12-18",
+  "purpose": "A compact owner/source/date/gap/stop-rule view before a US or Canadian healthtech team shortlists or pilots a patient-access workflow.",
+  "rows": [
+    {"id":"PA-01","buyer_question":"What patient-access job is in scope?","workflow_data_path":"Aggregate enquiry-to-follow-up map; no patient records","purpose_minimum_data":"Workflow steps and excluded decisions only","accountable_owner":"Operations owner","human_review_pause_rule":"Pause if the job or boundary is not specific","supplier_evidence":"Public workflow description; dated 2026-12-18","cloud_api_llm_cost":"Record workflow/API estimate and finance owner","decision":"INVESTIGATE"},
+    {"id":"PA-02","buyer_question":"Where could sensitive data travel?","workflow_data_path":"Synthetic fields → approved test boundary; no PHI/ePHI","purpose_minimum_data":"Minimum synthetic fields and destination list","accountable_owner":"Privacy/security owner","human_review_pause_rule":"HOLD before any personal or regulated data is shared","supplier_evidence":"Dated data-path and retention questions; evidence gap remains","cloud_api_llm_cost":"No production spend; estimate only","decision":"HOLD"},
+    {"id":"PA-03","buyer_question":"What supplier evidence is dated and scoped?","workflow_data_path":"Public vendor material → evidence register","purpose_minimum_data":"Source, scope, date and unresolved gap","accountable_owner":"Procurement/security owner","human_review_pause_rule":"Pause if evidence is stale, generic or out of scope","supplier_evidence":"Supplier source/date field required; not a certification","cloud_api_llm_cost":"Vendor/API pricing source and allocation owner required","decision":"INVESTIGATE"},
+    {"id":"PA-04","buyer_question":"Who reviews and can stop a wrong output?","workflow_data_path":"Synthetic workflow → human review → reversible test","purpose_minimum_data":"Example exception states, not clinical decisions","accountable_owner":"Clinical/operations owner","human_review_pause_rule":"HOLD without named reviewer, fallback and pause authority","supplier_evidence":"Human oversight and incident route must be dated","cloud_api_llm_cost":"Token/API driver and budget owner recorded before test","decision":"HOLD"},
+    {"id":"PA-05","buyer_question":"What happens when the workflow is unavailable?","workflow_data_path":"Synthetic request → fallback/rollback path","purpose_minimum_data":"Trigger, owner, recovery state and verification step","accountable_owner":"Workflow owner","human_review_pause_rule":"Pause release if recovery is not reversible","supplier_evidence":"Recovery/exit evidence requested from supplier","cloud_api_llm_cost":"Rollback and test cost owner identified","decision":"ACT"},
+    {"id":"PA-06","buyer_question":"Who owns cloud, API, token or LLM variance?","workflow_data_path":"Synthetic workload → cost signal → decision register","purpose_minimum_data":"Driver, allocation confidence and budget boundary","accountable_owner":"Finance/FinOps owner","human_review_pause_rule":"HOLD any commitment or cut on an unowned signal","supplier_evidence":"Billing or estimate source/date required","cloud_api_llm_cost":"Workload, token/API/GPU driver and budget owner","decision":"ACT"}
+  ],
+  "decision_key": {
+    "ACT":"Evidence and authority are clear enough for the bounded next step.",
+    "INVESTIGATE":"The signal is credible but context, source, owner or scope is incomplete.",
+    "HOLD":"A material data, safety, authority, cost or reversibility gap blocks progression."
+  },
+  "excluded_inputs": ["PHI/ePHI", "patient or personal data", "credentials", "production exports", "regulated records"],
+  "proof_boundary": "Synthetic workflow packaging only. This is not legal, privacy, security, clinical, procurement, compliance or FinOps advice; it does not prove patient growth, bookings, conversion, savings, ROI, certification, ranking, demand, customers or revenue.",
+  "next_step": "Request a fit review with public workflow information only; paid scope is agreed separately after the question is bounded."
+}

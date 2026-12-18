@@ -485,7 +485,7 @@ const sitemapEntries: Array<{ loc: string; lastmod: string }> = [
   { loc: "/resources/europe-healthtech-ai-trust-finops-consideration-map/", lastmod: "2026-12-06" },
   { loc: "/resources/europe-healthtech-ai-trust-finops-readiness-map/", lastmod: "2026-12-07" },
   { loc: "/resources/clinic-not-getting-patients-owner-path/", lastmod: "2026-12-18" },
-  { loc: "/resources/north-america-healthtech-ai-trust-finops-submission-gate/", lastmod: "2026-12-07" },
+  { loc: "/resources/north-america-healthtech-ai-trust-finops-submission-gate/", lastmod: "2026-12-18" },
   { loc: "/resources/ai-automation-tool-comparison-owner-path/", lastmod: "2026-12-07" },
   { loc: "/resources/australia-nz-healthcare-ai-trust-patient-growth-map/", lastmod: "2026-12-07" },
   { loc: "/resources/invoice-processing-taking-too-long-owner-path/", lastmod: "2026-12-17" },
