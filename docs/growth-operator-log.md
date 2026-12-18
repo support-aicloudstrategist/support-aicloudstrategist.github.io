@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-18 Rollback publication asset discoverability repair
+
+- Bottleneck addressed: the new AI Workflow Rollback Plan's HTML page was in the static sitemap, but its linked PNG/SVG trust assets were not, weakening image/asset discovery despite edge sitemap coverage.
+- Shipped: added both publication assets to `sitemap.xml` and regression assertions. No outreach or spend.
+- Verification: focused rollback handoff test, XML parsing and `git diff --check` passed locally; public propagation is not claimed before deployment refresh.
+- Proof boundary: static asset discoverability only; no customer, ranking, savings, ROI, revenue or automation outcome claim.
+
 ## 2026-12-18 Clinic owner-path pricing handoff
 
 - Bottleneck addressed: the refreshed clinic-not-getting-patients owner path offered a fit review but did not expose the published diagnostic scope/pricing route for buyers who were ready to understand paid next steps.
