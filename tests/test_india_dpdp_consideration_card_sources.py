@@ -32,3 +32,10 @@ def test_india_owner_path_exposes_four_bounded_faq_answers():
     assert len(questions) == 4
     assert "How should we compare clinic software and AI automation roles?" in questions
     assert "does not rank vendors" in questions["How should we compare clinic software and AI automation roles?"]
+
+
+def test_india_owner_path_is_registered_as_a_public_edge_route():
+    middleware = (ROOT / "functions/_middleware.ts").read_text(encoding="utf-8")
+    route = "/resources/india-dpdp-clinic-lab-owner-path"
+    assert f'  "{route}",' in middleware
+    assert f'{{ loc: "{route}/", lastmod: "2026-12-18" }}' in middleware
