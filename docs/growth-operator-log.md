@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-18 India clinic/lab owner-route edge delivery repair
+
+- Decision: fix the public delivery bottleneck found after the refreshed India clinic/lab DPDP owner path remained absent from the edge middleware's indexable route set.
+- Updated: registered `/resources/india-dpdp-clinic-lab-owner-path` and its `2026-12-18` middleware sitemap entry; added regression coverage. No outreach or spend.
+- Verification performed: focused pytest returned **6 passed**; static sitemap XML parsed and contained the route; `git diff --check` passed; pushed `38382fd1` to `origin/main`. Custom-domain HTTP returned 403 in this runtime, so deployment propagation is not claimed.
+- Proof boundary: route delivery and synthetic/no-patient-data education only; no legal, DPDP, compliance, patient-growth, customer, ranking, demand, savings, ROI or revenue claim.
+
 ## 2026-12-18 India clinic/lab FAQ answer-engine handoff
 
 - Decision: close the structured-discoverability gap on the refreshed India clinic/lab DPDP owner path, whose machine-readable consideration card now covers eight buyer questions while the page FAQ exposed only three.
