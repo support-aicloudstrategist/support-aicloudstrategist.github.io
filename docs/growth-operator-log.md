@@ -1,5 +1,11 @@
 # AICS growth value operator log
 
+## 2026-12-22 Homepage current decision-aid discovery bridge
+
+- Bottleneck addressed: the current AI Automation Decision Log was live on the Resources hub and publication surfaces, but the homepage still led with older dated aids, weakening first-visit discovery and the route from safe education to workflow scoping/pricing.
+- Shipped: added a homepage evidence section for the six-field decision log with direct HTML, SVG and answer-card links plus source-tagged fit-review and diagnostic-pricing routes; added regression coverage. No outreach or spend.
+- Proof boundary: homepage discovery and commercial routing only; no customer outcome, certification, ranking, savings, ROI, revenue or guarantee claim.
+
 ## 2026-12-22 Resources hub current-publication discovery bridge
 
 - Bottleneck addressed: the current AI Automation Decision Log was discoverable through `llms.txt` and the dated publication index, but the Resources hub still surfaced older workflow aids first, weakening human discovery and the route from education to scope/pricing.
