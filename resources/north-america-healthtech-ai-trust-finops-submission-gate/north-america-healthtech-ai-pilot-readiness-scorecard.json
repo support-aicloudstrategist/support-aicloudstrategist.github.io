@@ -1,0 +1,24 @@
+{
+  "title": "North America healthtech AI pilot readiness scorecard",
+  "version": "2026-12-22",
+  "status": "DEMO / SYNTHETIC / NO-PHI",
+  "canonical_page": "https://aicloudstrategist.com/resources/north-america-healthtech-ai-trust-finops-submission-gate/",
+  "purpose": "A bounded pre-shortlist scorecard for making one patient-access or operational-AI workflow reviewable without patient, personal, production or confidential data.",
+  "scoring_rule": "Each gate is assessed as READY, INVESTIGATE or HOLD from the evidence available; this is a preparation aid, not a vendor, compliance, clinical, privacy, security or procurement assessment.",
+  "gates": [
+    {"id":"workflow","question":"Is one workflow and its out-of-scope decisions named?","evidence":"Plain-language job, handoffs, exclusions and success measure stated without patient data.","owner":"Operations or product owner","state":"INVESTIGATE"},
+    {"id":"data-boundary","question":"Are inputs, destinations, access and retention questions explicit?","evidence":"Data-path sketch, excluded PHI/personal data, access roles and unresolved questions recorded.","owner":"Privacy/security owner","state":"HOLD"},
+    {"id":"supplier-evidence","question":"Is supplier evidence dated, scoped and linked to the claimed control?","evidence":"Public or supplied source, review date, scope and missing-evidence note; no assurance inferred from a logo.","owner":"Procurement/security owner","state":"INVESTIGATE"},
+    {"id":"human-control","question":"Can a named person review, pause and reverse the workflow?","evidence":"Review trigger, exception route, release authority, fallback and rollback owner documented.","owner":"Clinical/operations owner","state":"HOLD"},
+    {"id":"cost-owner","question":"Is the cloud/API/LLM cost driver and budget owner visible?","evidence":"Workload, token/API/GPU signal, allocation confidence, budget owner and spend limit recorded.","owner":"Finance/engineering owner","state":"INVESTIGATE"},
+    {"id":"decision","question":"Is the next decision reversible and evidence-bounded?","evidence":"ACT, INVESTIGATE or HOLD decision with source/date, gap, next owner and stop rule.","owner":"Accountable sponsor","state":"HOLD"}
+  ],
+  "synthetic_summary": {"ready": 0, "investigate": 3, "hold": 3, "external_action_permitted": false},
+  "next_safe_step": "Resolve the three HOLD gates using qualified owners and public workflow context before any pilot, credential transfer, patient-data handling or production change.",
+  "proof_boundary": [
+    "This scorecard is synthetic educational material, not a customer case study or measured outcome.",
+    "It does not establish HIPAA, PIPEDA, PHIPA, privacy, security, clinical, procurement, FinOps or other compliance status.",
+    "It does not rank vendors or prove demand, traffic, AI-answer inclusion, savings, ROI, revenue, patient growth or suitability.",
+    "No patient, personal, regulated, production or confidential data is required for this artifact."
+  ]
+}
