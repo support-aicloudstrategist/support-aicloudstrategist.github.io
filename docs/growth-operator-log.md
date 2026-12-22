@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-22 AI automation decision-log publication-index trust handoff
+
+- Bottleneck addressed: the dated publication index was reachable but lacked a canonical/robots declaration and a direct machine-readable answer-card link, weakening static discovery consistency.
+- Shipped: added canonical, description, index/follow metadata and a direct answer-card link to the static index; added regression coverage. No outreach or spend.
+- Verification: focused publication suite, sitemap/XML parse, local link checks and `git diff --check` passed; public index returned HTTP 200 with the canonical and answer-card markers.
+- Proof boundary: discovery and trust metadata only; no customer outcome, certification, ranking, savings, ROI, demand or revenue claim.
+
 ## 2026-12-22 AI automation decision-log answer-card trust handoff
 
 - Bottleneck addressed: the current AI Automation Decision Log had HTML discovery and commercial links but no machine-readable answer card for answer-engine retrieval.

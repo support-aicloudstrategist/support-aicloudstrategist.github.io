@@ -27,6 +27,13 @@ def test_current_publication_is_in_machine_discovery_surfaces():
     ElementTree.fromstring(sitemap)
 
 
+def test_current_publication_index_exposes_canonical_and_answer_card():
+    index = (ROOT / "publications/2026-12-22/index.html").read_text(encoding="utf-8")
+    assert "canonical" in index
+    assert "https://aicloudstrategist.com/publications/2026-12-22/" in index
+    assert "ai-automation-decision-log-answer-card.json" in index
+
+
 def test_current_publication_answer_card_is_bounded_and_discoverable():
     card_path = ROOT / "publications/2026-12-22/ai-automation-decision-log-answer-card.json"
     card = json.loads(card_path.read_text(encoding="utf-8"))
