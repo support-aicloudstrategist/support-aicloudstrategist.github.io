@@ -28,3 +28,11 @@ def test_latest_rollback_answer_card_is_in_edge_sitemap():
         '{ loc: "/publications/2026-12-18/ai-workflow-rollback-plan-answer-card.json", '
         'lastmod: "2026-12-18" }'
     ) in MIDDLEWARE
+
+
+def test_current_publication_hub_has_edge_fallback_and_sitemap_entry():
+    route = "/publications/2026-12-22/"
+    assert f'  "{route}",' in MIDDLEWARE
+    assert f'  {{ loc: "{route}", lastmod: "2026-12-22" }}' in MIDDLEWARE
+    assert f'if (pathname === "{route}")' in MIDDLEWARE
+    assert 'X-AICS-Publication-Index": "middleware-2"' in MIDDLEWARE
