@@ -84,6 +84,9 @@ const indexableExact = new Set([
   "/publications/2026-12-18/",
   "/publications/2026-12-18/ai-workflow-rollback-plan",
   "/publications/2026-12-18/ai-workflow-rollback-plan.html",
+  "/publications/2026-12-22/",
+  "/publications/2026-12-22/ai-automation-decision-log",
+  "/publications/2026-12-22/ai-automation-decision-log.html",
   "/why",
   "/why/finance",
   "/why/engineering",
@@ -106,6 +109,7 @@ const indexableExact = new Set([
 ]);
 
 const publicationIndexHtml = "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>AICloudStrategist publications — 2026-12-18</title><meta name='description' content='AICloudStrategist safe educational publication for 2026-12-18.'><link rel='canonical' href='https://aicloudstrategist.com/publications/2026-12-18/'><meta name='robots' content='index,follow'></head><body><main><h1>AICloudStrategist publications — 2026-12-18</h1><ul><li><a href='ai-workflow-rollback-plan.html'>AI Workflow Rollback Plan: 6 Checks Before an Automation Goes Live</a></li></ul></main></body></html>";
+const currentPublicationIndexHtml = "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>AICloudStrategist publications — 2026-12-22</title><meta name='description' content='AICloudStrategist safe educational publication for 2026-12-22.'><link rel='canonical' href='https://aicloudstrategist.com/publications/2026-12-22/'><meta name='robots' content='index,follow'></head><body><main><h1>AICloudStrategist publications — 2026-12-22</h1><ul><li><a href='ai-automation-decision-log.html'>AI Automation Decision Log: 6 Fields That Make Human Oversight Traceable</a></li></ul></main></body></html>";
 
 /** Private HTML routes served with noindex (token-gated dashboards, etc.). */
 const privateExact = new Set(["/analytics"]);
@@ -529,6 +533,10 @@ const sitemapEntries: Array<{ loc: string; lastmod: string }> = [
   { loc: "/publications/2026-12-18/ai-workflow-rollback-plan.png", lastmod: "2026-12-18" },
   { loc: "/publications/2026-12-18/ai-workflow-rollback-plan.svg", lastmod: "2026-12-18" },
   { loc: "/publications/2026-12-18/ai-workflow-rollback-plan-answer-card.json", lastmod: "2026-12-18" },
+  { loc: "/publications/2026-12-22/", lastmod: "2026-12-22" },
+  { loc: "/publications/2026-12-22/ai-automation-decision-log.html", lastmod: "2026-12-22" },
+  { loc: "/publications/2026-12-22/ai-automation-decision-log.png", lastmod: "2026-12-22" },
+  { loc: "/publications/2026-12-22/ai-automation-decision-log.svg", lastmod: "2026-12-22" },
 ];
 
 function buildSitemapXml(origin: string): string {
@@ -580,6 +588,17 @@ export const onRequest: PagesFunction = async (context) => {
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "public, max-age=0, must-revalidate",
         "X-AICS-Publication-Index": "middleware-1",
+      },
+    });
+  }
+
+  if (pathname === "/publications/2026-12-22/") {
+    return new Response(currentPublicationIndexHtml, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "X-AICS-Publication-Index": "middleware-2",
       },
     });
   }
