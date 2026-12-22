@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-22 Resources hub current-publication discovery bridge
+
+- Bottleneck addressed: the current AI Automation Decision Log was discoverable through `llms.txt` and the dated publication index, but the Resources hub still surfaced older workflow aids first, weakening human discovery and the route from education to scope/pricing.
+- Shipped: featured the current decision log on `/resources/` with its SVG, answer card, source-tagged fit-review route and published diagnostic pricing route; added regression coverage. No outreach or spend.
+- Verification: focused publication/resource/sitemap suite **12 passed**, HTML parser reported zero errors, `git diff --check` passed, push `c3fe4975`; raw GitHub hub/test returned HTTP 200 with the marker. Canonical hub returned HTTP 200 but was cache-stale without the marker, so deployment propagation is not claimed.
+- Proof boundary: discovery and commercial routing only; no customer outcome, certification, ranking, savings, ROI, demand or revenue claim.
+
 ## 2026-12-22 AI automation decision-log visual asset handoff
 
 - Bottleneck addressed: the current publication index and `llms.txt` named the guide and answer card but did not expose its PNG/SVG visuals from the collection handoff, weakening complete asset discovery for human and machine readers.
