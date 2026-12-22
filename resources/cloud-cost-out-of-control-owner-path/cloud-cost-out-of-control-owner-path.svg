@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Cloud bill spike triage: six checks before a cost action</title>
+<desc id="desc">A synthetic buyer education infographic showing six checks: window, cause, ownership, impact, review gate and rollback.</desc>
+<rect width="1200" height="760" fill="#f5f0e8"/>
+<rect x="36" y="32" width="1128" height="696" rx="30" fill="#fffaf2" stroke="#2d2d2d" stroke-width="4"/>
+<text x="78" y="98" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#8e2f29" letter-spacing="3">AICLOUDSTRATEGIST · SYNTHETIC BUYER AID</text>
+<text x="78" y="158" font-family="Arial, sans-serif" font-size="48" font-weight="800" fill="#2d2d2d">AWS bill too high?</text>
+<text x="78" y="204" font-family="Arial, sans-serif" font-size="28" fill="#2d2d2d">Six evidence checks before you cut cloud spend.</text>
+<line x1="78" y1="238" x2="1122" y2="238" stroke="#9a9086" stroke-width="2"/>
+<g font-family="Arial, sans-serif" fill="#2d2d2d">
+<g><circle cx="120" cy="315" r="34" fill="#b8e0d2" stroke="#2d2d2d" stroke-width="3"/><text x="120" y="326" text-anchor="middle" font-size="28" font-weight="800">1</text><text x="180" y="305" font-size="25" font-weight="800">Confirm the window</text><text x="180" y="338" font-size="19">Account, currency, period, comparison</text></g>
+<g><circle cx="620" cy="315" r="34" fill="#d5c6e0" stroke="#2d2d2d" stroke-width="3"/><text x="620" y="326" text-anchor="middle" font-size="28" font-weight="800">2</text><text x="680" y="305" font-size="25" font-weight="800">Separate the cause</text><text x="680" y="338" font-size="19">Usage, rate, commitments, credits</text></g>
+<g><circle cx="120" cy="430" r="34" fill="#ffd5c2" stroke="#2d2d2d" stroke-width="3"/><text x="120" y="441" text-anchor="middle" font-size="28" font-weight="800">3</text><text x="180" y="420" font-size="25" font-weight="800">Name the owner</text><text x="180" y="453" font-size="19">Service, product and finance owners</text></g>
+<g><circle cx="620" cy="430" r="34" fill="#b8e0d2" stroke="#2d2d2d" stroke-width="3"/><text x="620" y="441" text-anchor="middle" font-size="28" font-weight="800">4</text><text x="680" y="420" font-size="25" font-weight="800">Check workload impact</text><text x="680" y="453" font-size="19">Dependencies, criticality, change risk</text></g>
+<g><circle cx="120" cy="545" r="34" fill="#d5c6e0" stroke="#2d2d2d" stroke-width="3"/><text x="120" y="556" text-anchor="middle" font-size="28" font-weight="800">5</text><text x="180" y="535" font-size="25" font-weight="800">Set the review gate</text><text x="180" y="568" font-size="19">Act, Investigate or Hold; named approver</text></g>
+<g><circle cx="620" cy="545" r="34" fill="#ffd5c2" stroke="#2d2d2d" stroke-width="3"/><text x="620" y="556" text-anchor="middle" font-size="28" font-weight="800">6</text><text x="680" y="535" font-size="25" font-weight="800">Preserve rollback</text><text x="680" y="568" font-size="19">Stop condition, observation window, recovery</text></g>
+</g>
+<rect x="78" y="632" width="1044" height="58" rx="12" fill="#2d2d2d"/>
+<text x="600" y="668" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">No alert alone authorizes a production or financial action.</text>
+</svg>
