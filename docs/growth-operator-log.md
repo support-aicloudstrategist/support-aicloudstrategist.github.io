@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-22 AI automation decision-log visual asset handoff
+
+- Bottleneck addressed: the current publication index and `llms.txt` named the guide and answer card but did not expose its PNG/SVG visuals from the collection handoff, weakening complete asset discovery for human and machine readers.
+- Shipped: added PNG/SVG links to the static and edge publication indexes and `llms.txt`; added regression coverage for the synchronized asset handoff. No outreach or spend.
+- Verification: focused publication discovery suite, XML/JSON/local link checks and `git diff --check` passed; deployment propagation is verified only after the public HTTP checks below.
+- Proof boundary: discovery and trust packaging only; no customer outcome, certification, ranking, savings, ROI, demand or revenue claim.
+
 ## 2026-12-22 AI automation decision-log publication-index trust handoff
 
 - Bottleneck addressed: the dated publication index was reachable but lacked a canonical/robots declaration and a direct machine-readable answer-card link, weakening static discovery consistency.

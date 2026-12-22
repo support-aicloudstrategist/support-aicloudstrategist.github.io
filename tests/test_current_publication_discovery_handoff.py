@@ -31,7 +31,21 @@ def test_current_publication_index_exposes_canonical_and_answer_card():
     index = (ROOT / "publications/2026-12-22/index.html").read_text(encoding="utf-8")
     assert "canonical" in index
     assert "https://aicloudstrategist.com/publications/2026-12-22/" in index
+    assert "ai-automation-decision-log.png" in index
+    assert "ai-automation-decision-log.svg" in index
     assert "ai-automation-decision-log-answer-card.json" in index
+
+
+def test_edge_index_matches_static_publication_asset_handoff():
+    middleware = (ROOT / "functions/_middleware.ts").read_text(encoding="utf-8")
+    for asset in ("ai-automation-decision-log.png", "ai-automation-decision-log.svg", "ai-automation-decision-log-answer-card.json"):
+        assert asset in middleware
+
+
+def test_llms_exposes_current_publication_visual_assets():
+    llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    assert "ai-automation-decision-log.png" in llms
+    assert "ai-automation-decision-log.svg" in llms
 
 
 def test_current_publication_answer_card_is_bounded_and_discoverable():
