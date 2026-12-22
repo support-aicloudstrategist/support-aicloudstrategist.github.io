@@ -1,5 +1,19 @@
 # AICS growth value operator log
 
+## 2026-12-22 AI automation decision-log answer-card trust handoff
+
+- Bottleneck addressed: the current AI Automation Decision Log had HTML discovery and commercial links but no machine-readable answer card for answer-engine retrieval.
+- Shipped: added a bounded JSON answer card with the six fields, buyer questions, safe first pass, fit-review route, pricing context and explicit proof boundary; added static/edge sitemap and `llms.txt` discovery plus regression coverage. No outreach or spend.
+- Verification: focused publication suite and local JSON/XML/link checks passed; `git diff --check` passed. Public HTML, `llms.txt` and sitemap returned HTTP 200 before this change; post-publish answer-card propagation is not claimed.
+- Proof boundary: structured buyer education, discovery and commercial routing only; no customer outcome, certification, ranking, savings, ROI, demand or revenue claim.
+
+## 2026-12-22 AI automation decision-log discovery and commercial handoff
+
+- Bottleneck addressed: the current AI Automation Decision Log publication was present in the repository and edge route but missing from static `llms.txt`/sitemap discovery, with no source-tagged scope/pricing handoff.
+- Shipped: added bounded fit-review and published diagnostic-pricing links to the publication; added the 2026-12-22 index, guide and image routes to `llms.txt` and `sitemap.xml`; added regression coverage. No outreach or spend.
+- Verification: focused suite **4 passed**, HTML/XML parse and `llms.txt` length checks passed, `git diff --check`, pushed `5f19f4f5`; raw GitHub assets returned HTTP 200 with the new marker. Canonical domain returned HTTP 403 in this runtime, so deployment propagation is not claimed.
+- Proof boundary: discovery, attribution and commercial routing only; no customer, outcome, savings, ROI, ranking, demand or revenue claim.
+
 ## 2026-12-18 Rollback answer-card edge sitemap repair
 
 - Bottleneck addressed: the latest rollback publication's machine-readable answer card was in the static sitemap but missing from the middleware-generated sitemap used for edge delivery.

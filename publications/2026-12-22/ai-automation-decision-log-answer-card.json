@@ -1,0 +1,29 @@
+{
+  "title": "AI automation decision log: six fields for traceable human oversight",
+  "url": "https://aicloudstrategist.com/publications/2026-12-22/ai-automation-decision-log.html",
+  "audience": "Business owners and operators evaluating one AI-assisted workflow before it changes a record, sends a message or triggers an action",
+  "buyer_questions": [
+    {
+      "question": "What fields should an AI automation decision log contain?",
+      "answer": "Capture the request, source, AI-assisted recommendation, human review, decision and resulting outcome or action."
+    },
+    {
+      "question": "Why record human review in an AI-assisted workflow?",
+      "answer": "A named reviewer and recorded verification make it clear who checked the recommendation and whether it was approved, changed, rejected or escalated."
+    },
+    {
+      "question": "How should a business start an AI decision log?",
+      "answer": "Start with one workflow, use a shared template, assign a named reviewer and review unusual or repeated exceptions before expanding the workflow."
+    },
+    {
+      "question": "Does this decision log guarantee an automation outcome?",
+      "answer": "No. It is educational operating guidance, not legal, compliance, privacy, cybersecurity, financial or professional advice; no customer outcome, certification, ranking, saving or guarantee is claimed."
+    }
+  ],
+  "fields": ["request", "source", "recommendation", "review", "decision", "outcome"],
+  "safe_first_pass": "Use public, redacted or synthetic workflow context only; the initial fit-review form does not need credentials or confidential files.",
+  "commercial_boundary": "Use the public-information fit review for suitability and one-workflow scoping. Review published diagnostic scope and pricing before sharing sensitive evidence; no production change is performed through the public form.",
+  "proof_boundary": "Educational operating guidance only. No customer outcome, certification, ranking, saving, or guarantee is claimed.",
+  "next_step_url": "https://aicloudstrategist.com/request-fit-review/?source=ai-automation-decision-log",
+  "pricing_context": "https://aicloudstrategist.com/pricing/?source=ai-automation-decision-log#fixed-scope-diagnostics"
+}

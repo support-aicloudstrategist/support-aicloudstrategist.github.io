@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -22,4 +23,15 @@ def test_current_publication_is_in_machine_discovery_surfaces():
     assert "request-fit-review/?source=ai-automation-decision-log" in llms
     assert "ai-automation-decision-log.html" in sitemap
     assert "ai-automation-decision-log.svg" in sitemap
+    assert "ai-automation-decision-log-answer-card.json" in sitemap
     ElementTree.fromstring(sitemap)
+
+
+def test_current_publication_answer_card_is_bounded_and_discoverable():
+    card_path = ROOT / "publications/2026-12-22/ai-automation-decision-log-answer-card.json"
+    card = json.loads(card_path.read_text(encoding="utf-8"))
+    assert card["fields"] == ["request", "source", "recommendation", "review", "decision", "outcome"]
+    assert card["next_step_url"].endswith("source=ai-automation-decision-log")
+    assert "#fixed-scope-diagnostics" in card["pricing_context"]
+    assert "No customer outcome" in card["proof_boundary"]
+    assert card_path.name in (ROOT / "llms.txt").read_text(encoding="utf-8")

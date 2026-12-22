@@ -537,6 +537,7 @@ const sitemapEntries: Array<{ loc: string; lastmod: string }> = [
   { loc: "/publications/2026-12-22/ai-automation-decision-log.html", lastmod: "2026-12-22" },
   { loc: "/publications/2026-12-22/ai-automation-decision-log.png", lastmod: "2026-12-22" },
   { loc: "/publications/2026-12-22/ai-automation-decision-log.svg", lastmod: "2026-12-22" },
+  { loc: "/publications/2026-12-22/ai-automation-decision-log-answer-card.json", lastmod: "2026-12-22" },
 ];
 
 function buildSitemapXml(origin: string): string {
