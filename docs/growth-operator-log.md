@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-23 AI meeting action-gate commercial attribution bridge
+
+- Bottleneck addressed: the homepage, resource page and dated publication for the AI Meeting Notes Action Gate sent buyers to fit review/pricing without a route-specific source tag, weakening first-party attribution at a high-visibility workflow handoff.
+- Shipped: source-tagged fit-review and diagnostic-pricing links across all three surfaces; aligned static and edge sitemap freshness to 2026-12-23; added regression coverage. No outreach or spend.
+- Verification: focused attribution/resource/sitemap suite **9 passed**, HTML/XML structural checks passed, and `git diff --check` passed locally.
+- Proof boundary: improves navigation attribution and freshness signaling only; educational workflow material remains synthetic and makes no customer, outcome, savings, ROI, ranking, demand or revenue claim.
+
 ## 2026-12-23 Missed-patient-calls commercial attribution bridge
 
 - Bottleneck addressed: the high-intent missed-patient-calls owner path had a source-tagged commercial handoff at the end of the page, but its hero CTA still used the generic fit-review route, losing route attribution at the first conversion point.

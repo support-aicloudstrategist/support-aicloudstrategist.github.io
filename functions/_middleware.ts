@@ -498,7 +498,7 @@ const sitemapEntries: Array<{ loc: string; lastmod: string }> = [
   { loc: "/resources/australia-nz-clinic-ai-trust-buyer-checklist/", lastmod: "2026-12-07" },
   { loc: "/resources/singapore-private-clinic-pdpa-patient-follow-up-checklist/", lastmod: "2026-12-07" },
   { loc: "/resources/global-customer-support-ticket-backlog-vs-helpdesk-ai-chatbot-comparison/", lastmod: "2026-12-07" },
-  { loc: "/resources/ai-meeting-action-gate/", lastmod: "2026-12-09" },
+  { loc: "/resources/ai-meeting-action-gate/", lastmod: "2026-12-23" },
   { loc: "/resources/ai-tool-buying-proof-checklist/", lastmod: "2026-12-08" },
   { loc: "/resources/business-not-getting-enough-leads-owner-path/", lastmod: "2026-12-09" },
   { loc: "/resources/demo-ai-support-backlog-audit/", lastmod: "2026-12-10" },
