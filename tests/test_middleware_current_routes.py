@@ -36,3 +36,15 @@ def test_current_publication_hub_has_edge_fallback_and_sitemap_entry():
     assert f'  {{ loc: "{route}", lastmod: "2026-12-22" }}' in MIDDLEWARE
     assert f'if (pathname === "{route}")' in MIDDLEWARE
     assert 'X-AICS-Publication-Index": "middleware-2"' in MIDDLEWARE
+
+
+def test_missed_calls_owner_path_and_assets_are_in_edge_sitemap():
+    routes = (
+        "/resources/missed-patient-calls-owner-path/",
+        "/resources/missed-patient-calls-owner-path/missed-patient-calls-owner-path-answer-card.json",
+        "/resources/missed-patient-calls-owner-path/missed-patient-calls-next-move-comparison-card.json",
+        "/resources/missed-patient-calls-owner-path/missed-patient-calls-evidence-checklist.json",
+        "/resources/missed-patient-calls-owner-path/missed-patient-calls-owner-path.svg",
+    )
+    for route in routes:
+        assert f'{{ loc: "{route}", lastmod: "2026-12-' in MIDDLEWARE

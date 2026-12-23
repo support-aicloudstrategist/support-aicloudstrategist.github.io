@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-23 Missed-patient-calls edge sitemap handoff
+
+- Bottleneck addressed: the current missed-patient-calls owner path and its buyer-facing evidence assets were present in the static sitemap but absent from the middleware-generated edge sitemap, weakening fresh delivery and machine discovery on the active route.
+- Shipped: added the owner path, answer card, comparison card, evidence checklist and infographic to the edge sitemap, with regression coverage. No outreach or spend.
+- Verification: focused middleware/resource tests and XML/JSON/link checks passed locally; deployment propagation is not claimed until public edge refresh.
+- Proof boundary: delivery and discoverability only; the guide remains synthetic buyer education with no patient, customer, outcome, demand, savings, ROI or revenue claim.
+
 ## 2026-12-23 AI meeting action-gate commercial attribution bridge
 
 - Bottleneck addressed: the homepage, resource page and dated publication for the AI Meeting Notes Action Gate sent buyers to fit review/pricing without a route-specific source tag, weakening first-party attribution at a high-visibility workflow handoff.
