@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://aicloudstrategist.com"
+MIDDLEWARE = ROOT / "functions" / "_middleware.ts"
 ROBOTS_RE = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\']([^"\']+)["\']', re.I)
 
 
@@ -46,3 +47,8 @@ def test_sitemap_has_no_duplicate_url_entries():
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     entries = [loc.text for loc in tree.findall(".//sm:loc", ns)]
     assert len(entries) == len(set(entries))
+
+
+def test_current_missed_calls_resource_is_not_shadowed_by_legacy_redirect():
+    source = MIDDLEWARE.read_text(encoding="utf-8")
+    assert '["/resources/missed-patient-calls-owner-path/", "/"]' not in source

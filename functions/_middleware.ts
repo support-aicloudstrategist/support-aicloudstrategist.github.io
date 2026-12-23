@@ -359,7 +359,6 @@ const legacyPrefixRedirects: Array<[string, string]> = [
   ["/resources/middle-east-healthcare-growthos-cloud-trust-readiness-map/", "/"],
   ["/resources/middle-east-healthcare-vendor-evidence-checklist/", "/"],
   ["/resources/singapore-clinic-pdpa-cloud-trust-finops-intake/", "/"],
-  ["/resources/missed-patient-calls-owner-path/", "/"],
   ["/resources/ivf-clinic-lead-leakage-owner-map/", "/"],
 
 ];
