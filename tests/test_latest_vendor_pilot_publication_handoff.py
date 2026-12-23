@@ -21,6 +21,8 @@ def test_latest_vendor_pilot_publication_handoff_is_complete():
     assert marker in middleware
     assert "/request-fit-review/?source=ai-vendor-pilot-scorecard" in page
     assert "/pricing/?source=ai-vendor-pilot-scorecard#fixed-scope-diagnostics" in page
+    assert "ai-vendor-pilot-scorecard-publication-index" in index
+    assert "ai-vendor-pilot-scorecard-publication-index" in middleware
     urls = {element.text for element in sitemap.findall("{*}url/{*}loc")}
     assert "https://aicloudstrategist.com/publications/2026-12-23/" in urls
     assert "https://aicloudstrategist.com/publications/2026-12-23/ai-vendor-pilot-scorecard.html" in urls
