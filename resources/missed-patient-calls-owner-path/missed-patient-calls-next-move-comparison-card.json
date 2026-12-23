@@ -1,0 +1,15 @@
+{
+  "title": "Missed Patient Calls? Compare the Next Move",
+  "url": "https://aicloudstrategist.com/resources/missed-patient-calls-owner-path/",
+  "reviewed": "2026-12-23",
+  "audience": "clinic and healthcare operations buyers",
+  "decision_rule": "Do not choose automation from the symptom alone. First identify where the handoff fails, who owns the response, what evidence is retained and who can pause the flow.",
+  "options": [
+    {"option":"Fix staffing or opening-window coverage","consider_when":"Calls arrive outside a clearly owned staffed window.","evidence_to_check":["call timestamps","authorized coverage owner","after-hours rule"],"hold_if":"No owner or response window is agreed."},
+    {"option":"Fix routing or callback ownership","consider_when":"Calls arrive but are not assigned, returned or escalated reliably.","evidence_to_check":["route/source","assigned owner","callback status","exception reason"],"hold_if":"Exceptions disappear or cannot be reviewed."},
+    {"option":"Use bounded follow-up automation","consider_when":"The task, safe input boundary, response window and human review rule are already explicit.","evidence_to_check":["synthetic/redacted test cases","review owner","stop rule","retained decision evidence"],"hold_if":"The workflow could send an unreviewed or clinically interpreted message."},
+    {"option":"Compare an AI receptionist","consider_when":"The current call-recovery baseline and pause authority are documented and the remaining problem is within the proposed tool scope.","evidence_to_check":["workflow/data path","human handoff","failure handling","cost owner","rollback path"],"hold_if":"The vendor comparison is being used to avoid fixing an unknown ownership or routing gap."}
+  ],
+  "commercial_handoff": {"fit_review":"https://aicloudstrategist.com/request-fit-review/?source=missed-patient-calls-next-move-comparison-card","pricing":"https://aicloudstrategist.com/pricing/?source=missed-patient-calls-next-move-comparison-card"},
+  "proof_boundary":"Synthetic buyer education only. No patient data, customer result, patient-growth, conversion, medical, privacy, compliance, savings, ROI, ranking, demand or revenue claim."
+}
