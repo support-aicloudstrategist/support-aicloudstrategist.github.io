@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-23 IVF clinic lead-leakage checklist repair
+
+- Bottleneck addressed: the refreshed IVF comparison and regression suite pointed to a missing linked checklist route, creating a buyer-facing 404 risk.
+- Shipped: added `/resources/ivf-clinic-lead-leakage-checklist/` with eight bounded checks, linked it from the IVF page, Resources hub, `llms.txt` and sitemap; pushed commit `d994e824`. No outreach or spend.
+- Verification: focused IVF + sitemap suite **8 passed**, XML parse and `git diff --check` passed, local HTTP returned 200, raw GitHub branch and commit-pinned HTML returned 200 with the checklist marker. Canonical custom-domain route still returned HTTP 404 after five refresh checks, so deployment propagation is not claimed.
+- Proof boundary: closes a broken buyer path to an inspectable pre-automation checklist only; synthetic buyer education with no patient, customer, outcome, ranking, demand, savings, ROI, revenue, compliance or medical advice claim.
+
 ## 2026-12-23 Latest publication hub trailing-slash canonicalization repair
 
 - Bottleneck addressed: middleware canonicalized trailing-slash URLs to slashless pathnames before the dated publication fallback ran, leaving the newest publication hub at HTTP 404.
