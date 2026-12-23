@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-23 AI vendor pilot scorecard answer-engine handoff
+
+- Bottleneck addressed: the latest AI Vendor Pilot Scorecard had HTML/image delivery but no machine-readable answer card or synchronized static/edge discovery, weakening retrieval and trust packaging on the newest buyer aid.
+- Shipped: added a bounded six-check answer card, linked it from the dated index and `llms.txt`, and added it plus the publication, HTML and visual assets to static/edge sitemaps. No outreach or spend.
+- Verification: focused publication handoff test, JSON/XML parsing and `git diff --check` passed locally; public propagation is not claimed until deployment refresh.
+- Proof boundary: structured buyer education, discoverability and commercial routing only; no customer outcome, certification, ranking, savings, ROI or guarantee claim.
+
 ## 2026-12-23 Missed-patient-calls edge sitemap handoff
 
 - Bottleneck addressed: the current missed-patient-calls owner path and its buyer-facing evidence assets were present in the static sitemap but absent from the middleware-generated edge sitemap, weakening fresh delivery and machine discovery on the active route.

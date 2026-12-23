@@ -1,0 +1,18 @@
+{
+  "title": "AI Vendor Pilot Scorecard: 6 Evidence Checks Before You Scale",
+  "url": "https://aicloudstrategist.com/publications/2026-12-23/ai-vendor-pilot-scorecard.html",
+  "reviewed": "2026-12-23",
+  "checks": [
+    "Use case: define one problem, one user group and one decision.",
+    "Baseline: record time, quality, cost and error measures before comparing the pilot.",
+    "Test set: include representative cases and known exceptions.",
+    "Human review: name the reviewer and record corrections or overrides.",
+    "Operating fit: confirm owner, access, fallback and support paths.",
+    "Scale gate: decide whether to continue, adjust, pause or stop."
+  ],
+  "safe_first_pass": "Start narrow, compare with a recorded baseline, inspect exceptions and expand only when evidence supports the next step.",
+  "next_step": "Use the scorecard to prepare a bounded fit-review conversation; inspect published diagnostic scope and pricing before sharing sensitive evidence.",
+  "next_step_url": "https://aicloudstrategist.com/request-fit-review/?source=ai-vendor-pilot-scorecard",
+  "pricing_context_url": "https://aicloudstrategist.com/pricing/?source=ai-vendor-pilot-scorecard#fixed-scope-diagnostics",
+  "proof_boundary": "Educational operating guidance only. No customer outcome, certification, ranking, savings, ROI or guarantee is claimed."
+}
