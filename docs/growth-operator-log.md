@@ -4,7 +4,7 @@
 
 - Bottleneck addressed: middleware canonicalized trailing-slash URLs to slashless pathnames before the dated publication fallback ran, leaving the newest publication hub at HTTP 404.
 - Shipped: made all dated publication fallback checks tolerant of the canonicalized slashless pathname and added a regression assertion for the latest hub. No outreach or spend.
-- Verification: focused middleware/publication suite **7 passed**, `git diff --check` passed, pushed to `origin/main`; canonical public recheck is pending deployment refresh.
+- Verification: focused middleware/publication suite **7 passed**, `git diff --check` passed, pushed to `origin/main`; canonical public URL returned HTTP 200 with the 2026-12-23 publication marker after deployment refresh.
 - Proof boundary: restores crawlable publication navigation only; the scorecard remains synthetic educational guidance with no customer outcome, certification, ranking, savings, ROI, revenue or guarantee claim.
 
 ## 2026-12-23 Latest publication hub edge-route verification
