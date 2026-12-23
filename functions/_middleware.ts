@@ -595,7 +595,7 @@ export const onRequest: PagesFunction = async (context) => {
 
   // Cloudflare Pages does not consistently expose nested index.html files;
   // keep the dated publication hub live and crawlable at its canonical URL.
-  if (pathname === "/publications/2026-12-18/") {
+  if (pathname === "/publications/2026-12-18" || pathname === "/publications/2026-12-18/") {
     return new Response(publicationIndexHtml, {
       status: 200,
       headers: {
@@ -606,7 +606,7 @@ export const onRequest: PagesFunction = async (context) => {
     });
   }
 
-  if (pathname === "/publications/2026-12-22/") {
+  if (pathname === "/publications/2026-12-22" || pathname === "/publications/2026-12-22/") {
     return new Response(currentPublicationIndexHtml, {
       status: 200,
       headers: {
@@ -617,7 +617,7 @@ export const onRequest: PagesFunction = async (context) => {
     });
   }
 
-  if (pathname === "/publications/2026-12-23/") {
+  if (pathname === "/publications/2026-12-23" || pathname === "/publications/2026-12-23/") {
     return new Response(latestPublicationIndexHtml, {
       status: 200,
       headers: {

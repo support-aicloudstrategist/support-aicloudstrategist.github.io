@@ -34,7 +34,7 @@ def test_current_publication_hub_has_edge_fallback_and_sitemap_entry():
     route = "/publications/2026-12-22/"
     assert f'  "{route}",' in MIDDLEWARE
     assert f'  {{ loc: "{route}", lastmod: "2026-12-22" }}' in MIDDLEWARE
-    assert f'if (pathname === "{route}")' in MIDDLEWARE
+    assert f'if (pathname === "{route}")' in MIDDLEWARE or f'if (pathname === "{route[:-1]}" || pathname === "{route}")' in MIDDLEWARE
     assert 'X-AICS-Publication-Index": "middleware-2"' in MIDDLEWARE
 
 
@@ -42,8 +42,9 @@ def test_latest_vendor_pilot_publication_hub_has_edge_fallback_and_sitemap_entry
     route = "/publications/2026-12-23/"
     assert f'  "{route}",' in MIDDLEWARE
     assert f'  {{ loc: "{route}", lastmod: "2026-12-23" }}' in MIDDLEWARE
-    assert f'if (pathname === "{route}")' in MIDDLEWARE
+    assert f'if (pathname === "{route}")' in MIDDLEWARE or f'if (pathname === "{route[:-1]}" || pathname === "{route}")' in MIDDLEWARE
     assert 'X-AICS-Publication-Index": "middleware-3"' in MIDDLEWARE
+    assert 'pathname === "/publications/2026-12-23" || pathname === "/publications/2026-12-23/"' in MIDDLEWARE
 
 
 def test_missed_calls_owner_path_and_assets_are_in_edge_sitemap():
