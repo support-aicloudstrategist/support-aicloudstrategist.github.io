@@ -1,0 +1,26 @@
+{
+  "title": "Missed Patient Calls: Evidence Checklist Before Automation",
+  "url": "https://aicloudstrategist.com/resources/missed-patient-calls-owner-path/",
+  "reviewed": "2026-12-23",
+  "audience": "clinic owners, practice managers and healthcare operations buyers",
+  "search_questions": [
+    "Why are clinic calls being missed?",
+    "How should a clinic follow up after a missed patient call?",
+    "Is an AI receptionist the first fix for missed clinic calls?"
+  ],
+  "checks": [
+    {"check":"Source","question":"Where did the call arrive and during which time window?","safe_evidence":"Synthetic or redacted timestamp, route and source label","hold_if":"The source cannot be reconstructed."},
+    {"check":"Owner","question":"Who is accountable for the next callback or escalation?","safe_evidence":"Named role, backup role and handoff state","hold_if":"The queue has no owner or backup."},
+    {"check":"Response window","question":"What response window is authorized for each call type?","safe_evidence":"Documented target window and exception rule","hold_if":"No agreed window exists."},
+    {"check":"Exception","question":"Which calls must leave the normal workflow?","safe_evidence":"Synthetic examples for urgent, sensitive or complaint scenarios","hold_if":"Exceptions would be silently auto-answered."},
+    {"check":"Human review","question":"Who reviews the proposed callback or message before action?","safe_evidence":"Review owner, decision record and pause authority","hold_if":"A system can send or interpret without an authorized reviewer."},
+    {"check":"Baseline","question":"What internal measure will be compared before and after a change?","safe_evidence":"Defined period, denominator, status labels and missing-data rule","hold_if":"The proposed result cannot be reproduced or checked."},
+    {"check":"Cost owner","question":"Who owns phone, CRM, automation and AI/API spend?","safe_evidence":"Budget owner, limit and review cadence","hold_if":"Spend can grow without an accountable owner."},
+    {"check":"Rollback","question":"How can the workflow be paused and restored to the prior path?","safe_evidence":"Pause trigger, rollback owner and retained evidence","hold_if":"There is no tested stop or recovery path."}
+  ],
+  "commercial_handoff": {
+    "fit_review": "https://aicloudstrategist.com/request-fit-review/?source=missed-patient-calls-evidence-checklist",
+    "pricing": "https://aicloudstrategist.com/pricing/?source=missed-patient-calls-evidence-checklist"
+  },
+  "proof_boundary": "Synthetic buyer education only. No patient data, customer result, patient-growth, booking, conversion, medical, privacy, compliance, savings, ROI, ranking, demand or revenue claim."
+}
