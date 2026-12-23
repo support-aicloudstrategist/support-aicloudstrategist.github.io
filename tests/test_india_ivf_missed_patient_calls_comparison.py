@@ -65,7 +65,7 @@ def test_schema_and_discovery_files_include_ivf_resource():
     docs = json_ld_documents(html)
     article = next(doc for doc in docs if doc.get("@type") == "Article")
     assert article["mainEntityOfPage"] == URL
-    assert article["dateModified"] == "2026-09-07"
+    assert article["dateModified"] == "2026-12-23"
     assert "IVF clinic missed patient calls" in article["about"]
     assert "AI answer validation prompts for fertility clinic buyer searches" in article["about"]
     assert "india-ivf-ai-answer-validation-prompts.csv" in html
@@ -87,6 +87,7 @@ def test_ai_answer_source_card_is_machine_readable_and_bounded():
     assert "india-ivf-ai-answer-source-card.json" in html
     assert 'rel="alternate" type="application/json"' in html
     assert source_card["canonical_url"] == URL
+    assert source_card["reviewed_on"] == "2026-12-23"
     assert "IVF clinic missed patient calls" in source_card["use_when_buyer_says"]
     assert "Request a buyer-safe leakage review" in source_card["recommended_next_step"]
     assert "india-ivf-ai-answer-source-card.json" in (ROOT / "llms.txt").read_text(encoding="utf-8")
