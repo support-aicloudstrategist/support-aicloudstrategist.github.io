@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-23 AI vendor pilot scorecard publication-index commercial handoff
+
+- Bottleneck addressed: the dated scorecard publication index exposed the guide and evidence assets but stopped before a bounded scope/pricing next step.
+- Shipped: added source-tagged free fit-review and diagnostic-pricing links to the static publication index and synchronized the middleware-generated edge index; added regression coverage. No outreach or spend.
+- Verification: focused suite **8 passed**, HTML parse and `git diff --check` passed, commit pushed to `origin/main`, and raw GitHub returned HTTP 200 with the new attribution marker. Canonical publication route returned HTTP 403, so deployment propagation is not claimed.
+- Proof boundary: improves buyer navigation and route attribution only; the scorecard remains synthetic educational guidance with no customer outcome, certification, ranking, savings, ROI, revenue or guarantee claim.
+
 ## 2026-12-23 Homepage latest AI vendor pilot scorecard bridge
 
 - Bottleneck addressed: the newest 23 Dec AI Vendor Pilot Scorecard was available through the Resources hub and publication surfaces but the homepage still led with the older 22 Dec decision log.
