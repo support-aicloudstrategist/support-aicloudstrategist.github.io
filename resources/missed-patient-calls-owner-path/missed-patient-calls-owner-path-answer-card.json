@@ -10,7 +10,8 @@
     {"question":"What is the safe next step after mapping missed calls?","answer":"Use public information to request a bounded fit review, then agree the workflow, evidence boundary and fee before sharing sensitive material. This asset does not promise suitability or an outcome."}
   ],
   "owner_path_checks": ["source","named_owner","response_window","exception","human_review","stop_rule"],
-  "reviewed": "2026-12-22",
+  "evidence_checklist": "https://aicloudstrategist.com/resources/missed-patient-calls-owner-path/missed-patient-calls-evidence-checklist.json",
+  "reviewed": "2026-12-23",
   "commercial_handoff": {"fit_review": "https://aicloudstrategist.com/request-fit-review/?source=missed-patient-calls-owner-path", "pricing": "https://aicloudstrategist.com/pricing/?source=missed-patient-calls-owner-path"},
   "proof_boundary": "Synthetic buyer education only. No patient data, customer result, patient-growth, conversion, medical, privacy, compliance, savings, ROI, ranking, demand or revenue claim."
 }
