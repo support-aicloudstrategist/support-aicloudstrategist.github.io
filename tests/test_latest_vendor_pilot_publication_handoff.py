@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_latest_vendor_pilot_publication_handoff_is_complete():
     index = (ROOT / "publications/2026-12-23/index.html").read_text(encoding="utf-8")
+    page = (ROOT / "publications/2026-12-23/ai-vendor-pilot-scorecard.html").read_text(encoding="utf-8")
     llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
     middleware = (ROOT / "functions/_middleware.ts").read_text(encoding="utf-8")
     sitemap = ET.parse(ROOT / "sitemap.xml")
@@ -18,6 +19,8 @@ def test_latest_vendor_pilot_publication_handoff_is_complete():
     assert marker in index
     assert marker in llms
     assert marker in middleware
+    assert "/request-fit-review/?source=ai-vendor-pilot-scorecard" in page
+    assert "/pricing/?source=ai-vendor-pilot-scorecard#fixed-scope-diagnostics" in page
     urls = {element.text for element in sitemap.findall("{*}url/{*}loc")}
     assert "https://aicloudstrategist.com/publications/2026-12-23/" in urls
     assert "https://aicloudstrategist.com/publications/2026-12-23/ai-vendor-pilot-scorecard.html" in urls
