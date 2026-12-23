@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-23 Latest publication hub edge-route verification
+
+- Bottleneck addressed: the canonical hub for the newest buyer aid returned HTTP 404 publicly even though the static index, middleware route and sitemap entry were present in the repository.
+- Shipped: added regression coverage that locks the dated publication hub to its middleware-served canonical route and response marker. No outreach or spend.
+- Verification: focused route/publication suite and `git diff --check` passed locally; deployment refresh is pending public HTTP recheck.
+- Proof boundary: restores crawlable publication navigation and trust packaging only; the scorecard remains synthetic educational guidance with no customer outcome, certification, ranking, savings, ROI, revenue or guarantee claim.
+
 ## 2026-12-23 AI vendor pilot scorecard publication-index commercial handoff
 
 - Bottleneck addressed: the dated scorecard publication index exposed the guide and evidence assets but stopped before a bounded scope/pricing next step.
