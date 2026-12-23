@@ -1,5 +1,11 @@
 # AICS growth value operator log
 
+## 2026-12-23 Sample diagnostic revenue attribution bridge
+
+- Bottleneck addressed: the highest-intent synthetic sample page already showed the diagnostic pack and pricing, but its fit-review links were generic, so a buyer moving from proof to commercial scoping could not be attributed to that asset.
+- Shipped: added source-tagged fit-review links to the hero, final CTA and footer, plus a source-tagged pricing link in the hero; added a regression test. No outreach or spend.
+- Proof boundary: improves first-party route attribution only; the page remains synthetic education and makes no customer outcome, savings, ROI, ranking, demand or revenue claim.
+
 ## 2026-12-22 Homepage current decision-aid discovery bridge
 
 - Bottleneck addressed: the current AI Automation Decision Log was live on the Resources hub and publication surfaces, but the homepage still led with older dated aids, weakening first-visit discovery and the route from safe education to workflow scoping/pricing.
