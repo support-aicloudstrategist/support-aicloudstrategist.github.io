@@ -1,5 +1,11 @@
 # AICS growth value operator log
 
+## 2026-12-23 Missed-patient-calls commercial attribution bridge
+
+- Bottleneck addressed: the high-intent missed-patient-calls owner path had a source-tagged commercial handoff at the end of the page, but its hero CTA still used the generic fit-review route, losing route attribution at the first conversion point.
+- Shipped: source-tagged the hero fit-review CTA and refreshed the page sitemap date; added a regression test. No outreach or spend.
+- Proof boundary: improves first-party route attribution and freshness signaling only; the page remains synthetic buyer education and makes no patient, customer, demand, booking, savings, ROI or revenue claim.
+
 ## 2026-12-23 Sample diagnostic revenue attribution bridge
 
 - Bottleneck addressed: the highest-intent synthetic sample page already showed the diagnostic pack and pricing, but its fit-review links were generic, so a buyer moving from proof to commercial scoping could not be attributed to that asset.
