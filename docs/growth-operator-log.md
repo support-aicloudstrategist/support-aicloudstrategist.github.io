@@ -1,5 +1,12 @@
 # AICS growth value operator log
 
+## 2026-12-23 AI vendor pilot scorecard Resources hub conversion bridge
+
+- Bottleneck addressed: the newest AI Vendor Pilot Scorecard was machine-discoverable but absent from the human-facing Resources hub, weakening first-visit discovery and the education-to-scope/pricing path.
+- Shipped: featured the scorecard on `/resources/` with its answer card and source-tagged fit-review/pricing routes; added regression coverage. No outreach or spend.
+- Verification: focused hub test, local marker/link checks and `git diff --check` passed; deployment propagation is not claimed until public refresh.
+- Proof boundary: discovery and commercial routing only; educational material makes no customer outcome, certification, ranking, savings, ROI, revenue or guarantee claim.
+
 ## 2026-12-23 AI vendor pilot scorecard answer-engine handoff
 
 - Bottleneck addressed: the latest AI Vendor Pilot Scorecard had HTML/image delivery but no machine-readable answer card or synchronized static/edge discovery, weakening retrieval and trust packaging on the newest buyer aid.
