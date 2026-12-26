@@ -1,7 +1,7 @@
 // Writes every inner page from one template so header, footer, type and colour stay the same.
 // Run from the project root: node scripts/build_inner_pages.mjs
 import fs from "node:fs";
-const V = "20261226a";
+const V = "20261226e";
 // Sample websites on the Get Online page. Each one opens inside the page and loads only when clicked.
 const samples = `<section class="section in-try" id="samples"><div class="container"><h2>Click one. Yours could feel like this.</h2><p class="in-lead">Five full websites we made as samples. The brands are invented, so play with everything.</p><div class="try-grid">${[
   ["store", "Merrygo", "Online store. Spin the wheel, fill a cart and go all the way through checkout."], ["cafe", "Amber & Oak", "Cafe and restaurant. Order from the menu and pick your table."], ["ring", "Noorvella", "Jewellery. Design a ring and add a name."], ["hospital", "Banyan House", "Hospital. Open the doors and book a visit."], ["gym", "Heavy Monday", "Gym. Load the bar and save a spot in class."],
@@ -138,12 +138,12 @@ const pages = {
       ["faq", { h: "Before you ask", items: [["Do I need new software?", "Not always. We try to work with simple tools first."], ["Can I keep my WhatsApp number?", "Usually, yes. We check your setup before we recommend anything."], ["Can you connect it to my website?", "Yes, if your website allows changes to its forms or tracking."], ["What if I have no website?", "We can start with one simple enquiry page."], ["How fast can it go live?", "We look at how enquiries reach you today, then give you a date."]] }],
       next("More enquiries, and more trust in you.", "web", "trust", "grow")] },
   "trust-compliance/index.html": { name: "Get Trusted", kind: "Privacy and customer trust", svc: "privacy-trust", scene: "gv-panel-3", work: "The form says why you ask for a phone number and how you will use it.",
-    title: "Privacy Policy, Consent and DPDP Help | AICloudStrategist", desc: "Privacy policy, consent forms and simple rules for customer data, in plain language. Get ready for India's DPDP Act.",
+    title: "Privacy Policy, Consent and GDPR Help | AICloudStrategist", desc: "Privacy policy, consent forms and simple rules for customer data, in plain language. Get ready for laws such as GDPR and DPDP.",
     h1: "“Is my data safe with you?”", lead: "Customers want to know before they fill in your form. We help you answer with clear pages, proper consent and simple rules for your team.", cta: "Check my privacy",
     end: ["Have the answer ready.", "Send us your website. We will look at your forms and your privacy page."],
     body: [
       ["gap", { h: "Small gaps make people leave.", rows: [["Your form asks for a phone number", "It does not say what you will do with it."], ["You have a privacy policy", "It was copied from another company."], ["Customer data is “in the system”", "Nobody can say which one."], ["A customer asks you to delete it", "Your team does not know how."]] }],
-      ["list", { h: "What we put in place", items: [["Privacy policy", "Written for your business, in plain language."], ["Forms with consent", "People know what they agree to, and you keep a record."], ["Trust pages", "Privacy, terms and clear contact details."], ["First steps for DPDP", "The practical basics of India’s data protection law."], ["Rules for your team", "Short guides on what to do with customer data."], ["A data checklist", "What you hold, where it goes and which tools touch it."]] }],
+      ["list", { h: "What we put in place", items: [["Privacy policy", "Written for your business, in plain language."], ["Forms with consent", "People know what they agree to, and you keep a record."], ["Trust pages", "Privacy, terms and clear contact details."], ["First steps for privacy laws", "The practical basics for where your customers are, such as GDPR in Europe and DPDP in India."], ["Rules for your team", "Short guides on what to do with customer data."], ["A data checklist", "What you hold, where it goes and which tools touch it."]] }],
       ["say", { h: "Trust is part of the sale.", p: "We give you practical help, not legal advice. When a question needs a lawyer, we will tell you." }],
       ["steps", { h: "How we fix it", items: [["Check", "We go through your site, forms and tools."], ["Plan", "You get a short list of what to fix first."], ["Fix", "We write the pages and set up the forms."], ["Keep", "Your team knows what to do when someone asks."]] }],
       next("Trust works best when the rest is in order.", "web", "lead", "safe")] },
@@ -177,7 +177,7 @@ const pages = {
       { id: "growth", h: "Business Growth Systems", p: "Websites, SEO, digital marketing and quick replies to every enquiry.", items: [L.web, L.grow, L.lead, L.trust, L.all] },
       { h: "AI Creative Studio", p: "Ads, reels and product visuals for your brand.", items: [["AI Creative Studio", "See sample films and before and after pictures.", "/ai-creative-studio/"]] }] }],
       ["steps", { h: "How we start", items: [["Talk", "Tell us the problem. The first conversation is free."], ["Agree", "You get the scope and the fee in writing."], ["Build", "We work in small stages you can check."]] }]] },
-  "about/index.html": { name: "About", svc: "", scene: null, title: "About Us: AI and Cloud Consulting | AICloudStrategist", desc: "AICloudStrategist is an AI and cloud consulting company in India. See how we work, who does what and how we keep your data safe.",
+  "about/index.html": { name: "About", svc: "", scene: null, title: "About Us: AI and Cloud Consulting | AICloudStrategist", desc: "AICloudStrategist is an AI and cloud consulting company working with businesses worldwide. See how we work, who does what and how we keep your data safe.",
     h1: "We do the hard part of AI.", lead: "Building a demo is easy. Making AI safe, useful and affordable every day is harder. That is our work.", cta: "Talk to us",
     end: ["Bring us the problem.", "You do not need to know which service you want."],
     body: [
@@ -209,7 +209,7 @@ const facts = (p, url) => {
   const site = "https://aicloudstrategist.com/";
   const name = plain(p.kind || p.name || p.title.split(" | ")[0]);
   const graph = [
-    { "@type": "WebPage", "@id": `${url}#webpage`, url, name: plain(p.title), description: plain(p.desc), inLanguage: "en-IN" },
+    { "@type": "WebPage", "@id": `${url}#webpage`, url, name: plain(p.title), description: plain(p.desc), inLanguage: "en" },
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: site }, { "@type": "ListItem", position: 2, name, item: url }] },
   ];
   if (p.svc) graph.push({ "@type": "Service", name, description: plain(p.desc), url, provider: { "@type": "Organization", name: "AICloudStrategist", url: site } });
@@ -218,7 +218,7 @@ const facts = (p, url) => {
 const head = (p, url, old) => {
   const ld = facts(p, url);
   return `<!doctype html>
-<html lang="en-IN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -283,7 +283,7 @@ for (const [file, p] of Object.entries({ "privacy.html": { title: "Privacy Polic
   const h1 = main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
   const lead = main.match(/<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/)[1];
   const rest = main.slice(main.indexOf("</section>") + 10).replace(/<\/?(section|div)[^>]*>/g, "").replace(/<span class="tag">[^<]*<\/span>/g, "");
-  if (/in-legal/.test(old)) { fs.writeFileSync(file, old.replace(/<footer class="aics-global-footer"[\s\S]*?<\/footer>/, () => footer).replace(/\?v=20261225\w*/g, `?v=${V}`).replace(/\s*<link[^>]*robot\.css[^>]*>\s*<script[^>]*robot\.js[^>]*><\/script>/, "").replace("</head>", `${robot}\n</head>`).replace(/(<script type="application\/ld\+json">[\s\S]*?<\/script>\s*)+/, () => `${facts(p, canonical(old))}\n`)); continue; }
+  if (/in-legal/.test(old)) { fs.writeFileSync(file, old.replace(/<footer class="aics-global-footer"[\s\S]*?<\/footer>/, () => footer).replace(/\?v=2026122\d\w*/g, `?v=${V}`).replace(/\s*<link[^>]*robot\.css[^>]*>\s*<script[^>]*robot\.js[^>]*><\/script>/, "").replace("</head>", `${robot}\n</head>`).replace(/(<script type="application\/ld\+json">[\s\S]*?<\/script>\s*)+/, () => `${facts(p, canonical(old))}\n`)); continue; }
   fs.writeFileSync(file, head(p, canonical(old), old) + `<main>\n<section class="conversion-hero ea-hero"><div class="container"><div class="ea-hero-copy"><h1>${h1}</h1><p class="ea-hero-lead">${lead}</p></div></div></section>\n<section class="section" style="padding-top:0"><div class="container"><div class="in-legal">${rest}</div></div></section>\n</main>` + tail);
 }
 // The site serves these two at addresses without ".html", from twin files.

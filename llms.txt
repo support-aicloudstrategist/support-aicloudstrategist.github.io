@@ -1,6 +1,6 @@
 # AICloudStrategist
 
-> AICloudStrategist is an AI and cloud consulting company in India. It builds AI for businesses, tests it before launch, keeps it safe and controls what it costs. It also builds websites, does SEO and digital marketing, sets up enquiry follow-up, and makes ads and reels.
+> AICloudStrategist is an AI and cloud consulting company, registered in India and working with businesses worldwide. It builds AI for businesses, tests it before launch, keeps it safe and controls what it costs. It also builds websites, does SEO and digital marketing, sets up enquiry follow-up, and makes ads and reels.
 
 Legal name: AICLOUDSTRATEGIST PRIVATE LIMITED (CIN U62020DC2026PTC470945). Languages: English and Hindi.
 
@@ -16,7 +16,7 @@ Legal name: AICLOUDSTRATEGIST PRIVATE LIMITED (CIN U62020DC2026PTC470945). Langu
 
 - [Business websites](https://aicloudstrategist.com/services/website-digital-presence/): Get Online. New business websites, and old ones made professional. Domain and hosting are in the client's name.
 - [WhatsApp and enquiry follow-up](https://aicloudstrategist.com/lead-capture-follow-up/): Get Leads. Forms, calls and WhatsApp in one place.
-- [Privacy policy, consent and DPDP](https://aicloudstrategist.com/trust-compliance/): Get Trusted.
+- [Privacy policy, consent, GDPR and DPDP](https://aicloudstrategist.com/trust-compliance/): Get Trusted.
 - [Digital marketing and SEO](https://aicloudstrategist.com/growth-control-os/): Get Found. SEO, local search, Google and social media ads, social media posts, and a monthly report of what brought enquiries.
 - [Growth OS](https://aicloudstrategist.com/get-growing/): Get Growing. Website, marketing, leads and customer trust set up together as one system.
 

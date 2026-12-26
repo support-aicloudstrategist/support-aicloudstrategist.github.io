@@ -877,3 +877,17 @@ html body.inner-page main .try-bar button, html body.inner-page main .try-bar .b
 @media (max-width: 820px) { .inner-page .try-grid { grid-template-columns: 1fr; } .inner-page .try:nth-child(n) { grid-column: auto; } .try-size { display: none; } .try-bar { gap: 8px; padding: 8px 12px; } .try-bar .btn { padding: 9px 14px !important; font-size: 15px !important; } .try-bar button { padding: 0 14px; } }
 @media (prefers-reduced-motion: reduce) { .try-box[open] { animation: none; } .inner-page .try-pic img { transition: none; } }
 
+
+/* Visitor statistics: one question, two equal answers. */
+html body > .ck { position: fixed !important; display: block; margin: 0; left: 22px; bottom: 22px; z-index: 880; width: min(400px, calc(100vw - 210px)); padding: 18px 20px; border-radius: 16px; background: #fff; color: #10273a; box-shadow: 0 18px 50px rgba(0, 0, 0, .4); font: 400 15px/1.5 Figtree, sans-serif; }
+.ck p { margin: 0 0 14px !important; color: #10273a !important; font-size: 15px !important; line-height: 1.5 !important; }
+.ck b { display: block; font-size: 17px; font-weight: 650; }
+.ck a { color: #0b6d64 !important; text-decoration: underline; }
+.ck > div { display: flex; gap: 10px; }
+.ck button { flex: 1; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 999px; background: #0c3140; color: #fff; font: 600 15px/1.2 Figtree, sans-serif; cursor: pointer; transition: transform 160ms cubic-bezier(.23, 1, .32, 1); }
+.ck button:active { transform: scale(.97); }
+.ck button:focus-visible, .ck-change:focus-visible { outline: 3px solid #4deed5; outline-offset: 2px; }
+.ck-change { min-height: 44px; padding: 8px 20px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; background: none; color: #fff; font: 600 16px/1.2 Figtree, sans-serif; cursor: pointer; }
+@media (max-width: 639px) { html body > .ck { left: 12px; right: 12px; bottom: 12px; z-index: 950; width: auto; padding: 16px; } }
+@media (prefers-reduced-motion: no-preference) { .ck { transition: opacity .3s, transform .3s cubic-bezier(.23, 1, .32, 1); } @starting-style { .ck { opacity: 0; transform: translateY(12px); } } }
+@media (max-width: 639px) { html:has(.ck) body :is(.bot, .bot *) { visibility: hidden !important; } }
