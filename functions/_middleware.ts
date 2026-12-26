@@ -251,6 +251,19 @@ export const onRequest: PagesFunction = async (context) => {
     return new Response(null, { status: 301, headers: { Location: "/about/", "Cache-Control": "public, max-age=3600" } });
   }
 
+  // Publishing rebuilds sitemap.xml from every stored page, so list only the public ones here.
+  if (pathname === "/sitemap.xml") {
+    const rows = livePages.map((page) => `  <url><loc>https://aicloudstrategist.com${page}</loc><lastmod>2026-12-26</lastmod></url>`);
+    return new Response(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${rows.join("
+")}
+</urlset>
+`, {
+      headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=0, must-revalidate" },
+    });
+  }
+
   const response = await context.next();
   // These two files have no extension, so state their type or browsers download them.
   if ((pathname === "/privacy" || pathname === "/terms") && response.ok) {
