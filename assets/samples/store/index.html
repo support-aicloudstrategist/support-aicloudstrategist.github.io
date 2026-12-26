@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merrygo | Sample website</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/assets/samples/kit.css">
+<style>
+:root { --ink: #17131c; --hot: #f0325f; --pale: #f3f1f5; --mid: #67606f; --ok: #0a7a4b; }
+html { background: #fff; color: var(--ink); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+h2 { font-size: clamp(38px, 5vw, 76px); }
+.note { padding: 7px 4vw; background: var(--ink); color: #fff; text-align: center; font-size: 15px; }
+header { position: sticky; z-index: 9; top: 0; display: flex; align-items: center; gap: 22px; padding: 12px 4vw; background: #fff; }
+header > b { font-size: 29px; font-weight: 850; letter-spacing: -.06em; color: var(--hot); }
+.find { position: relative; flex: 1; max-width: 720px; margin: 0 auto; }
+.find input { width: 100%; height: 50px; padding: 0 22px; border: 0; border-radius: 99px; background: var(--pale); }
+.hits { position: absolute; inset: 58px 0 auto; padding: 8px; border-radius: 24px; background: #fff; box-shadow: 0 24px 70px rgb(23 19 28 / .22); transform-origin: top; transition: opacity .16s, transform .18s var(--out); }
+.hits[hidden] { display: block; visibility: hidden; opacity: 0; transform: scale(.97) translateY(-6px); }
+.hits button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 7px; border-radius: 16px; text-align: left; } .hits button:hover, .hits button:focus-visible { background: var(--pale); } .hits img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; } .hits p { padding: 12px; }
+.ico { position: relative; display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 650; } .ico svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ico i { position: absolute; left: 15px; top: 0; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 99px; background: var(--hot); color: #fff; font: 700 13px/21px Fig; text-align: center; } .ico i:empty { display: none; }
+.bump { animation: bump .4s var(--out); } @keyframes bump { 40% { transform: scale(1.22) rotate(-8deg); } }
+.hero { position: relative; height: calc(100vh - 110px); height: calc(100svh - 110px); min-height: 560px; overflow: hidden; background: #ffe3e9; touch-action: pan-y; }
+.wheel { position: absolute; left: 50%; top: calc(6vh + var(--c) / 2); --c: min(21vw, 27vh); --r: max(62vw, 74vh); width: 0; height: 0; translate: 0 var(--r); will-change: transform; }
+.wheel button { position: absolute; width: var(--c); height: calc(var(--c) * 1.16); margin: calc(var(--c) * -.58) 0 0 calc(var(--c) * -.5); border-radius: 26px; overflow: hidden; background: #fff; transform: rotate(var(--a)) translateY(calc(var(--r) * -1)); } .wheel img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.hero .words { position: absolute; inset: auto 4vw 6vh; display: grid; justify-items: center; gap: 20px; text-align: center; pointer-events: none; } .hero h1 { font-size: clamp(58px, 10.4vw, 176px); font-weight: 850; line-height: .86; letter-spacing: -.07em; } .hero .words > * { pointer-events: auto; }
+.big { padding: 16px 30px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 700; } .big.hot { background: var(--hot); } .big:disabled { background: #d9d4de; color: #6c6573; }
+.cats { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 24vw; gap: 14px; padding: 9vh 4vw 0; } .cats h2 { grid-column: 1 / 5; align-self: end; padding-bottom: 14px; } .cats { grid-template-rows: auto; }
+.cats button { position: relative; overflow: hidden; border-radius: 28px; text-align: left; background: var(--pale); } .cats button:nth-of-type(1), .cats button:nth-of-type(6) { grid-column: span 2; } .cats img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--out); } .cats b { position: absolute; left: 16px; bottom: 16px; padding: 9px 18px; border-radius: 99px; background: #fff; font-size: 19px; font-weight: 750; }
+.shop { padding: 13vh 4vw 8vh; } .bar { position: sticky; z-index: 5; top: 74px; display: flex; gap: 8px; align-items: center; margin: 26px -4vw 26px; padding: 10px 4vw; background: #fff; overflow-x: auto; scrollbar-width: none; } .bar button { flex: none; padding: 11px 18px; border-radius: 99px; background: var(--pale); font-weight: 600; } .bar button[aria-pressed=true] { background: var(--ink); color: #fff; } .bar select { flex: none; margin-left: auto; padding: 11px 14px; border: 0; border-radius: 99px; background: var(--pale); font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 18px; } .grid li { position: relative; } .grid .open { display: block; width: 100%; text-align: left; } .grid .pic { aspect-ratio: 4 / 5; margin-bottom: 12px; border-radius: 22px; background: var(--pale); } .grid img { transition: transform .7s var(--out); }
+.grid b { display: block; font-size: 19px; font-weight: 650; line-height: 1.25; } .cost { display: flex; gap: 9px; align-items: baseline; margin-top: 3px; font-size: 19px; font-weight: 750; } .cost s { color: var(--mid); font-size: 16px; font-weight: 450; } .cost em { color: var(--ok); font-style: normal; font-size: 16px; }
+.like { position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #fff; } .like svg { width: 23px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; transition: fill .2s; } .like[aria-pressed=true] svg { fill: var(--hot); stroke: var(--hot); animation: bump .4s var(--out); }
+.quick { width: 100%; margin-top: 12px; padding: 12px; border-radius: 99px; background: var(--pale); font-weight: 700; } .none { grid-column: 1 / -1; padding: 8vh 0; font-size: 22px; }
+dialog { padding: 0; max-width: none; max-height: none; background: #fff; } dialog::backdrop { background: rgb(23 19 28 / .55); }
+#item { width: min(1120px, 94vw); height: min(760px, 92vh); margin: auto; border-radius: 34px; overflow: auto; } #item[open] { animation: pop .3s var(--out); } @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+.two { display: grid; grid-template-columns: 1fr 1fr; min-height: 100%; } .two .pic { position: sticky; top: 0; height: min(760px, 92vh); background: var(--pale); cursor: zoom-in; } .two .pic img { transition: transform .3s var(--out); } .info { display: grid; align-content: start; gap: 20px; padding: 64px 44px 40px; } .info h2 { font-size: 46px; } .info .cost { font-size: 28px; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; } .pick button { min-width: 54px; padding: 12px 18px; border-radius: 16px; background: var(--pale); font-weight: 650; } .pick button[aria-pressed=true] { background: var(--ink); color: #fff; } .info h3 { margin-bottom: 10px; font-size: 17px; letter-spacing: 0; font-weight: 650; }
+.pin { display: flex; gap: 8px; } .pin input, .field input { flex: 1; min-width: 0; width: 100%; height: 52px; padding: 0 18px; border: 0; border-radius: 16px; background: var(--pale); } .pin button { padding: 0 20px; font-weight: 700; } .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shut { position: absolute; z-index: 3; right: 16px; top: 16px; padding: 11px 18px; border-radius: 99px; background: var(--pale); font-weight: 650; }
+#bag { width: min(480px, 100vw); height: 100vh; height: 100dvh; margin: 0 0 0 auto; } #bag[open] { animation: slide .36s cubic-bezier(.32, .72, 0, 1); } @keyframes slide { from { transform: translateX(100%); } }
+.side { display: grid; grid-template-rows: auto 1fr auto; height: 100%; } .side > h2 { padding: 26px 26px 14px; font-size: 38px; } .side ul { overflow: auto; padding: 0 26px; } .side li { display: grid; grid-template-columns: 88px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; } .side li img { width: 88px; height: 100px; border-radius: 16px; object-fit: cover; } .side li b { display: block; line-height: 1.25; } .side li small { font-size: 15px; color: var(--mid); }
+.qty { display: flex; align-items: center; gap: 6px; margin-top: 7px; } .qty button { width: 32px; height: 32px; border-radius: 50%; background: var(--pale); font-weight: 700; } .qty span { min-width: 22px; text-align: center; }
+.sum { padding: 18px 26px 26px; } .sum dl div { display: flex; justify-content: space-between; padding: 4px 0; } .sum dd { margin: 0; } .sum .all { margin-bottom: 14px; font-size: 24px; font-weight: 800; } .sum .big { width: 100%; }
+#pay { width: min(980px, 100vw); height: min(720px, 100dvh); margin: auto; border-radius: 34px; overflow: auto; } #pay[open] { animation: pop .3s var(--out); } .lane { display: grid; grid-template-columns: 1.4fr 1fr; min-height: 100%; } .lane > div { padding: 34px 38px; } .lane aside { padding: 74px 32px 32px; background: var(--pale); }
+.way { display: flex; gap: 24px; margin-bottom: 30px; font-weight: 650; color: #6f6877; } .way b { color: var(--ink); font-weight: 800; } .way .did { color: var(--ok); } #pay h2 { margin-bottom: 20px; font-size: 42px; } .field { display: grid; gap: 14px; margin-bottom: 24px; } .field label { display: grid; gap: 6px; font-weight: 600; }
+.radio { display: grid; gap: 9px; margin-bottom: 24px; } .radio button { display: flex; justify-content: space-between; gap: 16px; padding: 17px 20px; border-radius: 18px; background: var(--pale); text-align: left; font-weight: 650; } .radio small { font-size: 15.5px; font-weight: 450; } .radio button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.lane aside li { display: flex; gap: 12px; align-items: center; padding: 6px 0; } .lane aside li b, .lane aside li small { display: block; } .lane aside li img { width: 54px; height: 60px; border-radius: 12px; object-fit: cover; } .foot { display: flex; gap: 10px; } .foot .back { padding: 0 18px; font-weight: 650; }
+.route { display: grid; gap: 0; margin: 26px 0; } .route li { position: relative; padding: 0 0 26px 46px; color: var(--mid); transition: color .3s; } .route li::before { content: ""; position: absolute; left: 6px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #d9d4de; transition: background-color .3s; } .route li::after { content: ""; position: absolute; left: 14px; top: 24px; bottom: -2px; width: 4px; background: #d9d4de; } .route li:last-child::after { display: none; } .route .hit { color: var(--ink); } .route .hit::before, .route .hit::after { background: var(--ok); } .route b { display: block; }
+.promise { display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); color: #fff; } .promise .pic { min-height: 70vh; } .promise > div { align-self: center; padding: 9vh 5vw; } .promise dl { margin-top: 30px; } .promise dt { margin-top: 20px; font-size: 22px; font-weight: 750; } .promise dd { margin: 3px 0 0; color: #d6cfdd; }
+.ask { display: grid; grid-template-columns: 1fr 1.3fr; gap: 6vw; padding: 13vh 4vw; } summary { padding: 18px 0; font-size: 21px; font-weight: 700; cursor: pointer; } details { border-bottom: 2px solid var(--pale); } details p { padding-bottom: 20px; }
+footer { padding: 40px 4vw; background: var(--pale); color: #504858; } .fly { position: fixed; z-index: 30; pointer-events: none; border-radius: 22px; object-fit: cover; }
+@media (hover: hover) and (pointer: fine) { .grid .open:hover img, .cats button:hover img { transform: scale(1.05); } .quick:hover { background: var(--ink); color: #fff; } }
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 820px) {
+  header { flex-wrap: wrap; gap: 8px 16px; padding: 10px 4vw; } header > b { margin-right: auto; font-size: 26px; } .find { order: 3; flex: 1 0 100%; } .find input { height: 46px; } .ico { font-size: 0; min-height: 44px; min-width: 34px; } .note { font-size: 14px; }
+  .hero { height: calc(100svh - 160px); min-height: 500px; } .wheel { --c: 40vw; --r: 118vw; } .hero h1 { font-size: 19vw; }
+  .cats { grid-template-columns: 1fr 1fr; grid-auto-rows: 44vw; gap: 10px; } .cats h2 { grid-column: 1 / 3; } .cats b { left: 10px; bottom: 10px; font-size: 17px; padding: 7px 14px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 26px 12px; } .grid b { font-size: 17px; } .cost { flex-wrap: wrap; gap: 0 8px; font-size: 17px; } .bar { top: 116px; } .bar select { margin: 0; }
+  #item, #pay { width: 100vw; height: 100dvh; border-radius: 0; } .two, .lane, .promise, .ask { grid-template-columns: 1fr; } .two .pic { position: static; height: 92vw; } .info { padding: 24px 5vw 40px; } .info h2 { font-size: 36px; } .lane > div { padding: 30px 5vw; } .lane aside { padding: 26px 5vw; } .way { gap: 14px; padding-right: 84px; font-size: 16px; } .promise .pic { min-height: 0; height: 80vw; }
+}
+</style>
+</head>
+<body>
+<p class="note">Sample store. The prices are made up and nothing can be bought.</p>
+<header><b>Merrygo</b><div class="find"><input id="q" type="search" placeholder="Search shoes, lamps, kurtas" aria-label="Search the store" autocomplete="off"><div class="hits" id="hits" hidden></div></div>
+<button class="ico" type="button" id="hearts" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg><i id="hn"></i>Wishlist</button>
+<button class="ico" type="button" id="cartb" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 4h2.500l2.300 11h10l2.200-8H6.200"/><circle cx="9.500" cy="19.500" r="1.400"/><circle cx="16.500" cy="19.500" r="1.400"/></svg><i id="cn"></i>Cart</button></header>
+<main>
+<section class="hero" id="hero"><div class="wheel" id="wheel"></div><div class="words"><h1>Give it a spin.</h1><button class="big" type="button" data-to="shop">Shop everything</button></div></section>
+<section class="cats" id="cats"><h2>Walk down any aisle.</h2></section>
+<section class="shop" id="shop"><h2 id="title">Everything</h2><div class="bar" id="bar"></div><ul class="grid" id="grid"></ul></section>
+<section class="promise"><span class="pic"><img src="/assets/samples/photos/store/boxes.webp" alt="Parcels ready to leave" loading="lazy"></span><div><h2 class="up">Easy to buy. Easy to return.</h2><dl class="up" style="--i:1"><dt>Know the day before you pay</dt><dd>Type your PIN code on any product and see when it can arrive.</dd><dt>Pay your way</dt><dd>UPI, card, net banking or cash at the door.</dd><dt>Seven days to change your mind</dt><dd>Ask for a pickup from your order page. No phone calls.</dd></dl></div></section>
+<section class="ask"><h2>Good to know.</h2><div><details><summary>How do I return something?</summary><p>Open the order, choose the item and pick a day. We collect it from your door.</p></details><details><summary>When will I get my money back?</summary><p>As soon as the item is checked. Cash orders are refunded to your bank account.</p></details><details><summary>Can I change the address after ordering?</summary><p>Yes, until the parcel leaves the warehouse.</p></details><details><summary>Do you deliver in my area?</summary><p>Open any product and enter your PIN code to check.</p></details></div></section>
+</main>
+<footer>Merrygo is a made-up store. This is a sample website by AICloudStrategist. Photos: Unsplash.</footer>
+<dialog id="item" aria-label="Product"></dialog><dialog id="bag" aria-label="Your cart"></dialog><dialog id="pay" aria-label="Checkout"></dialog>
+<script src="/assets/samples/kit.js"></script>
+<script>
+(() => {
+  const $ = (q) => document.querySelector(q), { calm, press, days } = kit, src = (n) => "/assets/samples/photos/store/" + n + ".webp", rs = (n) => "₹" + n.toLocaleString("en-IN");
+  const size = ["S", "M", "L", "XL"], shoe = ["6", "7", "8", "9", "10"];
+  // photo, name, aisle, price, price before, line about it, sizes, [colour, photo] pairs
+  const L = [
+    ["headphones", "Over-ear headphones", "Electronics", 2499, 3499, "Soft cushions and a band that folds flat."],
+    ["sneakers", "Splash sneakers", "Shoes", 3299, 3999, "White leather with a loud splash of colour.", shoe],
+    ["kurta-red", "Red printed kurta", "Fashion", 1299, 1899, "Light cotton with a gold block print.", size],
+    ["watch", "Slim watch", "Electronics", 4999, 0, "A clean round face and a soft strap."],
+    ["bag-lilac", "Lilac work bag", "Bags", 2799, 3299, "Room for a laptop, a lunch box and a book."],
+    ["lamp", "Mushroom lamp", "Home", 1899, 2399, "A warm, soft light for the bedside."],
+    ["serum", "Daily face serum", "Beauty", 699, 899, "Two drops, morning and night."],
+    ["backpack", "Everyday backpack", "Bags", 1999, 2499, "Padded back and a hidden pocket.", 0, [["Navy", "backpack"], ["Rose", "backpack-rose"]]],
+    ["denim-collar", "Collared denim jacket", "Fashion", 2899, 3599, "Heavy denim with a warm collar.", size],
+    ["cookset", "Cookware set", "Kitchen", 4499, 5999, "Pots and pans with lids that fit."],
+    ["rainbow", "Wooden rainbow", "Toys", 799, 0, "Stack it, balance it, build with it."],
+    ["sunglasses", "Round sunglasses", "Fashion", 1199, 1599, "Amber lenses in a light metal frame."],
+    ["plant", "Potted leaf plant", "Plants", 499, 0, "Likes a bright corner and little water."],
+    ["watch-round", "Smart watch", "Electronics", 3799, 4999, "Steps, sleep and calls on your wrist."],
+    ["vases-colour", "Set of three vases", "Home", 2199, 0, "Clay, ink and sky. Sold together."],
+    ["lipstick-red", "Classic red lipstick", "Beauty", 549, 0, "One coat, full colour."],
+    ["kurta-print", "Blue print kurta", "Fashion", 1499, 0, "Loose, long and easy to wear.", size],
+    ["cushion", "Woven cushions", "Home", 899, 1199, "A pair, with washable covers."],
+    ["mug", "Coffee mug", "Kitchen", 399, 0, "Holds one very good morning.", 0, [["Gold handle", "mug"], ["Plain white", "mug-white"]]],
+    ["tshirt", "Plain white T-shirt", "Fashion", 499, 699, "Thick cotton that keeps its shape.", size],
+    ["bag-black", "Black day bag", "Bags", 3499, 0, "Two handles, one long strap."],
+    ["toys", "Colour rings", "Toys", 649, 799, "Bright wooden rings for small hands."],
+    ["cream", "Hand cream", "Beauty", 349, 0, "Sinks in fast and does not feel sticky."],
+    ["sofa", "Two-seat sofa", "Home", 24999, 29999, "Deep seat, firm back, grey weave."],
+    ["denim", "Light denim jacket", "Fashion", 2299, 0, "Washed soft from day one.", size],
+    ["books", "Box of story books", "Books", 999, 1299, "Five novels, picked as a surprise."],
+    ["pan", "Frying pan", "Kitchen", 1099, 1499, "Non-stick, with a wooden handle."],
+    ["plant-tall", "Tall fig plant", "Plants", 1599, 0, "Fills an empty corner on its own."],
+    ["sunglasses-black", "Black sunglasses", "Fashion", 999, 0, "Goes with everything."],
+    ["oil", "Night face oil", "Beauty", 899, 1099, "A few drops before sleep."],
+    ["lamp-wood", "Three-leg lamp", "Home", 2299, 0, "A linen shade on wooden legs."],
+    ["vases", "Stone vases", "Home", 1799, 2199, "Rough outside, sealed inside."],
+    ["lipstick", "Soft nude lipstick", "Beauty", 499, 0, "Quiet colour for every day."],
+  ].map(([id, name, cat, price, was, line, sizes, looks]) => ({ id, name, cat, price, was, line, sizes, looks }));
+  const by = Object.fromEntries(L.map((x) => [x.id, x])), cats = ["Fashion", "Electronics", "Shoes", "Bags", "Home", "Beauty", "Kitchen", "Toys", "Plants", "Books"], front = { Fashion: "dresses", Electronics: "headphones", Shoes: "sneakers", Bags: "backpack-rose", Home: "sofa", Beauty: "serum", Kitchen: "pan", Toys: "rainbow" };
+  const cart = new Map(), liked = new Set(); let cat = "Everything", sort = "new";
+  const cost = (x) => '<span class="cost">' + rs(x.price) + (x.was ? "<s>" + rs(x.was) + "</s><em>" + Math.round((1 - x.price / x.was) * 100) + "% off</em>" : "") + "</span>";
+  const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.200 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg>';
+  // The wheel turns by itself, follows a drag, and rests when it is out of sight.
+  const wheel = $("#wheel"), ring = L.slice(0, 18); wheel.innerHTML = ring.map((x, i) => '<button type="button" style="--a:' + i * 20 + 'deg" data-item="' + x.id + '" aria-label="' + x.name + '" tabindex="-1"><img src="' + src(x.id) + '" alt="" draggable="false"></button>').join("");
+  let a = -10, v = -.05, hold = null, moved = 0, seen = false, last = 0;
+  const spin = (t) => { if (!seen) return; const dt = Math.min(3, (t - last) / 16.7 || 1); last = t; if (hold === null) { v += (-.05 - v) * .03 * dt; a += v * dt; } wheel.style.transform = "rotate(" + a + "deg)"; requestAnimationFrame(spin); };
+  if (calm) wheel.style.transform = "rotate(-10deg)"; else new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(spin); }).observe($("#hero"));
+  const hero = $("#hero"); hero.addEventListener("pointerdown", (e) => { hold = e.clientX; moved = 0; }); addEventListener("pointermove", (e) => { if (hold === null) return; const d = (e.clientX - hold) * .055; hold = e.clientX; moved += Math.abs(d); a += d; v = d; }); ["pointerup", "pointercancel"].forEach((n) => addEventListener(n, () => { hold = null; }));
+  $("#cats").insertAdjacentHTML("beforeend", Object.entries(front).map(([c, p]) => '<button type="button" data-cat="' + c + '"><img src="' + src(p) + '" alt="" loading="lazy"><b>' + c + "</b></button>").join(""));
+  $("#bar").innerHTML = ["Everything", ...cats].map((c) => '<button type="button" aria-pressed="' + (c === cat) + '" data-cat="' + c + '">' + c + "</button>").join("") + '<button type="button" aria-pressed="false" data-cat="On sale">On sale</button><select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>';
+  const show = () => {
+    const list = L.filter((x) => cat === "Everything" || (cat === "Wishlist" ? liked.has(x.id) : cat === "On sale" ? x.was : x.cat === cat)); if (sort !== "new") list.sort((p, q) => sort === "low" ? p.price - q.price : q.price - p.price);
+    $("#title").textContent = cat; $("#bar").querySelectorAll("[data-cat]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === cat));
+    $("#grid").innerHTML = list.map((x, i) => '<li class="up" style="--i:' + i % 4 + '"><button class="open" type="button" data-item="' + x.id + '"><span class="pic"><img src="' + src(x.id) + '" alt="" loading="lazy"></span><b>' + x.name + "</b>" + cost(x) + '</button><button class="like" type="button" data-like="' + x.id + '" aria-pressed="' + liked.has(x.id) + '" aria-label="Save ' + x.name + '">' + HEART + '</button><button class="quick" type="button" data-add="' + x.id + '">Add to cart</button></li>').join("") || '<li class="none">Nothing saved yet. Tap the heart on anything you like.</li>'; kit.watch($("#grid"));
+  };
+  const jump = (c) => { cat = c; show(); $("#shop").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); };
+  const count = () => { let n = 0; cart.forEach((x) => n += x.n); $("#cn").textContent = n || ""; $("#hn").textContent = liked.size || ""; return n; };
+  const total = () => [...cart.values()].reduce((s, x) => s + x.n * by[x.id].price, 0);
+  const put = (id, look, sz, from) => {
+    const x = by[id], pic = look ? look[1] : id, key = [id, look && look[0], sz].join("|"), had = cart.get(key); had ? had.n++ : cart.set(key, { id, pic, n: 1, sub: [look && look[0], sz && "Size " + sz].filter(Boolean).join(", ") }); count(); const c = $("#cartb");
+    const land = () => { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }; if (calm || !from) return land();
+    const r = from.getBoundingClientRect(), s = c.getBoundingClientRect(), f = document.createElement("img"); f.src = src(pic); f.className = "fly"; f.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px"; (document.querySelector("dialog[open]") || document.body).append(f); const dx = s.left + 14 - r.left - r.width / 2, dy = s.top + 18 - r.top - r.height / 2;
+    f.animate([{ transform: "none" }, { transform: "translate(" + dx * .45 + "px," + (dy * .6 - 40) + "px) scale(.4) rotate(-120deg)", offset: .55 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.05) rotate(-360deg)" }], { duration: 650, easing: "cubic-bezier(.45,0,.3,1)" }).onfinish = () => { f.remove(); land(); };
+  };
+  const item = $("#item"), bag = $("#bag"), pay = $("#pay"), up = (d) => { if (!d.open) d.showModal(); d.scrollTop = 0; };
+  let now = null;
+  const see = (id) => {
+    const x = by[id]; now = { id, look: x.looks && x.looks[0], sz: x.sizes && x.sizes[1] };
+    item.innerHTML = '<button class="shut" type="button" data-shut>Close</button><div class="two"><span class="pic"><img src="' + src(id) + '" alt="' + x.name + '"></span><div class="info"><h2>' + x.name + "</h2><p>" + x.line + "</p>" + cost(x) + (x.looks ? '<div><h3>Colour</h3><div class="pick" data-k="look">' + x.looks.map((l, i) => '<button type="button" aria-pressed="' + !i + '">' + l[0] + "</button>").join("") + "</div></div>" : "") + (x.sizes ? '<div><h3>Size</h3><div class="pick" data-k="sz">' + x.sizes.map((s, i) => '<button type="button" aria-pressed="' + (i === 1) + '">' + s + "</button>").join("") + "</div></div>" : "") + '<div><h3>Delivery to</h3><form class="pin"><input inputmode="numeric" maxlength="6" placeholder="6-digit PIN code" aria-label="PIN code"><button type="submit">Check</button></form><p id="when" aria-live="polite" style="margin-top:8px"></p></div><div class="acts"><button class="big" type="button" data-buy="add">Add to cart</button><button class="big hot" type="button" data-buy="now">Buy now</button></div><div><h3>Goes well with</h3><div class="pick">' + L.filter((y) => y.id !== id && (y.cat === x.cat || y.price < 700)).slice(0, 3).map((y) => '<button type="button" style="padding:0;overflow:hidden" data-item="' + y.id + '" aria-label="' + y.name + '"><img src="' + src(y.id) + '" alt="" width="84" height="96" style="object-fit:cover"></button>').join("") + "</div></div></div></div>"; up(item);
+  };
+  const lines = (edit) => [...cart].map(([k, x]) => '<li><img src="' + src(x.pic) + '" alt=""><span><b>' + by[x.id].name + "</b><small>" + (edit ? x.sub : (x.sub ? x.sub + ", " : "") + x.n + (x.n > 1 ? " pieces" : " piece")) + "</small>" + (edit ? '<span class="qty"><button type="button" data-k="' + k + '" data-d="-1" aria-label="One less">−</button><span>' + x.n + '</span><button type="button" data-k="' + k + '" data-d="1" aria-label="One more">+</button></span>' : "") + "</span>" + (edit ? "<b>" + rs(x.n * by[x.id].price) + "</b>" : "") + "</li>").join("");
+  const fee = () => total() >= 999 ? 0 : 79, saved = () => [...cart.values()].reduce((s, x) => s + (by[x.id].was ? by[x.id].was - by[x.id].price : 0) * x.n, 0);
+  const sums = () => "<dl><div><dt>Items</dt><dd>" + rs(total()) + "</dd></div><div><dt>Delivery</dt><dd>" + (fee() ? rs(fee()) : "Free") + "</dd></div>" + (saved() ? '<div style="color:var(--ok)"><dt>You save</dt><dd>' + rs(saved()) + "</dd></div>" : "") + '<div class="all"><dt>Total</dt><dd>' + rs(total() + fee()) + "</dd></div></dl>";
+  const cartView = () => { const n = count(); bag.innerHTML = '<button class="shut" type="button" data-shut>Close</button><div class="side"><h2>Your cart</h2><ul>' + (n ? lines(true) : "<li style='display:block'>Nothing here yet. Your next favourite thing is waiting.</li>") + '</ul><div class="sum">' + (n ? sums() + '<button class="big hot" type="button" id="out">Go to checkout</button>' : '<button class="big" type="button" data-shut>Keep shopping</button>') + "</div></div>"; };
+  let step = 0, ship = 1, how = "UPI"; const week = days(8), names = ["Address", "Delivery", "Payment"];
+  const desk = () => {
+    const body = [
+      '<h2>Where to?</h2><div class="field"><label>Name<input value="Sample Customer" readonly></label><label>Address<input value="Flat 4, Sample Street, Your City" readonly></label><label>PIN code<input value="000000" readonly></label></div><p style="margin-bottom:24px">Filled in for you, so you never need to type real details here.</p>',
+      '<h2>Which day?</h2><div class="radio" data-r="ship">' + [1, 3, 5].map((d, i) => '<button type="button" aria-pressed="' + (ship === d) + '" data-v="' + d + '"><span>' + week[d].long + "<br><small>" + ["Fastest", "Between 9 am and 1 pm", "After 6 pm"][i] + "</small></span></button>").join("") + "</div>",
+      '<h2>How will you pay?</h2><div class="radio" data-r="how">' + [["UPI", "Any UPI app"], ["Card", "Credit or debit"], ["Net banking", "All major banks"], ["Cash on delivery", "Pay at your door"]].map(([p, q]) => '<button type="button" aria-pressed="' + (how === p) + '" data-v="' + p + '"><span>' + p + "</span><small>" + q + "</small></button>").join("") + "</div>"][step];
+    pay.innerHTML = '<button class="shut" type="button" data-shut>Close</button><div class="lane"><div><div class="way">' + names.map((n, i) => i === step ? '<b aria-current="step">' + n + "</b>" : '<span class="' + (i < step ? "did" : "") + '">' + n + "</span>").join("") + "</div>" + body + '<div class="foot">' + (step ? '<button class="back" type="button" data-s="-1">Back</button>' : "") + '<button class="big hot" type="button" data-s="1">' + (step < 2 ? "Continue" : how === "Cash on delivery" ? "Place order" : "Pay " + rs(total() + fee())) + '</button></div></div><aside><ul>' + lines() + '</ul><div class="sum" style="padding:18px 0 0">' + sums() + "</div></aside></div>"; pay.scrollTop = 0;
+  };
+  const done = () => {
+    const day = week[ship].long, sum = rs(total() + fee()); pay.innerHTML = '<button class="shut" type="button" data-shut>Close</button><div class="lane"><div><h2>Order placed.</h2><p>' + sum + " by " + how + ". Arriving " + day + '.</p><ol class="route"><li><b>Order received</b>Just now</li><li><b>Packed</b>We check every item first</li><li><b>On the way</b>You get a live link</li><li><b>At your door</b>' + day + '</li></ol><p>This is a sample, so no money moved and nothing will arrive.</p></div><aside><ul>' + lines() + "</ul></aside></div>"; cart.clear(); count();
+    [...pay.querySelectorAll(".route li")].forEach((l, i) => setTimeout(() => l.classList.add("hit"), calm ? 0 : 500 + i * 800));
+  };
+  document.addEventListener("click", (e) => {
+    const t = e.target, g = (q) => t.closest(q); let b;
+    if (t.matches("dialog") || g("[data-shut]")) return (g("dialog") || t).close();
+    if ((b = g("[data-item]"))) { if (moved > 1.5 && g(".wheel")) return; $("#hits").hidden = true; return see(b.dataset.item); }
+    if ((b = g("[data-cat]"))) return b.closest("#bar") ? (cat = b.dataset.cat, show()) : jump(b.dataset.cat);
+    if ((b = g("[data-like]"))) { const id = b.dataset.like; liked.has(id) ? liked.delete(id) : liked.add(id); b.setAttribute("aria-pressed", liked.has(id)); return count(); }
+    if ((b = g("[data-add]"))) { const x = by[b.dataset.add]; if (x.sizes) return see(x.id); put(x.id, x.looks && x.looks[0], 0, b.closest("li").querySelector("img")); b.textContent = "Added"; clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = "Add to cart"; }, 1200); return; }
+    if (g("#hearts")) return jump("Wishlist");
+    if (g("#cartb")) { cartView(); return up(bag); }
+    if ((b = g(".pick[data-k] button"))) { press(b.parentElement, b); const x = by[now.id], i = [...b.parentElement.children].indexOf(b); if (b.parentElement.dataset.k === "sz") now.sz = x.sizes[i]; else { now.look = x.looks[i]; item.querySelector(".pic img").src = src(now.look[1]); } return; }
+    if ((b = g("[data-buy]"))) { if (b.dataset.buy === "add") { put(now.id, now.look, now.sz, item.querySelector(".pic img")); b.textContent = "Added"; setTimeout(() => { b.textContent = "Add another"; }, 1200); } else { put(now.id, now.look, now.sz); item.close(); step = 0; desk(); up(pay); } return; }
+    if ((b = g(".qty button"))) { const x = cart.get(b.dataset.k); x.n += +b.dataset.d; if (x.n < 1) cart.delete(b.dataset.k); return cartView(); }
+    if (g("#out")) { bag.close(); step = 0; desk(); return up(pay); }
+    if ((b = g(".radio button"))) { b.parentElement.dataset.r === "ship" ? ship = +b.dataset.v : how = b.dataset.v; return desk(); }
+    if ((b = g("[data-s]"))) { step += +b.dataset.s; return step > 2 ? done() : desk(); }
+    if (!g(".find")) $("#hits").hidden = true;
+  });
+  item.addEventListener("submit", (e) => { e.preventDefault(); const p = e.target.querySelector("input").value; $("#when").textContent = /^[1-9]\d{5}$/.test(p) ? "Can arrive by " + week[+p[5] % 3 + 2].long + ". Free above ₹999." : "Please enter a 6-digit PIN code."; });
+  item.addEventListener("pointermove", (e) => { const p = e.target.closest(".two .pic"); if (!p || calm || e.pointerType !== "mouse") return; const r = p.getBoundingClientRect(), i = p.firstElementChild; i.style.transformOrigin = (e.clientX - r.left) / r.width * 100 + "% " + (e.clientY - r.top) / r.height * 100 + "%"; i.style.transform = "scale(1.5)"; });
+  item.addEventListener("pointerout", (e) => { if (e.target.closest(".two .pic")) e.target.closest(".pic").firstElementChild.style.transform = ""; });
+  $("#sort").addEventListener("change", (e) => { sort = e.target.value; show(); });
+  $("#q").addEventListener("input", (e) => { const w = e.target.value.trim().toLowerCase().replace(/s$/, ""), h = $("#hits"); h.hidden = !w; if (!w) return; const r = L.filter((x) => (x.name + " " + x.cat + " " + x.line).toLowerCase().includes(w)).slice(0, 6); h.innerHTML = r.map((x) => '<button type="button" data-item="' + x.id + '"><img src="' + src(x.id) + '" alt=""><span><b>' + x.name + "</b><br>" + rs(x.price) + "</span></button>").join("") || "<p>Nothing matches. Try lamp, bag or kurta.</p>"; });
+  $("#q").addEventListener("keydown", (e) => { if (e.key === "Escape") $("#hits").hidden = true; });
+  show(); count();
+})();
+</script>
+</body>
+</html>

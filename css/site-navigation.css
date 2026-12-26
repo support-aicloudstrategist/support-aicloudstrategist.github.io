@@ -174,15 +174,24 @@ body > .aics-global-nav.aics-global-nav {
 .aics-global-nav .aics-nav-mark {
   width: 36px;
   height: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 11px;
+  flex: 0 0 36px;
+  border: 0;
+  border-radius: 8px;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  box-shadow: none;
+}
+.aics-global-nav .aics-nav-mark-fallback {
   display: grid;
   place-items: center;
-  color: #03131b;
-  background: linear-gradient(135deg, var(--aics-nav-cyan), var(--aics-nav-teal) 54%, var(--aics-nav-violet));
-  box-shadow: 0 9px 26px rgba(46, 232, 205, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.42);
-  font-size: 0.72rem;
-  font-weight: 950;
+  background: #071018;
+  color: #e7fbff;
+  border: 1px solid rgba(103, 232, 249, 0.35);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .aics-global-nav .aics-primary-links {
@@ -790,11 +799,15 @@ body > .aics-global-nav.aics-global-nav {
   height: 34px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
-  color: #03131b;
-  background: linear-gradient(135deg, #5ad8ff, #2ee8cd 54%, #8d75ff);
-  font-size: 0.68rem;
-  font-weight: 950;
+  object-fit: contain;
+  border-radius: 8px;
+  overflow: hidden;
+  color: #e7fbff;
+  background: #071018;
+  border: 1px solid rgba(103, 232, 249, 0.35);
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .aics-global-footer .aics-footer-brand-block p {
@@ -1042,4 +1055,19 @@ body > .aics-global-nav.aics-global-nav {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* Phone and tablet: no text below 12px, footer links easy to tap. */
+@media (max-width: 899px) {
+  .aics-utility-bar a, .aics-utility-bar span, .aics-utility-trust, .aics-utility-trust span,
+  .aics-utility-email, .aics-utility-email-short, .aics-utility-mobile-copy, .aics-utility-trust-copy { font-size: 13px !important; }
+  .aics-mega-heading, .aics-creative-capability, .aics-mega-assurance span { font-size: 12.5px !important; }
+  .aics-mega-link-description, .aics-creative-cta, .aics-creative-cta span { font-size: 13.5px !important; }
+  .aics-mega-index, .aics-mega-count, .aics-creative-play { font-size: 12px !important; }
+  .aics-global-footer .aics-footer-group a, .aics-global-footer .aics-footer-contact a, .aics-global-footer .aics-footer-primary-link { font-size: 15px !important; line-height: 1.5; padding-block: 6px; }
+  .aics-global-footer .aics-footer-bottom span, .aics-global-footer .aics-footer-legal a { font-size: 13px !important; }
+}
+@media (max-width: 899px) {
+  body .aics-mega-group h2.aics-mega-heading { font-size: 13px !important; }
+  body .aics-global-footer h2 { font-size: 14px !important; letter-spacing: .08em !important; line-height: 1.4 !important; }
 }

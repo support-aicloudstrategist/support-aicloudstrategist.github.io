@@ -2,9 +2,8 @@
   if (window.__AICS_FORM_SUCCESS__) return;
   window.__AICS_FORM_SUCCESS__ = true;
 
-  const DEFAULT_TITLE = "Your message has been received";
-  const DEFAULT_BODY =
-    "Thank you. We have recorded your enquiry and will reply within one business day (IST). Do not send billing files or credentials by email.";
+  const DEFAULT_TITLE = "We have your message.";
+  const DEFAULT_BODY = "Thank you. We will reply within one business day.";
 
   function ensureModal() {
     let root = document.getElementById("aics-form-success-modal");
@@ -14,21 +13,26 @@
     root.className = "aics-form-success";
     root.hidden = true;
     root.innerHTML =
-      '<div class="aics-form-success-backdrop" data-aics-form-success-close tabindex="-1" aria-hidden="true"></div>' +
-      '<div class="aics-form-success-panel" role="dialog" aria-modal="true" aria-labelledby="aics-form-success-title">' +
-      '<button type="button" class="aics-form-success-close" data-aics-form-success-close aria-label="Close">×</button>' +
-      '<p class="eyebrow">Confirmation</p>' +
+      '<div class="aics-form-success-backdrop" data-aics-form-success-close aria-hidden="true"></div>' +
+      '<div class="aics-form-success-panel" role="dialog" aria-modal="true" aria-labelledby="aics-form-success-title" aria-describedby="aics-form-success-body">' +
+      '<button type="button" class="aics-form-success-close" data-aics-form-success-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<i class="aics-form-success-orb" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 25l8 8 15-18"/></svg></i>' +
       '<h2 id="aics-form-success-title"></h2>' +
-      '<p class="aics-form-success-body"></p>' +
-      '<p class="aics-form-success-ref" hidden></p>' +
-      '<button type="button" class="button button-primary" data-aics-form-success-close>Continue</button>' +
+      '<p class="aics-form-success-body" id="aics-form-success-body"></p>' +
+      '<div class="aics-form-success-go"><button type="button" class="aics-form-success-done" data-aics-form-success-close>Done</button></div>' +
       "</div>";
     document.body.appendChild(root);
     root.querySelectorAll("[data-aics-form-success-close]").forEach((el) => {
       el.addEventListener("click", () => hideFormSuccess());
     });
     document.addEventListener("keydown", (ev) => {
-      if (ev.key === "Escape" && !root.hidden) hideFormSuccess();
+      if (root.hidden) return;
+      if (ev.key === "Escape") hideFormSuccess();
+      if (ev.key !== "Tab") return;
+      // Keep the keyboard inside the popup while it is open.
+      const stops = [...root.querySelectorAll("button, a")], at = stops.indexOf(document.activeElement);
+      ev.preventDefault();
+      stops[(at + (ev.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
     });
     return root;
   }
@@ -38,19 +42,11 @@
     const root = ensureModal();
     const title = root.querySelector("#aics-form-success-title");
     const body = root.querySelector(".aics-form-success-body");
-    const ref = root.querySelector(".aics-form-success-ref");
     title.textContent = opts.title || DEFAULT_TITLE;
     body.textContent = opts.body || DEFAULT_BODY;
-    if (opts.ref) {
-      ref.hidden = false;
-      ref.textContent = "Reference: " + opts.ref;
-    } else {
-      ref.hidden = true;
-      ref.textContent = "";
-    }
     root.hidden = false;
     document.body.classList.add("aics-form-success-open");
-    const closeBtn = root.querySelector(".button[data-aics-form-success-close]");
+    const closeBtn = root.querySelector(".aics-form-success-done");
     if (closeBtn) closeBtn.focus();
   }
 
@@ -169,7 +165,7 @@
       form.reset();
       if (success) {
         success.textContent =
-          "Thanks—your request is recorded" + (result.contact_id ? " (ref " + result.contact_id + ")" : "") + ". We’ll reply within one business day.";
+          "Thank you. We have your request" + (result.contact_id ? " (ref " + result.contact_id + ")" : "") + ". We’ll reply within one business day.";
         success.hidden = false;
       }
       if (note && note.hasAttribute("data-quick-status")) {
@@ -178,19 +174,19 @@
       }
       showFormSuccess({
         title: "Your message has been received",
-        body: "Thank you. We have recorded your enquiry and will reply within one business day (IST).",
+        body: "Thank you. We have your message and will reply within one business day.",
         ref: result.contact_id || "",
       });
       track("form_submit_success", { form: formKind, section: "forms" });
       track("generate_lead", { form: formKind, section: "forms" });
     } catch (_) {
       if (error) {
-        error.textContent = "The request could not be confirmed. Please retry or email contact@aicloudstrategist.com.";
+        error.textContent = "We could not send it. Please try again or email contact@aicloudstrategist.com.";
         error.hidden = false;
       }
       if (note && note.hasAttribute("data-quick-status")) {
         note.hidden = false;
-        note.textContent = "Could not send — please use Cal.com or email contact@aicloudstrategist.com.";
+        note.textContent = "We could not send it. Please email contact@aicloudstrategist.com.";
       }
       track("form_submit_error", { form: formKind, section: "forms" });
     } finally {

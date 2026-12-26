@@ -21,7 +21,7 @@ function hasTrustedBrowserProvenance(request: Request) {
   if (!origin) return false;
   try {
     const host = new URL(origin).hostname.toLowerCase();
-    const trustedHost = host === "aicloudstrategist.com" || host === "www.aicloudstrategist.com" || host.endsWith(".aicloudstrategist-site.pages.dev");
+    const trustedHost = host === "aicloudstrategist.com" || host === "www.aicloudstrategist.com" || host.endsWith(".aicloudstrategist-site.pages.dev") || host === "localhost" || host === "127.0.0.1";
     return trustedHost && (!fetchSite || fetchSite === "same-origin" || fetchSite === "same-site");
   } catch {
     return false;
@@ -111,8 +111,8 @@ export const onRequestPost: PagesFunction<WebinarEnv> = async (context) => {
   try {
     await context.env.LEAD_LOG.put(id, JSON.stringify(record), { metadata: { submitted_at: submittedAt, business_name: registration.business_name } });
   } catch (error) {
-    const details = error instanceof Error ? error.message : "Registration storage failed.";
-    return new Response(JSON.stringify({ ok: false, error: "Registration storage is temporarily unavailable.", details: details.slice(0, 300) }), { status: 503, headers: jsonHeaders });
+    console.error("registration storage failed", error);
+    return new Response(JSON.stringify({ ok: false, error: "Registration storage is temporarily unavailable." }), { status: 503, headers: jsonHeaders });
   }
 
   return new Response(JSON.stringify({ ok: true, registration_id: id, confirmation_sent: false, notification_mode: "manual-review" }), { status: 200, headers: jsonHeaders });

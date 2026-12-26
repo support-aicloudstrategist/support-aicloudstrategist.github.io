@@ -113,7 +113,9 @@ function trusted(request: Request) {
     return (
       (host === "aicloudstrategist.com" ||
         host === "www.aicloudstrategist.com" ||
-        host.endsWith(".aicloudstrategist-site.pages.dev")) &&
+        host.endsWith(".aicloudstrategist-site.pages.dev") ||
+        host === "localhost" ||
+        host === "127.0.0.1") &&
       (!fetchSite || fetchSite === "same-origin" || fetchSite === "same-site")
     );
   } catch {

@@ -45,7 +45,7 @@ function respondContact(
   const contactId = clean(body.contact_id);
   const error = clean(body.error) || "Submission could not be completed.";
   if (ok) {
-    const loc = contactId ? `/thank-you.html?ref=${encodeURIComponent(contactId)}` : "/thank-you.html";
+    const loc = "/contact#contactSuccess"; // The page shows the line "We have your message."
     return new Response(null, {
       status: 303,
       headers: {
@@ -104,7 +104,7 @@ function hasTrustedBrowserProvenance(request: Request) {
   if (!origin && referer) {
     try {
       const host = new URL(referer).hostname.toLowerCase();
-      return host === "aicloudstrategist.com" || host === "www.aicloudstrategist.com" || host.endsWith(".aicloudstrategist-site.pages.dev");
+      return host === "aicloudstrategist.com" || host === "www.aicloudstrategist.com" || host.endsWith(".aicloudstrategist-site.pages.dev") || host === "localhost" || host === "127.0.0.1";
     } catch {
       return false;
     }
@@ -112,7 +112,7 @@ function hasTrustedBrowserProvenance(request: Request) {
   if (!origin) return false;
   try {
     const host = new URL(origin).hostname.toLowerCase();
-    const trustedHost = host === "aicloudstrategist.com" || host === "www.aicloudstrategist.com" || host.endsWith(".aicloudstrategist-site.pages.dev");
+    const trustedHost = host === "aicloudstrategist.com" || host === "www.aicloudstrategist.com" || host.endsWith(".aicloudstrategist-site.pages.dev") || host === "localhost" || host === "127.0.0.1";
     return trustedHost && (!fetchSite || fetchSite === "same-origin" || fetchSite === "same-site");
   } catch {
     return false;
@@ -206,14 +206,14 @@ const looksLikeEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valu
 export const onRequestPost: PagesFunction<ContactEnv> = async (context) => {
   const req = context.request;
   if (!hasTrustedBrowserProvenance(req)) {
-    return respondContact(req, { ok: false, error: "Untrusted submission source." }, 403);
+    return respondContact(req, { ok: false, error: "Please send this form from our website." }, 403);
   }
 
   let payload: Record<string, unknown>;
   try {
     payload = await parsePayload(req);
   } catch {
-    return respondContact(req, { ok: false, error: "Invalid submission payload." }, 400);
+    return respondContact(req, { ok: false, error: "Something in the form did not come through. Please try again." }, 400);
   }
 
   const name = clean(payload.name || payload.full_name);
@@ -243,13 +243,13 @@ export const onRequestPost: PagesFunction<ContactEnv> = async (context) => {
   }
 
   if (privacyConsent !== "yes") {
-    return respondContact(req, { ok: false, error: "Privacy consent is required for the fit review." }, 422);
+    return respondContact(req, { ok: false, error: "Please tick the consent box so we can reply to you." }, 422);
   }
 
   try {
     await enforceRateLimit(context.env, req);
   } catch {
-    return respondContact(req, { ok: false, error: "Too many requests. Please wait and retry." }, 429);
+    return respondContact(req, { ok: false, error: "Too many tries. Please wait a little and try again." }, 429);
   }
 
   const oversized = [
@@ -271,7 +271,7 @@ export const onRequestPost: PagesFunction<ContactEnv> = async (context) => {
     .map(([field]) => field);
 
   if (missing.length) {
-    return respondContact(req, { ok: false, error: `Missing required field(s): ${missing.join(", ")}` }, 422);
+    return respondContact(req, { ok: false, error: `Please fill in: ${missing.join(", ")}` }, 422);
   }
 
   const submittedAt = new Date().toISOString();
@@ -282,7 +282,7 @@ export const onRequestPost: PagesFunction<ContactEnv> = async (context) => {
 
   const primaryLog = context.env.CONTACT_LOG || context.env.LEAD_LOG;
   if (!primaryLog) {
-    return respondContact(req, { ok: false, error: "Lead storage is temporarily unavailable. Please use WhatsApp or email." }, 503);
+    return respondContact(req, { ok: false, error: "We could not save your message. Please use WhatsApp or email." }, 503);
   }
   // Keep both bindings in sync when present so analytics Leads and email share the same records.
   const leadStores = [context.env.CONTACT_LOG, context.env.LEAD_LOG].filter(
@@ -344,10 +344,10 @@ export const onRequestPost: PagesFunction<ContactEnv> = async (context) => {
       }),
     );
   } catch (error) {
-    const messageText = error instanceof Error ? error.message : "Lead storage failed.";
+    console.error("contact storage failed", error);
     return respondContact(
       req,
-      { ok: false, error: "Lead storage failed. Please retry or use WhatsApp.", details: messageText.slice(0, 300) },
+      { ok: false, error: "We could not save your message. Please try again or use WhatsApp." },
       502,
     );
   }

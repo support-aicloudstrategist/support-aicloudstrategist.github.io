@@ -1,0 +1,39 @@
+/* The popup after a form is sent: a light arrives and becomes a tick. */
+#contactSuccess:target { display: block !important; }
+.aics-form-success[hidden] { display: none !important; }
+.aics-form-success-open { overflow: hidden; }
+.aics-form-success { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; padding: 20px; overflow-y: auto; }
+.aics-form-success-backdrop { position: fixed; inset: 0; background: rgba(1, 6, 11, .84); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+html body .aics-form-success-panel { position: relative; overflow: hidden; width: min(520px, 100%); margin: 0; padding: 26px 40px 38px; border: 1px solid rgba(130, 220, 255, .3); border-radius: 32px; background: radial-gradient(90% 60% at 50% 26%, rgba(24, 112, 160, .5), transparent 72%), #030d16; box-shadow: 0 0 90px rgba(60, 180, 240, .28), 0 40px 90px rgba(0, 0, 0, .6); color: #fff; text-align: center; }
+html body .aics-form-success-close { position: absolute; z-index: 2; top: 16px; right: 16px; display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .09); color: #fff; cursor: pointer; }
+.aics-form-success-close:hover { background: rgba(255, 255, 255, .2); }
+.aics-form-success-close svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.aics-form-success-orb { position: relative; display: grid; place-items: center; width: 256px; height: 256px; margin: 0 auto; }
+.aics-form-success-orb::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: url(/assets/hero/55.jpg) 19.7% 17.9% / 227.6% 128% no-repeat; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent); mask-image: radial-gradient(closest-side, #000 80%, transparent); }
+.aics-form-success-orb svg { position: relative; box-sizing: border-box; width: 74px; padding: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 46px 14px rgba(120, 215, 255, .7); fill: none; stroke: #04211f; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
+.aics-form-success-orb path { stroke-dasharray: 40; }
+html body .aics-form-success-panel h2 { margin: 8px 0 10px; color: #fff; font-size: 37px; font-weight: 750; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+html body .aics-form-success-panel .aics-form-success-body { margin: 0; color: #d3e3ec; font-size: 18px; line-height: 1.5; }
+.aics-form-success-go { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+html body .aics-form-success-go > * { display: inline-flex; align-items: center; justify-content: center; flex: 0 1 auto; width: auto; min-height: 52px; margin: 0; padding: 0 44px; border: 1.5px solid rgba(180, 220, 240, .45); border-radius: 999px; background: none; color: #fff; font: inherit; font-size: 17px; font-weight: 700; text-decoration: none; cursor: pointer; }
+html body .aics-form-success-go .aics-form-success-done { border-color: #4deed5; background: #4deed5; color: #04211f; }
+.aics-form-success-panel :is(button, a):focus { outline: none; }
+.aics-form-success-panel :is(button, a):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fsIn { from { opacity: 0; } }
+  @keyframes fsPanel { from { opacity: 0; transform: translateY(26px) scale(.94); } }
+  @keyframes fsRing { from { opacity: 0; transform: scale(.15); } }
+  @keyframes fsTick { from { stroke-dashoffset: 40; } }
+  .aics-form-success-backdrop { animation: fsIn .3s; }
+  .aics-form-success-panel { animation: fsPanel .45s cubic-bezier(.2, .9, .3, 1); }
+  .aics-form-success-orb::before { animation: fsRing 1s .15s cubic-bezier(.2, .9, .25, 1.1) backwards; }
+  .aics-form-success-orb svg { animation: fsRing .5s .3s cubic-bezier(.2, .9, .25, 1.25) backwards; }
+  .aics-form-success-orb path { animation: fsTick .45s .75s ease-out backwards; }
+}
+@media (max-width: 560px) {
+  html body .aics-form-success-panel { padding: 22px 22px 26px; border-radius: 26px; }
+  .aics-form-success-orb { width: 210px; height: 210px; }
+  html body .aics-form-success-panel h2 { font-size: 32px; }
+  .aics-form-success-go { display: grid; }
+  html body .aics-form-success-go > * { width: 100%; }
+}

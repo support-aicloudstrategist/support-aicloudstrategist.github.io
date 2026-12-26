@@ -1,0 +1,16 @@
+{
+  "payload": {
+    "host": "aicloudstrategist.com",
+    "key": "aics-185191caa6dc478f9a51c18e905d5d1d",
+    "keyLocation": "https://aicloudstrategist.com/aics-185191caa6dc478f9a51c18e905d5d1d.txt",
+    "urlList": [
+      "https://aicloudstrategist.com/sitemap.xml",
+      "https://aicloudstrategist.com/resources/",
+      "https://aicloudstrategist.com/llms.txt"
+    ]
+  },
+  "submitted_at": "2026-08-23T09:16:05Z",
+  "indexnow_status": 200,
+  "indexnow_result": "Accepted",
+  "note": "Submitted after sitemap expansion to expose indexable public pages."
+}

@@ -1,0 +1,121 @@
+html body.reform-site > .bot, html body > .bot { position: fixed; right: 22px; bottom: 14px; z-index: 900; }
+.bot { --in: -24px; font-size: 16px; }
+.bot button { font: inherit; cursor: pointer; }
+.bot-body { display: block; width: 150px; padding: 0; border: 0; background: none; visibility: hidden; -webkit-tap-highlight-color: transparent; }
+.bot-body svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .35)); }
+.bot-body:focus-visible, .bot-hi:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 24px; }
+.bot.is-here .bot-body, .bot.is-walking .bot-body { visibility: visible; }
+.bot.is-visiting { transform: translateX(var(--in)); }
+.bot-leg, .bot-arm, .bot-head, .bot-all, .bot-eye { transform-box: view-box; }
+.bot-leg-l { transform-origin: 52px 126px; } .bot-leg-r { transform-origin: 78px 126px; }
+.bot-arm-l { transform-origin: 32px 98px; transform: rotate(10deg); } .bot-arm-r { transform-origin: 98px 98px; transform: rotate(-10deg); }
+.bot-head { transform-origin: 65px 88px; } .bot-all { transform-origin: 65px 150px; }
+.bot-eye { transform-origin: 48px 48px; }
+.bot-eyes { transition: transform .18s ease-out; }
+.bot-hi { position: absolute; right: 136px; bottom: 112px; padding: 13px 18px; border: 0; border-radius: 22px 22px 5px 22px; background: #fff; color: #06202e; font-weight: 700; font-size: 17px; white-space: nowrap; box-shadow: 0 14px 40px rgba(0, 0, 0, .35); opacity: 0; visibility: hidden; transform: scale(.6); transform-origin: 100% 100%; transition: opacity .2s, transform .35s cubic-bezier(.2, 1.5, .4, 1), visibility .2s; }
+.bot.is-greeting .bot-hi { opacity: 1; visibility: visible; transform: none; }
+.bot-panel { position: absolute; right: 0; bottom: 192px; display: flex; flex-direction: column; width: 372px; height: min(520px, calc(100vh - 326px)); min-height: 300px; overflow: hidden; border-radius: 26px; background: #fff; color: #0c2234; box-shadow: 0 30px 90px rgba(0, 0, 0, .5); }
+.bot-panel[hidden] { display: none; }
+.bot-panel header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 14px 16px 20px; background: #4deed5; color: #04211f; }
+.bot-panel header b { display: block; font-size: 21px; line-height: 1.2; } .bot-panel header span { font-size: 14px; }
+.bot-close { flex: none; width: 44px; height: 44px; padding: 11px; border: 0; border-radius: 50%; background: rgba(4, 33, 31, .1); color: inherit; }
+.bot-panel svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.bot-log { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 16px 8px; overscroll-behavior: contain; }
+body .bot .bot-log p { width: fit-content; max-width: 86% !important; margin: 0 0 10px; padding: 11px 15px; border-radius: 19px 19px 19px 5px; background: #e8f3f6; color: #0c2234 !important; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+body .bot .bot-log p.bot-you { margin-left: auto; border-radius: 19px 19px 5px 19px; background: #0b2f45; color: #fff !important; }
+.bot-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 16px; }
+.bot-row a, .bot-row button { display: inline-flex; align-items: center; min-height: 42px; padding: 8px 15px; border: 1.5px solid #0b7a70; border-radius: 99px; background: #fff; color: #075e56 !important; font-size: 15px; font-weight: 650; text-decoration: none; }
+.bot-row a { background: #0b7a70; color: #fff !important; }
+.bot-row button:hover:not(:disabled) { background: #dcfaf5; } .bot-row button:disabled { opacity: .5; cursor: default; }
+.bot-panel .bot-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #dbe8ed; }
+.bot-panel input { flex: 1; min-width: 0; height: 48px; margin: 0; padding: 0 16px; border: 1.5px solid #9db4c0; border-radius: 99px; background: #fff; color: #0c2234; font-size: 16px; }
+.bot-panel input::placeholder { color: #566e7d; } .bot-panel input:focus { outline: 3px solid #4deed5; border-color: #0b7a70; }
+.bot-panel .bot-form button { flex: none; width: 48px; height: 48px; padding: 13px; border: 0; border-radius: 50%; background: #0b7a70; color: #fff; }
+.is-typing i { display: inline-block; width: 8px; height: 8px; margin: 0 2px; border-radius: 50%; background: #0b7a70; }
+@media (max-width: 639px) {
+  html body.reform-site > .bot, html body > .bot { right: 8px; bottom: 6px; --in: -8px; } .bot-body { width: 98px; }
+  .bot-hi { right: 100px; bottom: 34px; font-size: 16px; }
+  .bot.is-aside { display: none; }
+  .bot-panel { position: fixed; inset: auto 10px 132px; width: auto; height: min(500px, calc(100dvh - 230px)); }
+}
+@media (max-height: 560px) { .bot-panel { position: fixed; bottom: 10px; right: 180px; height: calc(100vh - 20px); min-height: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .bot.is-walking { animation: bot-in 3s linear both; } .bot.is-returning { animation: bot-back 1.6s linear both; }
+  .bot:is(.is-walking, .is-returning) .bot-all { animation: bot-bob .325s ease-in-out infinite alternate; }
+  .bot:is(.is-walking, .is-returning) .bot-leg-l { animation: bot-step .325s ease-in-out infinite alternate; }
+  .bot:is(.is-walking, .is-returning) .bot-leg-r { animation: bot-step .325s ease-in-out -.325s infinite alternate; }
+  .bot:is(.is-walking, .is-returning) .bot-arm-l { animation: bot-swing .325s ease-in-out -.325s infinite alternate; }
+  .bot:is(.is-walking, .is-returning) .bot-arm-r { animation: bot-swing .325s ease-in-out infinite alternate; }
+  .bot.is-here:not(.is-returning) .bot-all { animation: bot-breathe 2.8s ease-in-out infinite; }
+  .bot.is-waving .bot-arm-l { animation: bot-wave .42s ease-in-out infinite alternate; }
+  .bot.is-waving .bot-head { animation: bot-tilt .84s ease-in-out infinite alternate; }
+  .bot.is-talking .bot-eyes { animation: bot-talk .2s ease-in-out infinite alternate; }
+  .bot-eye { animation: bot-blink 4.6s infinite; }
+  .bot-panel { animation: bot-open .3s cubic-bezier(.2, 1.2, .4, 1); transform-origin: 85% 100%; }
+  .is-typing i { animation: bot-dot .5s ease-in-out infinite alternate; } .is-typing i:nth-child(2) { animation-delay: .15s; } .is-typing i:nth-child(3) { animation-delay: .3s; }
+}
+@keyframes bot-in { from { transform: translateX(180px); } to { transform: translateX(var(--in)); } }
+@keyframes bot-back { from { transform: translateX(var(--in)); } to { transform: none; } }
+@keyframes bot-bob { from { transform: rotate(-3.5deg); } 50% { transform: translateY(-5px); } to { transform: rotate(3.5deg); } }
+@keyframes bot-step { from { transform: rotate(26deg); } to { transform: rotate(-22deg) translateY(-3px); } }
+@keyframes bot-swing { from { transform: rotate(28deg); } to { transform: rotate(-24deg); } }
+@keyframes bot-breathe { 50% { transform: translateY(-3px) scale(1.012, .99); } }
+@keyframes bot-wave { from { transform: translate(-13px, -5px) rotate(122deg); } to { transform: translate(-13px, -5px) rotate(166deg); } }
+@keyframes bot-tilt { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes bot-talk { from { transform: none; } to { transform: translateY(-3px); } }
+@keyframes bot-blink { 0%, 93%, 100% { transform: none; } 96% { transform: scaleY(.08); } }
+@keyframes bot-open { from { opacity: 0; transform: scale(.7); } }
+@keyframes bot-dot { from { transform: translateY(2px); opacity: .4; } to { transform: translateY(-3px); } }
+@media print { .bot { display: none; } }
+/* Older site rules stretch every button on phones; keep the robot's own sizes. */
+html body .bot .bot-body { width: 150px !important; min-height: 0 !important; }
+html body .bot .bot-hi { width: auto !important; min-height: 0 !important; }
+html body .bot .bot-close { width: 44px !important; min-height: 0 !important; }
+html body .bot .bot-form button { width: 48px !important; min-height: 0 !important; }
+html body .bot .bot-row :is(a, button) { width: auto !important; min-height: 42px !important; }
+@media (max-width: 639px) { html body .bot .bot-body { width: 98px !important; } }
+html body .bot .bot-hi { white-space: nowrap !important; max-width: none !important; }
+@media (max-width: 639px) { html body .bot .bot-panel { left: 10px !important; right: 10px !important; width: calc(100vw - 20px) !important; max-width: none !important; margin: 0 !important; } }
+/* The greeting sits above the robot's head, clear of the page's buttons. */
+@media (min-width: 640px) { html body .bot .bot-hi { right: 6px; bottom: 182px; } }
+/* A friendlier face: big round eyes, a smile and a larger head on a smaller body. */
+.bot-head { scale: 1.12; }
+.bot-cheeks { opacity: .6; }
+.bot-happy, .bot.is-waving .bot-open, .bot-body:hover .bot-open { opacity: 0; }
+.bot.is-waving .bot-happy, .bot-body:hover .bot-happy { opacity: 1; }
+.bot-smile { transform-box: view-box; transform-origin: 48px 61px; }
+@media (prefers-reduced-motion: no-preference) {
+  .bot-smile { transition: transform .25s; }
+  .bot:is(.do-wink, .do-peek, .do-hop, .is-waving) .bot-smile { transform: scale(1.3) rotate(-9deg); }
+  .bot.do-look .bot-open { animation: bot-look 2.6s ease-in-out both; }
+  .bot.do-look .bot-head { animation: bot-look-head 2.6s ease-in-out both; }
+  .bot.do-wink .bot-eye:last-child { animation: bot-wink 1.5s ease-in-out both; }
+  .bot.do-wink .bot-head { animation: bot-cheeky 1.5s ease-in-out both; }
+  .bot.do-stroll { animation: bot-stroll 4.2s linear both; }
+  .bot.is-here.do-stroll .bot-all { animation: bot-bob .325s ease-in-out infinite alternate; }
+  .bot.do-stroll .bot-leg-l { animation: bot-step .325s ease-in-out infinite alternate; }
+  .bot.do-stroll .bot-leg-r { animation: bot-step .325s ease-in-out -.325s infinite alternate; }
+  .bot.do-stroll .bot-arm-l { animation: bot-swing .325s ease-in-out -.325s infinite alternate; }
+  .bot.do-stroll .bot-arm-r { animation: bot-swing .325s ease-in-out infinite alternate; }
+  .bot.do-peek { animation: bot-peek 4.2s cubic-bezier(.4, 0, .2, 1) both; }
+  .bot.is-here.do-hop .bot-all { animation: bot-hop .65s ease-in-out 2; }
+}
+@keyframes bot-look { 0%, 100% { transform: none; } 18%, 42% { transform: translate(-6px, -1px); } 58%, 84% { transform: translate(6px, 1px); } }
+@keyframes bot-look-head { 0%, 100% { transform: none; } 18%, 42% { transform: rotate(-5deg); } 58%, 84% { transform: rotate(5deg); } }
+@keyframes bot-wink { 0%, 20%, 75%, 100% { transform: none; } 32%, 62% { transform: scaleY(.1); } }
+@keyframes bot-cheeky { 0%, 100% { transform: none; } 30%, 65% { transform: rotate(8deg); } }
+@keyframes bot-stroll { 0%, 100% { transform: none; } 45%, 55% { transform: translateX(-64px); } }
+@keyframes bot-peek { 0%, 100% { transform: none; } 22%, 38% { transform: translateX(170px); } 52%, 74% { transform: translateX(92px) rotate(-14deg); } }
+@keyframes bot-hop { 0%, 100% { transform: scale(1.05, .94); } 45% { transform: translateY(-20px) scale(.97, 1.04); } }
+/* Smaller in the corner, so the page stays in front. */
+html body .bot .bot-body { width: 108px !important; }
+@media (max-width: 639px) { html body .bot .bot-body { width: 78px !important; } }
+@media (min-width: 640px) { html body .bot .bot-hi { bottom: 138px; } html body .bot .bot-panel { bottom: 146px; height: min(520px, calc(100vh - 280px)); } }
+@media (max-width: 639px) { html body .bot .bot-hi { right: 82px; } }
+/* Always there, so it is clear the robot opens the chat. */
+html body .bot .bot-body { overflow: visible; }
+.bot-chip { position: absolute; left: 50%; bottom: -6px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px 8px 12px; border-radius: 999px; background: #4deed5; box-shadow: 0 6px 18px rgba(0, 10, 18, .45); color: #04211f; font: 700 15px/1 Figtree, sans-serif; white-space: nowrap; transform: translateX(-50%); transition: background .2s; }
+.bot-chip svg { width: 16px; height: 16px; fill: currentColor; }
+.bot-body:hover .bot-chip { background: #a4fbec; }
+.bot.is-open .bot-chip, .bot:not(.is-here) .bot-chip { display: none; }
+@media (max-width: 639px) { .bot-chip { padding: 7px 12px 7px 10px; font-size: 14px; } }

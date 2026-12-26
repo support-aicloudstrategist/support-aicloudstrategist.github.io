@@ -1,48 +1,71 @@
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
-  Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' mailto:; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googletagmanager.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://cdn.jsdelivr.net; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' mailto:; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; upgrade-insecure-requests
 
-/css/*
-  Cache-Control: public, max-age=31536000, immutable
+/blog/*
+  X-Robots-Tag: noindex, nofollow
 
-/js/*
-  Cache-Control: public, max-age=31536000, immutable
+/papers/*
+  X-Robots-Tag: noindex, nofollow
 
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
+/papers/state-of-cloud-cost-india-2026.pdf
+  X-Robots-Tag: noindex, nofollow
 
-# More specific than /assets/* — must win so brand marks are not immutable forever.
-/assets/brand/*
-  Cache-Control: public, max-age=0, must-revalidate
+/audit.html
+  X-Robots-Tag: noindex, nofollow
+
+/audit
+  X-Robots-Tag: noindex, nofollow
+
+/book.html
+  X-Robots-Tag: noindex, nofollow
+
+/book
+  X-Robots-Tag: noindex, nofollow
+
+/case-studies/simulated-*
+  X-Robots-Tag: noindex, follow
+
+/webinars/dpdp-for-clinics-2026/*
+  X-Robots-Tag: noindex, follow
+
 
 /404.html
-  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+
+/*.md
+  X-Robots-Tag: noindex, nofollow
+
+/*.csv
+  X-Robots-Tag: noindex, nofollow
+
+/*.json
+  X-Robots-Tag: noindex, nofollow
+
+# Pictures and films: keep for a week. The logo is checked every time.
+/assets/*
+  Cache-Control: public, max-age=604800
+
+/assets/brand/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Sample websites open inside the Get Online page.
+/assets/samples/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' mailto:; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; upgrade-insecure-requests
+  X-Robots-Tag: noindex, nofollow
 
 /api/*
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow, noarchive
-
-/sitemap.xml
-  Cache-Control: public, max-age=0, must-revalidate
-  Content-Type: application/xml; charset=utf-8
-
-/*.md
-  X-Robots-Tag: noindex, nofollow, noarchive
-
-/*.csv
-  X-Robots-Tag: noindex, nofollow, noarchive
-
-/*.json
-  X-Robots-Tag: noindex, nofollow, noarchive
-
-/favicon.svg
-  Cache-Control: public, max-age=0, must-revalidate
-
-/favicon.ico
-  Cache-Control: public, max-age=0, must-revalidate

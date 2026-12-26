@@ -33,7 +33,6 @@ CURATED_PATHS = [
     "/ai-creative-studio/",
     "/resources/global-ai-generated-marketing-creative-approval-checklist/",
 
-
     "/growth-control-os/",
     "/trust-compliance/",
     "/industries/clinics/",
@@ -78,8 +77,6 @@ CURATED_PATHS = [
     "/resources/saudi-private-clinic-whatsapp-appointment-follow-up-checklist/",
     "/resources/gcc-clinic-whatsapp-ai-receptionist-vs-booking-crm-comparison/",
     "/resources/singapore-private-clinic-pdpa-patient-follow-up-evidence-checklist/",
-    "/resources/europe-healthtech-ai-trust-finops-readiness-map/",
-    "/resources/europe-healthtech-ai-trust-finops-consideration-map/",
     "/resources/singapore-private-clinic-missed-call-whatsapp-owner-evidence-checklist/",
     "/resources/singapore-clinic-missed-call-whatsapp-diagnostic-package/",
     "/resources/singapore-private-clinic-patient-growthos-vs-clinic-software-ai-receptionist-comparison/",
@@ -215,26 +212,13 @@ CURATED_PATHS = [
 # public resource linked from the hub and llms.txt, but it is outside the current
 # 50-URL sitemap queue while buyer-intent industry/resource routes are promoted.
 
-# The focused visibility release uses one reviewed route inventory as the
-# canonical source for both indexability and sitemap inclusion.
-INDEXABLE_ROUTES = ROOT / "seo" / "indexable-routes.txt"
-if INDEXABLE_ROUTES.is_file():
-    CURATED_PATHS = [
-        line.strip() for line in INDEXABLE_ROUTES.read_text(encoding="utf-8").splitlines()
-        if line.strip() and not line.lstrip().startswith("#")
-    ]
-
 
 def local_page(path: str) -> Path:
     if path == "/":
         return ROOT / "index.html"
     if path.endswith("/"):
         return ROOT / path.lstrip("/") / "index.html"
-    # Some public policy routes intentionally use extensionless files (for
-    # example /privacy and /terms). Prefer the exact route file before falling
-    # back to the conventional .html representation.
-    exact = ROOT / path.lstrip("/")
-    return exact if exact.is_file() else ROOT / f"{path.lstrip('/')}.html"
+    return ROOT / f"{path.lstrip('/')}.html"
 
 
 def clean_route(path: str) -> str:
@@ -301,7 +285,7 @@ def validate_path(path: str) -> None:
 def priority_for(path: str) -> str:
     if path == "/":
         return "1.0"
-    if path in {"/request-fit-review/", "/pricing/", "/cloud-ai-cost-governance-diagnostic/", "/free-business-review/", "/contact"}:
+    if path in {"/free-business-review/", "/contact", "/pricing"}:
         return "0.9"
     if path.startswith("/services/") or path in {"/healthcare-growthos/", "/growth-control-os/"}:
         return "0.8"
@@ -354,11 +338,13 @@ def canonical_path_for(page: Path) -> str | None:
 
 
 def discover_paths() -> list[str]:
-    """Return only the reviewed routes in the visibility policy.
+    """Return all indexable public HTML pages.
 
-    The repository intentionally contains a much larger legacy archive. Those
-    files are not acquisition pages and must not be rediscovered into the
-    sitemap by content-publication jobs.
+    The monitor treats sitemap coverage as a technical-health gate. Keep the
+    manually curated high-intent URLs at the top, then append every remaining
+    canonical, indexable HTML page so crawlers see only routes with an HTML
+    canonical contract. Machine-readable CSV/JSON assets stay discoverable from
+    llms.txt and page links, but are not listed as sitemap URLs.
     """
     paths = []
     seen: set[str] = set()
@@ -366,8 +352,6 @@ def discover_paths() -> list[str]:
 
     def add(path: str) -> None:
         key = path.rstrip("/") or "/"
-        # A redirect from the slashless variant to the canonical trailing-slash
-        # URL must not suppress the canonical URL itself.
         if path in blocked:
             return
         if key not in seen:
@@ -377,6 +361,11 @@ def discover_paths() -> list[str]:
     for path in CURATED_PATHS:
         validate_path(path)
         add(path)
+
+    for page in html_pages():
+        path = canonical_path_for(page)
+        if path and path.startswith("/"):
+            add(path)
 
     if len(paths) > MAX_SITEMAP_URLS:
         paths = paths[:MAX_SITEMAP_URLS]

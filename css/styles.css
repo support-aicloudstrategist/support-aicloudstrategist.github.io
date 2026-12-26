@@ -706,31 +706,31 @@ p {
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.34);
 }
 .manufacturing {
-  --bg: url("/assets/generated/aics-industries-mosaic.webp") 12% 42% / cover;
+  --bg: url("/assets/pages/aics-industries-mosaic.webp") 12% 42% / cover;
 }
 .construction {
-  --bg: url("/assets/generated/aics-vertical-ai-studio.webp") center/cover;
+  --bg: url("/assets/pages/aics-vertical-ai-studio.webp") center/cover;
 }
 .healthcare {
-  --bg: url("/assets/generated/aics-revenue-recovery.webp") 42% center/cover;
+  --bg: url("/assets/pages/aics-revenue-recovery.webp") 42% center/cover;
 }
 .legal {
-  --bg: url("/assets/generated/aics-ai-risk-defense.webp") center/cover;
+  --bg: url("/assets/pages/aics-ai-risk-defense.webp") center/cover;
 }
 .realestate {
-  --bg: url("/assets/generated/aics-agentic-growth-hero.webp") 64% center/cover;
+  --bg: url("/assets/pages/aics-agentic-growth-hero.webp") 64% center/cover;
 }
 .education {
-  --bg: url("/assets/generated/aics-executive-operating-layer.webp") center/cover;
+  --bg: url("/assets/pages/aics-executive-operating-layer.webp") center/cover;
 }
 .homeservices {
-  --bg: url("/assets/generated/aics-revenue-recovery.webp") 72% center/cover;
+  --bg: url("/assets/pages/aics-revenue-recovery.webp") 72% center/cover;
 }
 .logistics {
-  --bg: url("/assets/generated/aics-vertical-ai-studio.webp") 68% center/cover;
+  --bg: url("/assets/pages/aics-vertical-ai-studio.webp") 68% center/cover;
 }
 .saas {
-  --bg: url("/assets/generated/aics-agentic-growth-hero.webp") 36% center/cover;
+  --bg: url("/assets/pages/aics-agentic-growth-hero.webp") 36% center/cover;
 }
 .studio-section {
   position: relative;

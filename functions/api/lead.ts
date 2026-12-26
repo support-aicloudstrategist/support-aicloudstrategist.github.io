@@ -69,7 +69,7 @@ function hasTrustedBrowserProvenance(request: Request) {
   if (!origin) return false;
   try {
     const host = new URL(origin).hostname.toLowerCase();
-    const trustedHost = host === "aicloudstrategist.com" || host === "www.aicloudstrategist.com" || host.endsWith(".aicloudstrategist-site.pages.dev");
+    const trustedHost = host === "aicloudstrategist.com" || host === "www.aicloudstrategist.com" || host.endsWith(".aicloudstrategist-site.pages.dev") || host === "localhost" || host === "127.0.0.1";
     return trustedHost && (!fetchSite || fetchSite === "same-origin" || fetchSite === "same-site");
   } catch {
     return false;
@@ -291,8 +291,8 @@ export const onRequestPost: PagesFunction<LeadEnv> = async (context) => {
   try {
     await context.env.LEAD_LOG.put(leadId, JSON.stringify(initialRecord), { metadata: { submitted_at: submittedAt, business_name: businessName } });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Lead storage failed.";
-    return new Response(JSON.stringify({ ok: false, error: "Lead storage failed. Please retry or use WhatsApp.", details: message.slice(0, 300) }), {
+    console.error("lead storage failed", error);
+    return new Response(JSON.stringify({ ok: false, error: "Lead storage failed. Please retry or use WhatsApp." }), {
       status: 502,
       headers: jsonHeaders,
     });

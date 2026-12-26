@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noorvella jewellery | Sample website</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/assets/samples/kit.css">
+<style>
+@font-face { font-family: Fig; src: url(/assets/fonts/figtree/latin.woff2) format("woff2"); font-weight: 300 900; }
+* { box-sizing: border-box; margin: 0; }
+html { background: #08070a; color: #f1eef2; font: 400 18px/1.55 Fig, sans-serif; }
+body { overflow-x: clip; }
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+h1, h2 { font-weight: 300; letter-spacing: -.055em; line-height: .94; }
+header { position: fixed; z-index: 9; inset: 0 0 auto; display: flex; align-items: center; gap: 4px; padding: 16px 4vw; transition: background-color .3s; } header.on { background: #08070a; } header button { padding: 12px 18px; } header i { font-style: normal; }
+header b { font-size: 28px; font-weight: 400; letter-spacing: -.04em; }
+header button { margin: 0; } header button:not(.solid) { background: none; color: inherit; } header b { margin-right: auto; }
+header .solid, .buy { padding: 13px 24px; border-radius: 99px; background: #f1eef2; color: #0c0a10; font-weight: 550; transition: .25s; }
+.buy:hover, header .solid:hover { background: #ffd9a0; }
+.see { position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; background: radial-gradient(ellipse 75% 80% at 50% 62%, #2b2530, transparent 75%); }
+canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+canvas:active { cursor: grabbing; }
+.steps { position: relative; pointer-events: none; }
+.step { min-height: 112vh; display: grid; align-content: center; justify-items: start; gap: 28px; margin-left: 55%; padding: 10vh 5vw 10vh 0; }
+.step > * { pointer-events: auto; }
+.step.hero { min-height: 100vh; min-height: 100svh; margin: 0; padding: 0 4vw 9vh; align-content: end; }
+.hero h1 { font-size: clamp(60px, 9.6vw, 190px); }
+.hero h1 span { display: block; overflow: hidden; padding: 0 .06em .14em 0; margin-bottom: -.14em; }
+.hero h1 i { display: block; font-style: normal; animation: up 1.3s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--i) * 160ms + 150ms); }
+@keyframes up { from { transform: translateY(105%); } }
+.step h2 { font-size: clamp(46px, 6vw, 104px); }
+.step p { max-width: 25em; font-size: 20px; }
+.opts { display: flex; flex-wrap: wrap; gap: 12px; }
+.opts button { display: flex; align-items: center; gap: 12px; padding: 10px 22px 10px 10px; border-radius: 99px; background: rgb(52 46 60 / .8); transition: .25s; }
+.opts button:hover { background: #4b4356; }
+.opts button::before { content: ""; width: 36px; height: 36px; border-radius: 50%; background: var(--c); }
+.opts button[aria-pressed=true] { background: #f1eef2; color: #0c0a10; }
+.step input { width: min(100%, 420px); padding: 12px 0; border: 0; border-bottom: 2px solid #f1eef2; border-radius: 0; background: none; font-size: 36px; font-weight: 300; }
+.ok { min-height: 1.6em; }
+.film { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 6vw; min-height: 100vh; padding: 0 0 0 4vw; background: #060508; }
+.film h2 { font-size: clamp(52px, 7.6vw, 140px); }
+.film p { max-width: 24em; margin-top: 26px; font-size: 20px; }
+.film .pic { aspect-ratio: 1; max-height: 100vh; overflow: hidden; }
+.film video { display: block; width: 100%; aspect-ratio: 9 / 16; -webkit-mask: linear-gradient(90deg, transparent, #000 22%); mask: linear-gradient(90deg, transparent, #000 22%); margin-top: -40%; }
+.goods { position: relative; padding: 14vh 4vw 12vh; background: #f4f1ee; color: #1a151c; }
+.goods h2, .fit h2, .meet h2, .ask h2 { font-size: clamp(46px, 6.6vw, 116px); }
+.kinds { position: sticky; z-index: 3; top: 66px; display: flex; gap: 8px; margin: 34px -4vw 30px; padding: 12px 4vw; background: #f4f1ee; overflow-x: auto; scrollbar-width: none; } .kinds button { flex: none; padding: 11px 20px; border-radius: 99px; background: #e4dedb; font-weight: 550; } .kinds button[aria-pressed=true] { background: #1a151c; color: #fff; }
+.wall { columns: 3; column-gap: 22px; } .wall li { break-inside: avoid; margin-bottom: 34px; } .wall li > button { display: block; width: 100%; text-align: left; } .wall .pic { border-radius: 6px; background: #ddd5d1; aspect-ratio: 4 / 5; } .wall li:nth-child(3n+2) .pic { aspect-ratio: 1; } .wall img { transition: transform 1s var(--out); } .wall b { display: block; margin-top: 13px; font-size: 23px; font-weight: 450; letter-spacing: -.03em; } .wall small { font-size: 16px; color: #655c66; }
+.hands { position: relative; background: #08070a; } .hands .row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 6vw; align-items: center; padding: 10vh 4vw 10vh 0; } .hands .row + .row { grid-template-columns: 1fr 1.35fr; padding: 0 0 14vh 4vw; } .hands .pic { height: 74vh; } .hands h2 { font-size: clamp(44px, 5.4vw, 92px); } .hands p { max-width: 25em; margin-top: 22px; font-size: 20px; }
+.fit { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; padding: 14vh 4vw; background: #f4f1ee; color: #1a151c; } .fit p { margin: 20px 0; max-width: 27em; } .fit input { width: 100%; accent-color: #1a151c; } .fit label { font-weight: 600; } .tape { display: grid; place-items: center; } .tape div { display: grid; place-content: center; width: calc(var(--d) * 17px); height: calc(var(--d) * 17px); border: 20px solid #c8963e; border-color: #e3b862 #b47e2b #9c6a20 #d9a94e; border-radius: 50%; text-align: center; transition: width .25s var(--out), height .25s var(--out); } .tape b { font-size: 74px; font-weight: 300; letter-spacing: -.06em; line-height: 1; }
+.meet { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: #17121b; } .meet > .pic { min-height: 90vh; } .meet > div { align-self: center; padding: 9vh 5vw; } .meet h3 { margin: 26px 0 10px; font-size: 18px; font-weight: 600; } .chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips button { padding: 11px 17px; border-radius: 99px; background: #342c3b; } .chips button[aria-pressed=true] { background: #f1eef2; color: #0c0a10; } .meet .buy { margin-top: 28px; } .kept { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .kept img { width: 66px; height: 78px; object-fit: cover; border-radius: 6px; }
+.ask { position: relative; display: grid; grid-template-columns: 1fr 1.2fr; gap: 6vw; padding: 14vh 4vw; background: #08070a; } details { border-bottom: 1px solid #453c4b; } summary { padding: 20px 0; font-size: 22px; cursor: pointer; } details p { padding-bottom: 22px; max-width: 36em; color: #cfc7d3; }
+dialog { padding: 0; margin: auto; width: min(1080px, 94vw); max-width: none; height: min(720px, 92vh); max-height: none; border-radius: 10px; background: #f4f1ee; color: #1a151c; } dialog[open] { animation: show .35s var(--out); } @keyframes show { from { opacity: 0; transform: translateY(24px) scale(.98); } } dialog::backdrop { background: rgb(8 7 10 / .8); } dialog > .in { display: grid; grid-template-columns: 1.1fr 1fr; height: 100%; } dialog .pic { height: 100%; } dialog .txt { align-self: center; padding: 60px 44px; } dialog h2 { font-size: 56px; } dialog p { margin: 18px 0 24px; } dialog .chips button { background: #e4dedb; } dialog .chips button[aria-pressed=true] { background: #1a151c; color: #fff; } dialog .buy { margin-top: 26px; background: #1a151c; color: #fff; } dialog .shut { position: absolute; right: 16px; top: 16px; padding: 11px 18px; border-radius: 99px; background: #e4dedb; }
+@media (hover: hover) and (pointer: fine) { .wall button:hover img { transform: scale(1.05); } }
+footer { position: relative; padding: 34px 4vw 90px; background: #060508; color: #b9b2be; }
+.nogl .see { background: url(/assets/samples/ring.jpg) left / cover; }
+@media (max-width: 820px) {
+  html { scrollbar-width: none; }
+  .see { --gx: 50%; } .step { min-height: 100vh; margin: 0; padding: 54vh 5vw 6vh; align-content: start; gap: 18px; }
+  .step.hero { padding-bottom: 12vh; } .hero h1 { font-size: 16vw; } .step h2 { font-size: 44px; } .step p { font-size: 18px; } .opts button { padding: 7px 16px 7px 7px; }
+  header .plain { display: none; } .wall { columns: 2; column-gap: 12px; } .wall li { margin-bottom: 24px; } .wall b { font-size: 18px; } .hands .row, .hands .row + .row, .fit, .meet, .ask { grid-template-columns: 1fr; gap: 30px; } .hands .row, .hands .row + .row { padding: 0 0 9vh; } .hands .row > div { padding: 0 5vw; } .hands .row + .row > div { order: 2; } .hands .pic { height: 110vw; } .meet { gap: 0; } .meet > .pic { min-height: 0; height: 80vw; } .fit { padding: 11vh 5vw; } .tape div { border-width: 15px; width: calc(var(--d) * 13px); height: calc(var(--d) * 13px); }
+  dialog { width: 100vw; height: 100dvh; border-radius: 0; overflow: auto; } dialog > .in { grid-template-columns: 1fr; height: auto; } dialog .pic { height: 105vw; } dialog .txt { padding: 26px 5vw 50px; } dialog h2 { font-size: 42px; }
+  .film { grid-template-columns: 1fr; padding: 12vh 0 0; gap: 20px; } .film > div:first-child { padding: 0 5vw; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (max-width: 820px) { header { gap: 0; } header button { padding: 11px 13px; white-space: nowrap; font-size: 16px; } header b { font-size: 21px; } .step.hero { padding-bottom: 5vh; } #see canvas { transform: translateY(-1vh) scale(.84); transform-origin: 50% 12%; } .meet > .pic { height: 115vw; } .meet > .pic img { object-position: 50% 15%; } }
+</style>
+</head>
+<body>
+<header id="top"><b>Noorvella</b><button class="plain" type="button" data-to="goods">Collection</button><button class="plain" type="button" data-to="hands">Our hands</button><button class="plain" type="button" data-to="fit">Ring size</button><button type="button" data-to="meet">Shortlist<i id="kn"></i></button><button class="solid" type="button" data-to="stone">Design a ring</button></header>
+<main>
+<div class="part"><div class="see" id="see"><canvas id="ring" role="img" aria-label="Your ring, turning. Drag to turn it."></canvas></div>
+<div class="steps">
+  <section class="step hero" data-pose="0"><h1><span><i style="--i:0">Worn once.</i></span><span><i style="--i:1">Kept forever.</i></span></h1><p>Rings made around one stone and one name. Yours.</p></section>
+</div></div>
+<section class="goods" id="goods"><h2>Everything that shines.</h2><div class="kinds" id="kinds"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Rings</button><button type="button" aria-pressed="false">Earrings</button><button type="button" aria-pressed="false">Necklaces</button><button type="button" aria-pressed="false">Bangles</button><button type="button" aria-pressed="false">Bracelets</button><button type="button" aria-pressed="false">Pearls</button><button type="button" aria-pressed="false">Wedding</button></div><ul class="wall" id="wall"></ul></section>
+<div class="part"><div class="see" id="see2"></div><div class="steps">
+  <section class="step" id="stone" data-pose="1"><h2>Choose the stone.</h2><p>Cut to catch light from every side.</p><div class="opts" data-kind="stone"><button type="button" aria-pressed="true" data-v="diamond" style="--c:linear-gradient(135deg,#fff,#a9bccb)">Diamond</button><button type="button" aria-pressed="false" data-v="ruby" style="--c:linear-gradient(135deg,#ff4767,#7a0019)">Ruby</button><button type="button" aria-pressed="false" data-v="sapphire" style="--c:linear-gradient(135deg,#4f82ff,#0b1f86)">Sapphire</button><button type="button" aria-pressed="false" data-v="emerald" style="--c:linear-gradient(135deg,#29c98a,#00482e)">Emerald</button></div></section>
+  <section class="step" data-pose="2"><h2>Then the metal.</h2><p>A rounded edge, so it sits softly on the finger.</p><div class="opts" data-kind="metal"><button type="button" aria-pressed="true" data-v="gold" style="--c:linear-gradient(135deg,#ffe9a8,#a96f12)">Gold</button><button type="button" aria-pressed="false" data-v="silver" style="--c:linear-gradient(135deg,#fff,#77828c)">Silver</button><button type="button" aria-pressed="false" data-v="rose" style="--c:linear-gradient(135deg,#ffd9c9,#a8573e)">Rose gold</button></div></section>
+  <section class="step" data-pose="3"><h2><label for="name">Now a name.</label></h2><p>Type it and look inside the ring.</p><input id="name" maxlength="12" value="Meera" autocomplete="off"><button class="buy" type="button">Make this ring</button><p class="ok" id="ok" aria-live="polite"></p></section>
+</div></div>
+<section class="film" id="night"><div><h2>And for the big night.</h2><p>A necklace that needs only one lamp in the room.</p></div><div class="pic"><video id="film" muted loop playsinline preload="none" src="/assets/ai-creative-studio/video/portfolio/jewelry-luxury-product-ads.mp4" aria-hidden="true" tabindex="-1"></video></div></section>
+<section class="hands" id="hands"><div class="row"><span class="pic"><img src="/assets/samples/photos/ring/bench.webp" alt="A ring being shaped at the bench" loading="lazy"></span><div><h2 class="up">Made by hand. You can tell.</h2><p class="up" style="--i:1">Every piece starts as a drawing, then wax, then metal. One person stays with it to the end.</p></div></div><div class="row"><div><h2 class="up">Set stone by stone.</h2><p class="up" style="--i:1">Each stone is pressed in, checked under glass and polished. Come and watch if you like.</p></div><span class="pic"><img src="/assets/samples/photos/ring/polish.webp" alt="Setting a stone by hand" loading="lazy"></span></div></section>
+<section class="fit" id="fit"><div><h2>Find your ring size.</h2><p>Wrap a strip of paper around your finger. Mark where it meets, then measure it with a ruler.</p><label for="mm">Length of the strip: <span id="len"></span></label><input id="mm" type="range" min="44" max="70" step="1" value="52"><p id="sz" aria-live="polite"></p></div><div class="tape"><div id="tape"><b id="big"></b>Indian size</div></div></section>
+<section class="meet" id="meet"><span class="pic"><img src="/assets/samples/photos/ring/tryon.webp" alt="Trying on a gold earring" loading="lazy"></span><div><h2>Come and try them on.</h2><p style="margin-top:18px">Shortlist what you like. We keep it ready on the table before you arrive.</p><div class="kept" id="kept" aria-live="polite"></div><h3>Day</h3><div class="chips" id="dd"></div><h3>Time</h3><div class="chips" id="tt"><button type="button" aria-pressed="false">11 am</button><button type="button" aria-pressed="false">1 pm</button><button type="button" aria-pressed="true">4 pm</button><button type="button" aria-pressed="false">6 pm</button></div><button class="buy" type="button" id="come">Book my visit</button><p id="came" aria-live="polite" style="margin-top:16px"></p></div></section>
+<section class="ask"><h2>Before you ask.</h2><div><details><summary>What is the price?</summary><p>Gold changes every day, so we share the day's price with the full break-up: metal, stones and making.</p></details><details><summary>Is the gold hallmarked?</summary><p>On a real store, this is where the hallmark and stone certificates would be explained and shown.</p></details><details><summary>Can you remake old jewellery?</summary><p>Yes. Bring it in. We weigh it in front of you and draw something new together.</p></details><details><summary>How do I look after it?</summary><p>Keep pieces apart, wipe them with a soft cloth and take them off before perfume.</p></details></div></section>
+</main>
+<footer>Noorvella is a made-up brand. This is a sample website by AICloudStrategist. Photos: Unsplash.</footer>
+<dialog id="piece" aria-label="Piece"></dialog>
+<script src="/assets/samples/kit.js"></script>
+<script src="/assets/samples/stage.js"></script>
+<script id="look" type="x-shader">
+uniform vec4 P[49]; uniform vec3 metal, soak; uniform float yaw, pit, dist, tm; uniform vec2 shift; uniform sampler2D T; uniform float len;
+const float SC = .37; const vec3 SP = vec3(0., 1.4, 0.); mat3 V; float spark = 0.;
+float h1(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float pan(vec2 q, vec2 c, vec2 h, float s){ vec2 d = abs(q - c) - h; return smoothstep(s, -s, max(d.x, d.y)); }
+vec3 env(vec3 w){ vec3 d = V * w; vec3 c = mix(vec3(.05, .045, .05), vec3(.34, .33, .35), smoothstep(-.9, .9, d.y + d.x * .25));
+  if (d.y > .05) c += vec3(1., .97, .93) * 3.6 * pan(d.xz / d.y, vec2(.1, .35), vec2(.95, .42), .12);
+  if (d.x < -.05) c += vec3(.82, .91, 1.) * 2.7 * pan(d.yz / -d.x, vec2(.2, .25), vec2(1.1, .2), .06);
+  if (d.x > .05) c += vec3(1., .86, .7) * 1.7 * pan(d.yz / d.x, vec2(.05, .5), vec2(.8, .16), .08);
+  if (d.z > .05) c += vec3(.95, .95, 1.) * .5 * pan(d.xy / d.z, vec2(-.4, .6), vec2(.5, .14), .1);
+  if (d.z < -.05) c += vec3(1.) * .9 * pan(d.xy / -d.z, vec2(.5, .1), vec2(.1, .8), .08);
+  if (spark < .5) return c; vec3 a = floor(d * 7.); float k = h1(a.xy + a.z * 3.7); c += step(.93, k) * smoothstep(.34, .1, length(fract(d * 7.) - .5)) * 5.; return c; }
+float cap(vec3 p, vec3 a, vec3 b, float r){ vec3 q = p - a, e = b - a; return length(q - e * clamp(dot(q, e) / dot(e, e), 0., 1.)) - r; }
+float map(vec3 p){ float r = length(p.xy); vec2 q = abs(vec2(r - 1., p.z)) - vec2(.024, .088); float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - .05;
+  vec3 a = vec3(abs(p.x), p.y, abs(p.z)); float c = cap(a, vec3(.045, 1.02, .045), vec3(.262, 1.4, .262), .026); c = min(c, cap(a, vec3(.262, 1.4, .262), vec3(.236, 1.465, .236), .029));
+  float g = length(vec2(length(p.xz) - .15, p.y - 1.2)) - .017; c = min(c, g); float h = clamp(.5 + .5 * (d - c) / .05, 0., 1.); return mix(d, c, h) - .05 * h * (1. - h); }
+vec3 nor(vec3 p){ vec2 e = vec2(1., -1.) * .0011; return normalize(e.xyy*map(p+e.xyy) + e.yyx*map(p+e.yyx) + e.yxy*map(p+e.yxy) + e.xxx*map(p+e.xxx)); }
+bool by(vec3 o, vec3 d, float r){ float b = dot(o, d); return b * b - dot(o, o) + r * r > 0.; }
+float gem(vec3 o, vec3 d, out vec3 n){ float a = -1e5, b = 1e5; n = vec3(0.); for (int i = 0; i < 49; i++) { float k = dot(d, P[i].xyz), t = (P[i].w - dot(o, P[i].xyz)) / k; if (k < 0.) { if (t > a) { a = t; n = P[i].xyz; } } else b = min(b, t); } return a < b && a > 0. ? a : -1.; }
+float leave(vec3 o, vec3 d, out vec3 n){ float b = 1e5; for (int i = 0; i < 49; i++) { float k = dot(d, P[i].xyz); if (k > 1e-4) { float t = (P[i].w - dot(o, P[i].xyz)) / k; if (t < b) { b = t; n = P[i].xyz; } } } return max(b, 0.); }
+vec3 inside(vec3 o, vec3 d, vec3 n){ vec3 col = env(reflect(d, n)) * (.17 + .83 * pow(1. - max(dot(n, -d), 0.), 5.)), th = vec3(.9), m; vec3 r = refract(d, n, 1. / 2.3);
+  for (int i = 0; i < 6; i++) { spark = 1.; float t = leave(o, r, m); o += r * t; th *= exp(-soak * t); vec3 q = refract(r, -m, 2.3); if (dot(q, q) > .1) { float f = .17 + .83 * pow(1. - max(dot(q, m), 0.), 5.); vec3 x = refract(r, -m, 2.27), y = refract(r, -m, 2.33); if (dot(y, y) < .1) y = q; col += th * (1. - f) * vec3(env(x).r, env(q).g, env(y).b); th *= f; } r = reflect(r, m); }
+  col += th * env(r) * .6; spark = 0.; return col; }
+vec3 aces(vec3 x){ return clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14), 0., 1.); }
+void main(){
+  vec2 u = ((gl_FragCoord.xy + J) * 2. - R) / R.y - shift; float cy = cos(yaw), sy = sin(yaw), cp = cos(pit), sp = sin(pit);
+  vec3 f = -vec3(sy * cp, sp, cy * cp), x = vec3(cy, 0., -sy), y = cross(x, f); y = -cross(f, x); y = cross(x, f) * 1.; if (y.y < 0.) y = -y; V = mat3(x.x, y.x, -f.x, x.y, y.y, -f.y, x.z, y.z, -f.z);
+  vec3 c = vec3(0., .26, 0.), ro = c - f * dist, rd = normalize(f * 3.4 + x * u.x + y * u.y); vec3 col = vec3(0.); float A = 0.;
+  vec3 o = ro - c; float b = dot(o, rd), q = b * b - dot(o, o) + 2.05;
+  if (q > 0.) {
+    float t = -b - sqrt(q), end = -b + sqrt(q), hit = 0.;
+    for (int i = 0; i < 90; i++) { float d = map(ro + rd * t);  if (d < .0007) { hit = 1.; break; } t += d * .9; if (t > end) break; }
+    vec3 gn; float gt = by(ro - SP, rd, .4) ? gem((ro - SP) / SC, rd, gn) : -1.; if (gt > 0.) gt *= SC;
+    if (gt > 0. && (hit < .5 || gt < t)) { col = inside((ro + rd * gt - SP) / SC, rd, gn); A = 1.; }
+    else if (hit > .5) {
+      vec3 p = ro + rd * t, n = nor(p), m = metal; float r = length(p.xy); n = normalize(n + .012 * (h1(floor(vec2(atan(p.y, p.x) * 60., p.z * 900.))) - .5)); float ink = 0.;
+      if (r < .955 && p.y < 0.) { float w = atan(p.x, -p.y); vec2 k = vec2(w * .93 / 1.5 + .5, -p.z / .1875 * .5 + .5); vec2 g = vec2(.002, 0.); ink = texture2D(T, k).r; float dx = texture2D(T, k + g).r - texture2D(T, k - g).r, dz = texture2D(T, k + vec2(0., .02)).r - texture2D(T, k - vec2(0., .02)).r; vec3 tg = vec3(-p.y, p.x, 0.) / r; n = normalize(n + (tg * dx + vec3(0., 0., -1.) * dz) * .5); }
+      vec3 v = reflect(rd, n); float fr = pow(1. - max(dot(n, -rd), 0.), 5.); vec3 F = mix(m, vec3(1.), fr); float s = .05, d; float h = 0.; for (int i = 0; i < 26; i++) { d = map(p + v * s); if (d < .004) { h = 1.; break; } s += max(d, .02); if (s > 2.6) break; }
+      vec3 e; if (h > .5) { vec3 z = p + v * s; e = m * env(reflect(v, nor(z))) * .85; } else { e = env(v); vec3 g2; float k = by(p - SP, v, .4) ? gem((p - SP) / SC, v, g2) : -1.; if (k > 0.) e = mix(e, env(reflect(v, g2)) * exp(-soak * .5), .6); }
+      float ao = clamp(.45 + map(p + n * .1) * 5.5, 0., 1.); col = F * e * ao + m * .02; col *= 1. - .8 * ink; A = 1.;
+    }
+  }
+  col = pow(aces(col), vec3(1. / 2.2)); gl_FragColor = vec4(col * A, A);
+}
+</script>
+<script>
+(() => {
+  const $ = (q) => document.querySelector(q), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, cv = $("#ring");
+  const METAL = { gold: [1, .66, .25], silver: [.93, .94, .96], rose: [.97, .58, .44] }, SOAK = { diamond: [.015, .01, .005], ruby: [.12, 2.9, 1.9], sapphire: [2.6, 1.25, .1], emerald: [2.7, .2, 1.35] };
+  const pick = { metal: "gold", stone: "diamond" }; let metal = METAL.gold, soak = SOAK.diamond, yaw = .9, pit = .25, dist = 6, sh = [0, 0], pose = 0, turn = 0, spin = 0, drag = null, text = "Meera";
+  let S; try { S = stage(cv, $("#look").textContent, { max: 1.4, alpha: true }); } catch (e) { console.error(e); } if (!S) document.body.classList.add("nogl");
+  // Round brilliant cut: one table, then rings of facets above and below the widest line.
+  const cut = [[0, 1, 0, .34]], ring = (n, deg, off, r, up) => { const g = deg * Math.PI / 180; for (let i = 0; i < n; i++) { const a = (i + off) / n * Math.PI * 2; cut.push([Math.sin(g) * Math.cos(a), up * Math.cos(g), Math.sin(g) * Math.sin(a), Math.sin(g) * r + Math.cos(g) * .02]); } };
+  ring(8, 34, 0, .985, 1); ring(16, 41, .5, .99, 1); ring(8, 40.8, 0, .985, -1); ring(16, 42.4, .5, .99, -1);
+  const near = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
+  const write = () => { const c = document.createElement("canvas"); c.width = 1024; c.height = 128; const x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, 1024, 128); x.fillStyle = "#fff"; x.font = "500 88px Fig"; x.textAlign = "center"; x.textBaseline = "middle"; x.letterSpacing = "5px"; x.fillText(text, 512, 66, 960); S.picture(c); };
+  // yaw, pitch, distance, position on wide screens, position on phones
+  const POSE = [[.75, .2, 6, [.86, .03], [0, .27]], [.5, .62, 4.5, [-.82, -.32], [0, .36]], [1.12, .16, 5.5, [-.82, -.02], [0, .36]], [.2, .62, 5.5, [-.84, .02], [0, .36]]];
+  const frame = (t, dt) => {
+    const slim = cv.clientWidth < 820, k = calm ? 1 : Math.min(1, dt * 3.2), g = POSE[pose], asp = cv.clientWidth / cv.clientHeight;
+    if (drag === null) { turn += spin * dt * 30; spin *= .94; if (pose === 0 && !calm) turn += dt * .32; else { turn = turn % (Math.PI * 2); if (turn > Math.PI) turn -= Math.PI * 2; if (turn < -Math.PI) turn += Math.PI * 2; turn += -turn * Math.min(1, dt * (Math.abs(spin) > .002 ? .2 : 1.2)); } }
+   
+    yaw += (g[0] - yaw) * k; pit += (g[1] - pit) * k; dist += (g[2] * (slim ? (pose ? 1.95 : 1.62) : 1) - dist) * k; sh = near(sh, slim ? g[4] : [g[3][0] * asp / 1.76, g[3][1]], k); metal = near(metal, METAL[pick.metal], .12); soak = near(soak, SOAK[pick.stone], .12);
+    S.set({ yaw: yaw + turn, pit, dist, shift: sh, metal, soak });
+  };
+  if (S) { S.planes("P", new Float32Array(cut.flat())); document.fonts.load("500 88px Fig").then(() => { write(); if (calm) { const d = () => { metal = METAL[pick.metal]; soak = SOAK[pick.stone]; frame(0, .3); S.draw(); }; d(); addEventListener("scroll", d); addEventListener("resize", d); document.addEventListener("click", d); document.addEventListener("input", d); } else S.run(frame); }); }
+  cv.addEventListener("pointerdown", (e) => { drag = e.clientX; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", (e) => { if (drag === null) return; const d = -(e.clientX - drag) * .008; drag = e.clientX; turn += d; spin = d; });
+  const drop = () => { drag = null; }; cv.addEventListener("pointerup", drop); cv.addEventListener("pointercancel", drop);
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) pose = +e.target.dataset.pose; }), { rootMargin: "-55% 0px -44% 0px" }); document.querySelectorAll("[data-pose]").forEach((s) => io.observe(s));
+  if (!calm) new IntersectionObserver(([e]) => { e.isIntersecting ? $("#film").play().catch(() => {}) : $("#film").pause(); }).observe($(".pic")); else $("#film").preload = "metadata";
+  document.querySelectorAll(".opts").forEach((o) => o.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; [...o.children].forEach((x) => x.setAttribute("aria-pressed", x === b)); pick[o.dataset.kind] = b.dataset.v; spin = .05; }));
+  $("#name").addEventListener("input", (e) => { text = e.target.value; $("#ok").textContent = ""; if (S) write(); });
+  $(".buy").addEventListener("click", () => { spin = .12; $("#ok").textContent = "This is a sample, so nothing was ordered. On your website, this would reach you."; });
+  const homes = [$("#see"), $("#see2")]; const io2 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && cv.parentElement !== e.target) e.target.append(cv); })); homes.forEach((h) => io2.observe(h));
+  const P = "/assets/samples/photos/ring/", L = [["kundan","Green kundan set","Necklaces","Gold-toned kundan with matching earrings, made for the wedding week.",1],["solitaire","Princess solitaire","Rings","One square stone, held high to catch the light.",0],["jhumka","Peacock jhumkas","Earrings","Full bells, fine wire work and a peacock at the top.",1],["pearl-worn","Baroque pearl studs","Pearls","No two pearls match. That is the point.",0],["kada","Temple kadas","Bangles","A pair of broad kadas with raised gold work.",1],["pear","Pear halo ring","Rings","A drop-shaped centre with a twisted band.",0],["temple","Temple necklace","Necklaces","Hand-set red stones on a heavy gold collar.",1],["bracelet","Link bracelet","Bracelets","Chunky links with a soft, liquid fall.",0],["pink","Blush halo ring","Rings","A pink stone inside a frame of tiny white ones.",0],["bangles","Fine gold bangles","Bangles","Slim bangles that sing when you move.",1],["pearl","Pearl drops","Pearls","Two smooth pearls on small gold beads.",0],["pendant","Open circle pendant","Necklaces","A plain gold loop on a snake chain. Every day.",0],["hoops","Twist hoops","Earrings","Small, bold and light on the ear.",0],["halo","Round halo ring","Rings","A round centre with a double-row band.",0],["bracelet-worn","Thread bracelet","Bracelets","So fine you forget it is there.",0]], by = Object.fromEntries(L.map((x) => [x[0], x])), kept = new Set(), box = $("#piece"), week = kit.days(7, 1); let day = week[0], hour = "4 pm";
+  const wall = (k) => { $("#wall").innerHTML = L.filter((x) => k === "All" || x[2] === k || (k === "Wedding" && x[4])).map((x) => '<li><button type="button" data-p="' + x[0] + '"><span class="pic open-up"><img src="' + P + x[0] + '.webp" alt="" loading="lazy"></span><b>' + x[1] + "</b><small>" + x[2] + "</small></button></li>").join(""); kit.watch($("#wall")); };
+  const keep = () => { $("#kn").textContent = kept.size ? " " + kept.size : ""; $("#kept").innerHTML = [...kept].map((k) => '<img src="' + P + k + '.webp" alt="' + by[k][1] + '">').join(""); };
+  $("#kinds").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; kit.press($("#kinds"), b); wall(b.textContent); });
+  $("#wall").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (!b) return; const x = by[b.dataset.p]; box.innerHTML = '<button class="shut" type="button">Close</button><div class="in"><span class="pic"><img src="' + P + x[0] + '.webp" alt="' + x[1] + '"></span><div class="txt"><h2>' + x[1] + "</h2><p>" + x[3] + '</p><div class="chips"><button type="button" aria-pressed="true">Yellow gold</button><button type="button" aria-pressed="false">Rose gold</button><button type="button" aria-pressed="false">White gold</button></div><button class="buy" type="button" data-keep="' + x[0] + '">' + (kept.has(x[0]) ? "Remove from shortlist" : "Add to shortlist") + "</button></div></div>"; box.showModal(); });
+  box.addEventListener("click", (e) => { const c = e.target.closest(".chips button"), k = e.target.closest("[data-keep]"); if (e.target === box || e.target.closest(".shut")) box.close(); else if (c) kit.press(c.parentElement, c); else if (k) { const id = k.dataset.keep; kept.has(id) ? kept.delete(id) : kept.add(id); k.textContent = kept.has(id) ? "Remove from shortlist" : "Add to shortlist"; keep(); } });
+  $("#dd").innerHTML = week.map((d, i) => '<button type="button" aria-pressed="' + !i + '" aria-label="' + d.long + '">' + d.short + " " + d.num + "</button>").join("");
+  ["#dd", "#tt"].forEach((q) => $(q).addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; kit.press($(q), b); q === "#dd" ? day = week[[...$(q).children].indexOf(b)] : hour = b.textContent; $("#came").textContent = ""; }));
+  $("#come").addEventListener("click", () => { $("#came").textContent = day.long + " at " + hour + (kept.size ? ", with " + kept.size + (kept.size > 1 ? " pieces" : " piece") + " ready" : "") + ". This is a sample, so nothing was booked."; });
+  const fit = () => { const c = +$("#mm").value, d = c / Math.PI; $("#len").textContent = c + " mm"; $("#big").textContent = c - 40; $("#tape").style.setProperty("--d", d); $("#sz").textContent = "That is about " + d.toFixed(1) + " mm across. We check it again before making your ring."; }; $("#mm").addEventListener("input", fit); fit();
+  addEventListener("scroll", () => $("#top").classList.toggle("on", scrollY > innerHeight * .8), { passive: true }); wall("All");
+})();
+</script>
+</body>
+</html>
