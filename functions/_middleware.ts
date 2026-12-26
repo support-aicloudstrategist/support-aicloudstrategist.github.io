@@ -28,7 +28,6 @@ const blockedPrefixes = [
   "/ops/",
   "/market-research/",
   "/migrations/",
-  "/analytics/",
   "/node_modules/",
   "/phase-",
   "/reports/",
