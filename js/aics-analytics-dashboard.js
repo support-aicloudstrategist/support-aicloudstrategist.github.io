@@ -437,7 +437,7 @@
     document.querySelectorAll("[data-pulse-open]").forEach((item) => item.classList.toggle("is-active", item === button));
   }));
   document.getElementById("growth-run-analysis")?.addEventListener("click", async () => {
-    const views = Number(lastDashboard?.page_views || 0); const contacts = Number(lastDashboard?.leads?.count || 0); const engagement = Number(lastDashboard?.meaningful_engagement || 0);
+    const views = Number(lastDashboard?.overview?.page_views || 0); const contacts = Number(lastDashboard?.leads?.count || 0); const engagement = Number(lastDashboard?.overview?.engagement_meaningful || 0);
     const title = contacts > 0 ? "Follow up on verified enquiries" : views > 0 ? "Strengthen the primary conversion path" : "Build the first verified external traffic baseline";
     const detail = contacts > 0 ? `${contacts} verified contact${contacts === 1 ? "" : "s"} need a named owner and next action.` : views > 0 ? `${views} views and ${engagement} meaningful actions produced no verified enquiry in this range.` : "Site Pulse has no verified external views in the selected range; distribution must precede conversion optimization.";
     await internalRequest("decisions", { method: "POST", body: { data: { kind: "finding", status: "proposed", title, detail, source: `Site Pulse · ${views} views · ${contacts} contacts` } } });
@@ -527,6 +527,9 @@
     event.target.disabled = true;
     try {
       await validateCredentials(token(), company);
+      // Never leave one company's numbers or contacts on screen under the other.
+      Object.keys(charts).forEach(destroyChart);
+      await load({ silent: false });
       const current = sessionStorage.getItem(WORKSPACE_KEY) || "command-home";
       setWorkspace(current);
     } catch (error) {
@@ -806,12 +809,12 @@
     if (unmark) unmark.hidden = !marked;
   };
 
-  const renderSparklines = (growth, leadsCount) => {
+  const renderSparklines = (growth) => {
     const labels = (growth || []).map((d) => d.day);
     const views = (growth || []).map((d) => d.page_views || 0);
     const sessions = (growth || []).map((d) => d.sessions || 0);
-    const engageProxy = views.map((v, i) => Math.round(v * 0.15 + (sessions[i] || 0) * 0.35));
-    const leadProxy = labels.map((_, i) => (i === labels.length - 1 ? leadsCount : Math.max(0, Math.round((leadsCount / Math.max(labels.length, 1)) * (i + 1) * 0.15))));
+    const engaged = (growth || []).map((d) => d.engagement || 0);
+    const contacts = (growth || []).map((d) => d.contacts || 0);
 
     const mk = (key, id, data, color) =>
       upsertChart(key, id, {
@@ -825,8 +828,8 @@
 
     mk("sparkViews", "spark-views", views, "#087989");
     mk("sparkVisitors", "spark-visitors", sessions, "#0a1828");
-    mk("sparkEngagement", "spark-engagement", engageProxy, "#1a5a96");
-    mk("sparkContacts", "spark-contacts", leadProxy, "#b8741f");
+    mk("sparkEngagement", "spark-engagement", engaged, "#1a5a96");
+    mk("sparkContacts", "spark-contacts", contacts, "#b8741f");
   };
 
   const renderGeo = (locations, denominator) => {
@@ -1058,8 +1061,18 @@
     liveUpdated.textContent = "Updating live";
   };
 
+  const renderHealth = (lastEventAt) => {
+    const box = document.querySelector(".pulse-health");
+    if (!box) return;
+    const age = Date.now() - Date.parse(lastEventAt || "");
+    box.classList.toggle("is-quiet", !(age < 86400000));
+    box.querySelector("strong").textContent = lastEventAt ? "Last visit recorded" : "No visits recorded in this range";
+    box.querySelector("small").textContent = lastEventAt ? new Date(lastEventAt).toLocaleString() : "Choose a longer range to check";
+  };
+
   const renderDashboard = (data) => {
     lastDashboard = data;
+    renderHealth(data.last_event_at);
     const ov = data.overview || {};
     const aud = data.audience_metrics || data.audience || {};
     const traf = data.traffic || {};
@@ -1096,7 +1109,7 @@
     }
 
     if (window.Chart) {
-      renderSparklines(growth, leads.count || 0);
+      renderSparklines(growth);
       upsertChart("growth", "chart-growth", {
         type: "line",
         data: {
@@ -1268,10 +1281,8 @@
     section.classList.toggle("is-hidden", !visible);
   };
 
-  const validateCredentials = async (accessToken, company = "aics") => {
-    // Server-side check against AICS_REPORT_TOKEN (or reader key) via metrics.
-    await fetchJson(`/api/metrics?days=1&realtime=1&audience=external`, accessToken, 15000);
-    const session = await fetchJson(`/api/internal-session?company=${encodeURIComponent(company)}`, accessToken, 15000);
+  const validateCredentials = async (accessToken, company = "") => {
+    const session = await fetchJson(`/api/internal-session${company ? `?company=${encodeURIComponent(company)}` : ""}`, accessToken, 15000);
     sessionIdentity = session.identity || null;
     if (dashUser && sessionIdentity) dashUser.textContent = identityLabel(sessionIdentity);
     const picker = document.getElementById("header-company");
@@ -1588,7 +1599,7 @@
     try {
       localStorage.removeItem(MARK_KEY);
       syncMarkUi();
-      setStatus("Internal mark removed for this browser. New visits are Unknown until classified.", "ok");
+      setStatus("Internal mark removed for this browser. New visits count as External.", "ok");
     } catch (_) {
       setStatus("Could not clear Internal mark (storage blocked).", "error");
     }

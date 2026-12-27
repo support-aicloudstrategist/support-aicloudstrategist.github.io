@@ -1,4 +1,7 @@
+import { isLockedOut, recordFailure, sameSecret, TOO_MANY_TRIES } from "./_lib/login-guard";
+
 type LeadsEnv = {
+  AICS_IDENTITY_DB?: D1Database;
   CONTACT_LOG?: KVNamespace;
   LEAD_LOG?: KVNamespace;
   AICS_REPORT_TOKEN?: string;
@@ -23,8 +26,10 @@ async function isAuthorized(request: Request, env: LeadsEnv) {
   const match = auth.match(/^Bearer\s+(.+)$/i);
   const token = match ? match[1].trim() : "";
   if (!token) return false;
-  if (env.AICS_REPORT_TOKEN && token === env.AICS_REPORT_TOKEN.trim()) return true;
-  return (await sha256Hex(token)) === PRODUCT_READER_SHA256;
+  if (env.AICS_REPORT_TOKEN && (await sameSecret(token, env.AICS_REPORT_TOKEN.trim()))) return true;
+  if ((await sha256Hex(token)) === PRODUCT_READER_SHA256) return true;
+  await recordFailure(request, env);
+  return false;
 }
 
 async function listKeys(kv: KVNamespace | undefined, prefixes: string[]) {
@@ -77,6 +82,9 @@ function toNormalizedRecord(raw: Record<string, unknown>) {
 }
 
 export const onRequestGet: PagesFunction<LeadsEnv> = async ({ request, env }) => {
+  if (await isLockedOut(request, env)) {
+    return new Response(JSON.stringify({ ok: false, error: TOO_MANY_TRIES }), { status: 429, headers: jsonHeaders });
+  }
   if (!(await isAuthorized(request, env))) {
     return new Response(JSON.stringify({ ok: false, error: "Unauthorized" }), { status: 401, headers: jsonHeaders });
   }

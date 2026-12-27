@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/aics-analytics-dashboard.css?v=20261123-button-system">
+  <link rel="stylesheet" href="/css/aics-analytics-dashboard.css?v=20261227a">
 </head>
 <body class="is-locked">
   <section id="login-screen" class="login-screen" aria-label="Sign in">
@@ -148,7 +148,7 @@
     <section id="workspace-site-pulse" class="workspace-view" data-workspace-view="site-pulse">
     <div class="pulse-hero">
       <div><span>SITE PULSE · VERIFIED ANALYTICS</span><h2>See what is actually happening.</h2><p>Real website activity stays separate from AI interpretation and owner decisions.</p></div>
-      <div class="pulse-health"><i aria-hidden="true"></i><strong>Tracking connected</strong><small>Production metrics API</small></div>
+      <div class="pulse-health"><i aria-hidden="true"></i><strong>Checking…</strong><small>Last recorded visit</small></div>
     </div>
     <nav class="pulse-tabs" aria-label="Site Pulse sections">
       <button type="button" data-pulse-target="pulse-overview">Overview</button><button type="button" data-pulse-target="pulse-visitors">Visitors</button><button type="button" data-pulse-target="pulse-content">Content</button><button type="button" data-pulse-target="pulse-conversions">Conversions</button><button type="button" data-pulse-target="diagnostics-panel">Diagnostics</button>
@@ -184,7 +184,7 @@
         <button id="dash-mark-internal" class="secondary" type="button" title="Exclude this authorized internal browser from customer analytics" aria-pressed="false">Mark this browser Internal</button>
         <button id="dash-unmark-internal" class="secondary" type="button" hidden>Unmark Internal</button>
       </div>
-      <p class="mark-guidance small muted">To exclude internal testing, mark every authorized team browser and device as Internal. Private windows and cleared cookies stay Unknown unless marked again.</p>
+      <p class="mark-guidance small muted">To exclude internal testing, mark every authorized team browser and device as Internal. Private windows and cleared browsers count as External until marked again.</p>
       <p id="dash-status" class="status-line">Loading analytics…</p>
       <p id="dash-empty" class="empty-external" hidden>No verified external customer traffic in this range.</p>
       <p id="dash-invariants" class="invariant-warn" hidden></p>
@@ -419,6 +419,6 @@
 
   <input id="dash-token" type="hidden" value="" autocomplete="off">
   <!-- Analytics shim intentionally omitted: /analytics/ must not create public page views. -->
-  <script defer src="/js/aics-analytics-dashboard.js?v=20261123-company-switch"></script>
+  <script defer src="/js/aics-analytics-dashboard.js?v=20261227a"></script>
 </body>
 </html>

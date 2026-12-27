@@ -1,7 +1,7 @@
 // Writes every inner page from one template so header, footer, type and colour stay the same.
 // Run from the project root: node scripts/build_inner_pages.mjs
 import fs from "node:fs";
-const V = "20261226e";
+const V = "20261227a";
 // Sample websites on the Get Online page. Each one opens inside the page and loads only when clicked.
 const samples = `<section class="section in-try" id="samples"><div class="container"><h2>Click one. Yours could feel like this.</h2><p class="in-lead">Five full websites we made as samples. The brands are invented, so play with everything.</p><div class="try-grid">${[
   ["store", "Merrygo", "Online store. Spin the wheel, fill a cart and go all the way through checkout."], ["cafe", "Amber & Oak", "Cafe and restaurant. Order from the menu and pick your table."], ["ring", "Noorvella", "Jewellery. Design a ring and add a name."], ["hospital", "Banyan House", "Hospital. Open the doors and book a visit."], ["gym", "Heavy Monday", "Gym. Load the bar and save a spot in class."],

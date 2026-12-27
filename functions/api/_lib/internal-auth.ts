@@ -1,3 +1,5 @@
+import { isLockedOut, recordFailure, sameSecret, TOO_MANY_TRIES } from "./login-guard";
+
 export type InternalRole = "owner" | "viewer";
 
 export type InternalIdentity = {
@@ -40,7 +42,11 @@ export async function authorizeInternal(request: Request, env: InternalAuthEnv):
   if (!supplied) {
     return { ok: false, status: 401, code: "missing_authorization", error: "Sign in is required." };
   }
-  if (ownerToken && supplied === ownerToken) {
+  // While locked, even a right key is refused. Otherwise guessing would still work.
+  if (await isLockedOut(request, env)) {
+    return { ok: false, status: 429, code: "too_many_tries", error: TOO_MANY_TRIES };
+  }
+  if (ownerToken && (await sameSecret(supplied, ownerToken))) {
     return { ok: true, identity: { subject: "aics-owner", role: "owner", companies: ["aics", "dst"] } };
   }
   if ((await sha256Hex(supplied)) === PRODUCT_READER_SHA256) {
@@ -59,6 +65,7 @@ export async function authorizeInternal(request: Request, env: InternalAuthEnv):
   if (!ownerToken) {
     return { ok: false, status: 503, code: "server_token_missing", error: "Internal authentication is not configured." };
   }
+  await recordFailure(request, env);
   return { ok: false, status: 401, code: "invalid_token", error: "Access key does not match." };
 }
 

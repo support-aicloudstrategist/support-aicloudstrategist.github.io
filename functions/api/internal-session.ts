@@ -13,7 +13,7 @@ export const onRequestGet: PagesFunction<InternalAuthEnv> = async ({ request, en
       headers,
     });
   }
-  const requestedCompany = String(new URL(request.url).searchParams.get("company") || "aics").trim().toLowerCase();
+  const requestedCompany = String(new URL(request.url).searchParams.get("company") || auth.identity.companies[0] || "aics").trim().toLowerCase();
   if (!canAccessCompany(auth.identity, requestedCompany)) {
     return new Response(JSON.stringify({ ok: false, code: "company_forbidden", error: "Company access is not allowed." }), {
       status: 403,

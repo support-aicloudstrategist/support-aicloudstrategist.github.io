@@ -326,6 +326,15 @@ export const onRequestPost: PagesFunction<ContactEnv> = async (context) => {
         }),
       ),
     );
+    // One row per contact, so two messages sent together are both listed on the dashboard.
+    const identityDb = (context.env as { AICS_IDENTITY_DB?: D1Database }).AICS_IDENTITY_DB;
+    if (identityDb) {
+      try {
+        await identityDb.prepare("INSERT OR IGNORE INTO contact_index (contact_id, submitted_at) VALUES (?, ?)").bind(contactId, submittedAt).run();
+      } catch (error) {
+        console.error("contact index write failed", error);
+      }
+    }
     // Maintain a list-free index so /api/metrics can load contacts without KV list().
     await Promise.all(
       leadStores.map(async (store) => {

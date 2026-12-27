@@ -11,12 +11,17 @@ import {
   type AudienceFilter,
 } from "./_lib/analytics-rules";
 import { authorizeInternal, canAccessCompany } from "./_lib/internal-auth";
+import { loadStoredDays } from "./_lib/site-events";
 
 type MetricsEnv = {
   LEAD_LOG?: KVNamespace;
   CONTACT_LOG?: KVNamespace;
   AICS_REPORT_TOKEN?: string;
+  AICS_IDENTITY_DB?: D1Database;
 };
+
+/** The company this website and its contacts belong to. */
+const SITE_COMPANY = "aics";
 
 type StoredEvent = {
   name?: string;
@@ -196,7 +201,7 @@ function metricsCacheKey(
 ) {
   const fromDay = fromIso.slice(0, 10) || "na";
   const toDay = toIso.slice(0, 10) || "na";
-  return `cache:metrics:v3:${kind}:a${audience}:d${days}:${fromDay}:${toDay}`;
+  return `cache:metrics:v4:${kind}:a${audience}:d${days}:${fromDay}:${toDay}`;
 }
 
 function meaningfulEngagement(totals: Record<string, number>) {
@@ -344,9 +349,19 @@ async function loadLeads(
   cutoff: number,
   rangeEnd: number,
   maxKeys = 500,
+  db?: D1Database,
 ) {
   const leads: Array<Record<string, string>> = [];
   const seen = new Set<string>();
+  let indexedKeys: string[] = [];
+  if (db) {
+    try {
+      const rows = await db.prepare("SELECT contact_id FROM contact_index ORDER BY submitted_at DESC LIMIT ?").bind(maxKeys).all<{ contact_id: string }>();
+      indexedKeys = (rows.results || []).map((row) => row.contact_id);
+    } catch (error) {
+      console.error("contact index read failed", error);
+    }
+  }
 
   for (const store of stores) {
     if (!store) continue;
@@ -362,6 +377,8 @@ async function loadLeads(
     } catch {
       leadKeyNames = [];
     }
+
+    leadKeyNames = Array.from(new Set([...indexedKeys, ...leadKeyNames]));
 
     // Never fall back to KV list() here — free-plan daily list quota must stay reserved
     // for optional ?scan=raw rebuilds. Without an index, skip contacts for this store.
@@ -427,6 +444,25 @@ export const onRequestGet: PagesFunction<MetricsEnv> = async ({ request, env }) 
       );
     }
 
+    if (requestedCompany !== SITE_COMPANY) {
+      // This website and its contacts belong to AI Cloud Strategist only.
+      return new Response(
+        JSON.stringify({
+          ok: true,
+          mode: "dashboard",
+          company: requestedCompany,
+          generated_at: new Date().toISOString(),
+          empty_external: true,
+          empty_message: "No website is connected for this company.",
+          overview: { visitors: 0, page_views: 0, sessions: 0, conversions: 0, engagement_meaningful: 0, growth: [] },
+          leads: { count: 0, items: [] },
+          realtime: { live_visitors: 0, entering_visitors: 0, feed: [] },
+          last_event_at: null,
+        }),
+        { status: 200, headers },
+      );
+    }
+
     const eventStore = env.LEAD_LOG;
     const leadStore = env.CONTACT_LOG || env.LEAD_LOG;
     if (!eventStore && !leadStore) {
@@ -486,7 +522,17 @@ export const onRequestGet: PagesFunction<MetricsEnv> = async ({ request, env }) 
       const dayList = realtimeOnly
         ? eachDay(now - liveWindowMs - 86400000, now)
         : eachDay(cutoff, rangeEnd);
+      // Older days live in KV totals, newer ones in the database. A change-over day can have both.
       const aggs = await loadDayAggregates(eventStore, dayList);
+      if (env.AICS_IDENTITY_DB) {
+        try {
+          aggs.push(...(await loadStoredDays(env.AICS_IDENTITY_DB, dayList)));
+        } catch (error) {
+          console.error("site event database read failed", error);
+        }
+      }
+      const lastEventAt = aggs.map((agg) => clean(agg.updated_at, 40)).sort().pop() || null;
+      const dailyEngaged: Record<string, number> = {};
       const totals: Record<string, number> = {};
       const orphanTotals: Record<string, number> = {};
       const providers: Record<string, number> = {};
@@ -527,6 +573,7 @@ export const onRequestGet: PagesFunction<MetricsEnv> = async ({ request, env }) 
         for (const [k, v] of Object.entries(slice.visitor_kinds || {})) bump(visitorKinds, k, Number(v) || 0);
         for (const [k, v] of Object.entries(slice.traffic_buckets || {})) bump(trafficBuckets, k, Number(v) || 0);
         bump(dailyViews, day, Number(slice.page_views) || 0);
+        if (Number(slice.page_views) > 0) bump(dailyEngaged, day, meaningfulEngagement(slice.totals || {}));
         const daySessions = Object.keys(slice.sessions || {});
         bump(dailySessions, day, daySessions.length);
         for (const s of daySessions) sessionSeen.add(s);
@@ -582,7 +629,7 @@ export const onRequestGet: PagesFunction<MetricsEnv> = async ({ request, env }) 
           ) {
             enteringSessions.add(session);
           }
-          if (feed.length < 40 && !privateLive) {
+          if (!privateLive) {
             feed.push({
               at,
               name: clean(row.name, 64),
@@ -671,12 +718,15 @@ export const onRequestGet: PagesFunction<MetricsEnv> = async ({ request, env }) 
         day,
         page_views: dailyViews[day] || 0,
         sessions: anchored ? dailySessions[day] || 0 : 0,
+        engagement: anchored ? dailyEngaged[day] || 0 : 0,
+        contacts: 0,
       }));
 
       const leads =
         audience === "external" || audience === "all"
-          ? await loadLeads([env.CONTACT_LOG, env.LEAD_LOG], cutoff, rangeEnd, 400)
+          ? await loadLeads([env.CONTACT_LOG, env.LEAD_LOG], cutoff, rangeEnd, 400, env.AICS_IDENTITY_DB)
           : [];
+      for (const row of growth) row.contacts = leads.filter((lead) => lead.submitted_at.slice(0, 10) === row.day).length;
       const conversions =
         (totals.form_submit_success || 0) + (totals.email_capture_submit_success || 0);
       const parts = partitionEventTotals(anchored ? totals : {});
@@ -725,6 +775,7 @@ export const onRequestGet: PagesFunction<MetricsEnv> = async ({ request, env }) 
         keys_listed: 0,
         presence_skipped: 0,
         aggregate_days: aggs.length,
+        last_event_at: lastEventAt,
         empty_external: emptyExternal,
         empty_message: emptyExternal
           ? "No verified external customer traffic in this range."

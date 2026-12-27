@@ -1590,3 +1590,5 @@ tbody tr:hover td {
 .admin-restore-form label{display:grid;gap:5px;font-size:.82rem;font-weight:700;color:var(--dim)}
 .admin-restore-form input{min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit}
 .admin-restore-form .danger{background:#a92f2f;border-color:#a92f2f;color:#fff}
+
+.pulse-health.is-quiet i { background: #b8741f; box-shadow: none; animation: none; }
