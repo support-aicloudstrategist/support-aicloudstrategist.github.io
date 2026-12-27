@@ -1,3 +1,4 @@
+import { canUse, type Level } from "./_lib/access";
 import { authorizeInternal, canAccessCompany, type InternalAuthEnv } from "./_lib/internal-auth";
 
 type EvidenceEnv = InternalAuthEnv & { AICS_INTERNAL_OS?: KVNamespace };
@@ -17,10 +18,10 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 const clean = (value: unknown, max = 180) => String(value ?? "").trim().slice(0, max);
 const safeName = (value: unknown) => clean(value || "evidence", 180).replace(/[^a-zA-Z0-9._ -]+/g, "-").replace(/\s+/g, "-");
 
-async function context(request: Request, env: EvidenceEnv, ownerOnly = false) {
+async function context(request: Request, env: EvidenceEnv, level: Level | "delete" = "view") {
   const auth = await authorizeInternal(request, env);
   if (!auth.ok) return { response: json({ ok: false, code: auth.code, error: auth.error }, auth.status) };
-  if (ownerOnly && auth.identity.role !== "owner") return { response: json({ ok: false, code: "write_forbidden", error: "Owner access is required." }, 403) };
+  if (level === "delete" ? auth.identity.role !== "owner" : !canUse(auth.identity, "files", level)) return { response: json({ ok: false, code: "area_forbidden", error: "You do not have access to do this." }, 403) };
   const company = clean(new URL(request.url).searchParams.get("company") || "aics", 40).toLowerCase();
   if (!canAccessCompany(auth.identity, company)) return { response: json({ ok: false, code: "company_forbidden", error: "Company access is not allowed." }, 403) };
   if (!env.AICS_INTERNAL_OS) return { response: json({ ok: false, code: "storage_unavailable", error: "Secure evidence storage is not configured." }, 503) };
@@ -28,7 +29,7 @@ async function context(request: Request, env: EvidenceEnv, ownerOnly = false) {
 }
 
 export const onRequestPost: PagesFunction<EvidenceEnv> = async ({ request, env }) => {
-  const ctx = await context(request, env, true);
+  const ctx = await context(request, env, "edit");
   if ("response" in ctx) return ctx.response;
   const url = new URL(request.url);
   const name = safeName(url.searchParams.get("name"));
@@ -58,7 +59,7 @@ export const onRequestGet: PagesFunction<EvidenceEnv> = async ({ request, env })
 };
 
 export const onRequestDelete: PagesFunction<EvidenceEnv> = async ({ request, env }) => {
-  const ctx = await context(request, env, true);
+  const ctx = await context(request, env, "delete");
   if ("response" in ctx) return ctx.response;
   const key = clean(new URL(request.url).searchParams.get("key"), 500);
   if (!key.startsWith(`internal:evidence:v1:${ctx.company}:`)) return json({ ok: false, code: "invalid_key", error: "Evidence key is invalid." }, 400);

@@ -1,11 +1,21 @@
 import { isLockedOut, recordFailure, sameSecret, TOO_MANY_TRIES } from "./login-guard";
 
+import { cleanAccess, type Access } from "./access";
+
 export type InternalRole = "owner" | "viewer";
 
 export type InternalIdentity = {
   subject: string;
   role: InternalRole;
   companies: string[];
+  name?: string;
+  /** Missing for the owner key and for people added before areas existed. */
+  access?: Access | null;
+  login_id?: string;
+  /** True for a helper program, so that its work is marked as such. */
+  ai?: boolean;
+  /** Hash of the signed-in session, so that logging out can end it. */
+  session?: string;
 };
 
 export type InternalAuthEnv = {
@@ -54,12 +64,20 @@ export async function authorizeInternal(request: Request, env: InternalAuthEnv):
   }
   if (env.AICS_IDENTITY_DB) {
     const hash = await sha256Hex(supplied);
-    const access = await env.AICS_IDENTITY_DB.prepare("SELECT id, role, companies, status, expires_at FROM internal_users WHERE token_hash = ? LIMIT 1").bind(hash).first<{ id?: string; role?: InternalRole; companies?: string; status?: string; expires_at?: string }>();
-    const unexpired = Boolean(access?.expires_at && Date.parse(access.expires_at) > Date.now());
+    const db = env.AICS_IDENTITY_DB, now = new Date().toISOString();
+    // Someone signed in with a password has a session. Older access keys are kept with the person.
+    const session = await db.prepare("SELECT user_id FROM internal_sessions WHERE token_hash = ? AND expires_at > ?").bind(hash, now).first<{ user_id: string }>().catch(() => null);
+    const access = await (session
+      ? db.prepare("SELECT * FROM internal_users WHERE id = ? AND must_change = 0 LIMIT 1").bind(session.user_id)
+      : db.prepare("SELECT * FROM internal_users WHERE token_hash = ? LIMIT 1").bind(hash)).first<{ id?: string; login_id?: string | null; kind?: string; name?: string; access?: string | null; role?: InternalRole; companies?: string; status?: string; expires_at?: string }>();
+    const unexpired = Boolean(session) || Boolean(access?.expires_at && Date.parse(access.expires_at) > Date.now());
     let companies: string[] = [];
     try { companies = JSON.parse(access?.companies || "[]"); } catch { companies = []; }
+    let areas: Access | null = null;
+    // A damaged value must not open more than it should.
+    if (access?.access) { try { areas = cleanAccess(JSON.parse(access.access)) || {}; } catch { areas = {}; } }
     if (access?.id && access.status === "active" && unexpired && (access.role === "owner" || access.role === "viewer") && Array.isArray(companies)) {
-      return { ok: true, identity: { subject: `user:${access.id}`, role: access.role, companies: companies.map((company) => String(company).toLowerCase()) } };
+      return { ok: true, identity: { subject: `user:${access.id}`, role: access.role, companies: companies.map((company) => String(company).toLowerCase()), name: access.name, access: areas, login_id: access.login_id || undefined, ai: access.kind === "ai" || undefined, session: session ? hash : undefined } };
     }
   }
   if (!ownerToken) {

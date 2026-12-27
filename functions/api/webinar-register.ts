@@ -1,3 +1,5 @@
+import { indexLead } from "./_lib/lead-index";
+
 type WebinarEnv = {
   LEAD_LOG?: KVNamespace;
 };
@@ -110,6 +112,7 @@ export const onRequestPost: PagesFunction<WebinarEnv> = async (context) => {
 
   try {
     await context.env.LEAD_LOG.put(id, JSON.stringify(record), { metadata: { submitted_at: submittedAt, business_name: registration.business_name } });
+    await indexLead(context.env, id, submittedAt);
   } catch (error) {
     console.error("registration storage failed", error);
     return new Response(JSON.stringify({ ok: false, error: "Registration storage is temporarily unavailable." }), { status: 503, headers: jsonHeaders });

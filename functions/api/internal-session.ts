@@ -1,3 +1,4 @@
+import { accessOf } from "./_lib/access";
 import { authorizeInternal, canAccessCompany, type InternalAuthEnv } from "./_lib/internal-auth";
 
 const headers = {
@@ -27,6 +28,9 @@ export const onRequestGet: PagesFunction<InternalAuthEnv> = async ({ request, en
       role: auth.identity.role,
       companies: auth.identity.companies,
       active_company: requestedCompany,
+      name: auth.identity.name || "",
+      login_id: auth.identity.login_id || "",
+      access: accessOf(auth.identity),
     },
   }), { status: 200, headers });
 };

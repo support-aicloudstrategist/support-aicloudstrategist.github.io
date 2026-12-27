@@ -1,3 +1,5 @@
+import { indexLead } from "./_lib/lead-index";
+
 type LeadEnv = {
   LEAD_LOG?: KVNamespace;
   M365_TENANT_ID?: string;
@@ -290,6 +292,7 @@ export const onRequestPost: PagesFunction<LeadEnv> = async (context) => {
   const initialRecord = { ...lead, notification_status: "notification_pending" };
   try {
     await context.env.LEAD_LOG.put(leadId, JSON.stringify(initialRecord), { metadata: { submitted_at: submittedAt, business_name: businessName } });
+    await indexLead(context.env, leadId, submittedAt);
   } catch (error) {
     console.error("lead storage failed", error);
     return new Response(JSON.stringify({ ok: false, error: "Lead storage failed. Please retry or use WhatsApp." }), {

@@ -10,7 +10,9 @@ import {
   validateReportInvariants,
   type AudienceFilter,
 } from "./_lib/analytics-rules";
+import { canUse } from "./_lib/access";
 import { authorizeInternal, canAccessCompany } from "./_lib/internal-auth";
+import { isTest, looksLikeJunk } from "./_lib/message-kind";
 import { loadStoredDays } from "./_lib/site-events";
 
 type MetricsEnv = {
@@ -390,17 +392,22 @@ async function loadLeads(
       const raw = leadBodies.get(keyName);
       if (!raw) continue;
       try {
-        const lead = JSON.parse(raw) as StoredLead;
+        // The three forms name their fields differently.
+        const lead = JSON.parse(raw) as StoredLead & Record<string, string | undefined>;
         const submittedAt = clean(lead.submitted_at, 40);
         const ts = Date.parse(submittedAt);
         if (Number.isFinite(ts) && (ts < cutoff || ts > rangeEnd)) continue;
         seen.add(keyName);
+        const sender = { name: lead.name || lead.full_name, email: lead.contact || lead.email, company: lead.company || lead.business_name, message: lead.message || lead.notes };
+        if (isTest(sender)) continue;
         leads.push({
           contact_id: clean(lead.contact_id || keyName, 120),
           submitted_at: submittedAt,
-          name: clean(lead.name, 160),
-          email: clean(lead.contact, 320),
-          company: clean(lead.company, 160),
+          name: clean(lead.name || lead.full_name, 160),
+          email: clean(lead.contact || lead.email, 320),
+          phone: clean(lead.whatsapp_number, 40),
+          website: clean(lead.website, 400),
+          company: clean(lead.company || lead.business_name, 160),
           role: clean(lead.role, 160),
           stage: clean(lead.stage, 160),
           source: clean(lead.source, 80),
@@ -410,9 +417,10 @@ async function loadLeads(
           utm_source: clean(lead.utm_source, 120),
           utm_medium: clean(lead.utm_medium, 120),
           utm_campaign: clean(lead.utm_campaign, 120),
-          need: clean(lead.need, 240),
-          message: clean(lead.message, 400),
+          need: clean(lead.need || lead.vertical, 240),
+          message: clean(lead.message || lead.notes, 1500),
           lead_status: clean(lead.lead_status, 40),
+          ...(looksLikeJunk(sender) ? { junk: "yes" } : {}),
         });
       } catch {
         // Skip malformed lead rows.
@@ -424,7 +432,7 @@ async function loadLeads(
   return leads;
 }
 
-export const onRequestGet: PagesFunction<MetricsEnv> = async ({ request, env }) => {
+const serveMetrics: PagesFunction<MetricsEnv> = async ({ request, env }) => {
   const started = Date.now();
   try {
     const auth = await authorizeInternal(request, env);
@@ -1242,4 +1250,20 @@ export const onRequestGet: PagesFunction<MetricsEnv> = async ({ request, env }) 
       { status: isKvQuotaError(error) ? 503 : 500, headers },
     );
   }
+};
+
+/** Visits need the website area and names of enquirers need the customers area. */
+export const onRequestGet: typeof serveMetrics = async (context) => {
+  const auth = await authorizeInternal(context.request, context.env);
+  if (!auth.ok) return Response.json({ ok: false, error: auth.error, code: auth.code }, { status: auth.status, headers: { "Cache-Control": "no-store" } });
+  const visits = canUse(auth.identity, "website", "view");
+  const people = canUse(auth.identity, "customers", "view");
+  if (!visits && !people) return Response.json({ ok: false, code: "area_forbidden", error: "You do not have access to this part." }, { status: 403, headers: { "Cache-Control": "no-store" } });
+  const response = await serveMetrics(context);
+  if ((visits && people) || !response.ok) return response;
+  const data = (await response.json()) as Record<string, any>;
+  const body = visits
+    ? { ...data, leads: { count: data.leads?.count || 0, items: [] } }
+    : { ok: true, mode: data.mode, generated_at: data.generated_at, leads: data.leads };
+  return Response.json(body, { headers: { "Cache-Control": "no-store" } });
 };
