@@ -147,6 +147,15 @@ const movedPages: Record<string, string> = {
   "/why/engineering": "/services/cloud-finops/",
   "/why/finance": "/services/cloud-finops/",
   "/why/minimize-waste": "/services/cloud-finops/",
+  "/aws-cost-optimization": "/services/cloud-finops/",
+  "/aws-cost-explorer-alternatives": "/services/cloud-finops/",
+  "/cloud-ai-cost-governance-diagnostic": "/services/cloud-finops/",
+  "/cloud-waste-triage": "/services/cloud-finops/",
+  "/cloudability-alternatives": "/services/cloud-finops/",
+  "/prosperops-alternatives": "/services/cloud-finops/",
+  "/company-details": "/about/",
+  "/portfolio": "/",
+  "/visibility-methodology": "/growth-control-os/",
   "/why/operations": "/services/devops-observability/",
   "/why/reduce-risk": "/services/cloud-security/",
   "/downloads/sample-cloud-ai-cost-governance-diagnostic.pdf": "/assets/downloads/sample-cloud-ai-cost-report.pdf",
@@ -168,7 +177,8 @@ function hiddenTarget(pathname: string): string | null {
   if (/dpdp|privacy|trust|gdpr|hipaa|policykart/.test(path)) return "/trust-compliance/";
   if (/whatsapp|lead|crm|follow-up|appointment|missed-call/.test(path)) return "/lead-capture-follow-up/";
   if (/website|local/.test(path)) return "/services/website-digital-presence/";
-  if (/production-ai|ai-automation-agency/.test(path)) return "/services/ai-mlops/";
+  if (/ai-automation-agency/.test(path)) return "/services/ai-automation/";
+  if (/production-ai/.test(path)) return "/services/ai-mlops/";
   if (/agents|chatbot|voice|workflow|automation/.test(path)) return "/services/ai-automation/";
   if (inHiddenSection || hiddenPages.has(path) || path === "/services" || path.startsWith("/services/")) return "/#what-we-do";
   return null;
