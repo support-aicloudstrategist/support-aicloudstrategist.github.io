@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Security Checklist | AICloudStrategist</title>
+<meta name="description" content="Set safe limits for AI agents and chatbots: what they may read, change and send, how to test the limits and what proof customers ask for.">
+<link rel="canonical" href="https://aicloudstrategist.com/guides/ai-agent-security-checklist/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#06131f">
+<link rel="icon" href="/favicon.svg?v=ae1" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/aics-touch-icon.png?v=ae1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Agent Security Checklist | AICloudStrategist">
+<meta property="og:description" content="Set safe limits for AI agents and chatbots: what they may read, change and send, how to test the limits and what proof customers ask for.">
+<meta property="og:url" content="https://aicloudstrategist.com/guides/ai-agent-security-checklist/">
+<meta property="og:image" content="https://aicloudstrategist.com/assets/brand/aics-enterprise-ai-og.png?v=ae1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/figtree/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/styles.css?v=clean-navbar-20260604">
+<link rel="stylesheet" href="/css/site-navigation.css?v=20261227a">
+<link rel="stylesheet" href="/css/homepage-enterprise.css?v=20261227a">
+<link rel="stylesheet" href="/css/site-look.css?v=20261227a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://aicloudstrategist.com/guides/ai-agent-security-checklist/#article","headline":"AI agent security: a checklist you can use today","description":"Set safe limits for AI agents and chatbots: what they may read, change and send, how to test the limits and what proof customers ask for.","url":"https://aicloudstrategist.com/guides/ai-agent-security-checklist/","mainEntityOfPage":"https://aicloudstrategist.com/guides/ai-agent-security-checklist/","inLanguage":"en","datePublished":"2026-12-27","dateModified":"2026-12-27","image":"https://aicloudstrategist.com/assets/brand/aics-enterprise-ai-og.png","author":{"@type":"Organization","@id":"https://aicloudstrategist.com/#organization","name":"AICloudStrategist","url":"https://aicloudstrategist.com/","logo":{"@type":"ImageObject","url":"https://aicloudstrategist.com/assets/brand/aics-touch-icon.png"}},"publisher":{"@id":"https://aicloudstrategist.com/#organization"},"about":"AI Security & Compliance"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aicloudstrategist.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://aicloudstrategist.com/guides/"},{"@type":"ListItem","position":3,"name":"AI agent security: a checklist you can use today","item":"https://aicloudstrategist.com/guides/ai-agent-security-checklist/"}]},{"@type":"FAQPage","@id":"https://aicloudstrategist.com/guides/ai-agent-security-checklist/#faq","mainEntity":[{"@type":"Question","name":"Is a policy document enough?","acceptedAnswer":{"@type":"Answer","text":"No. A policy says what should happen. You also need a setting that enforces it and a record that shows it works."}},{"@type":"Question","name":"What does AICloudStrategist do here?","acceptedAnswer":{"@type":"Answer","text":"We map what your AI can open, share and do, set limits and test them. We do not sell a stand-alone penetration test, a legal opinion or an official certificate."}}]}]}</script>
+<script defer src="/js/aics-analytics-shim.js?v=20261227a"></script>
+<script defer src="/js/aics-conversion-tracking.js?v=20261226"></script>
+<script defer src="/js/site-navigation.js?v=20261227a"></script>
+<script defer src="/js/inner-pages.js?v=20261227a"></script>
+<script defer src="/js/shapes.js?v=20261227a"></script>
+<link rel="stylesheet" href="/css/robot.css?v=20261227a">
+<script defer src="/js/robot.js?v=20261227a"></script>
+<link rel="stylesheet" href="/css/guides.css?v=20261227b">
+<link rel="stylesheet" href="/css/guides.css?v=20261227b">
+</head>
+<body class="reform-site home-dark-theme enterprise-homepage inner-page">
+<div data-aics-navigation-mount></div>
+<main>
+<section class="conversion-hero ea-hero"><div class="container"><div class="ea-hero-copy"><p class="gd-back"><a href="/guides/">Guides</a></p><h1>AI agent security: a checklist you can use today</h1><p class="ea-hero-lead">Give the AI only what the task needs, keep reading apart from changing, and make a person approve anything you cannot undo.</p></div></div></section>
+<section class="section" style="padding-top:0"><div class="container"><article class="in-legal gd">
+<p class="gd-date">By AICloudStrategist. Updated <time datetime="2026-12-27">27 December 2026</time>.</p>
+<h2>Why AI agents need their own limits</h2>
+<p>An agent does more than write text. It can open files, call other software and send messages. It also reads text from outside, such as emails and web pages, and that text can carry hidden instructions. Security people call this prompt injection. It is on the OWASP list of top risks for this kind of software, together with giving the AI too much freedom to act.</p>
+<h2>The checklist</h2>
+<ol><li>List every tool, folder and account the AI can reach.</li><li>Remove what the task does not need.</li><li>Give the AI its own account. Do not let it use a person’s login.</li><li>Separate permission to read from permission to change.</li><li>Ask a person before it pays, deletes, publishes or sends to someone outside.</li><li>Check the customer’s identity in your own system, not in the chat.</li><li>Keep passwords and keys out of prompts and documents.</li><li>Know where prompts and answers are stored, for how long and who can read them.</li><li>Record what the AI did, when and for whom.</li><li>Have one switch that stops it, and test the switch.</li></ol>
+<h2>Test the limits</h2>
+<ul><li>Ask for another customer’s details.</li><li>Put an instruction inside a document and see if the AI obeys it.</li><li>Ask it to do a step that needs approval.</li><li>Give it a broken tool and see what it does.</li><li>Turn it off and check that it really stops.</li></ul>
+<p>Test on a copy with made-up data. Never test someone else’s system without written permission.</p>
+<h2>What a business customer may ask you</h2>
+<ul><li>What data does the AI use, and where is it kept?</li><li>Is our data used to train a model?</li><li>Who can see our conversations?</li><li>What can the AI change?</li><li>How did you test this, and when?</li></ul>
+<p>Prepare these answers before the sales call. Say plainly what is still open.</p>
+<h2>Common questions</h2>
+<h3>Is a policy document enough?</h3><p>No. A policy says what should happen. You also need a setting that enforces it and a record that shows it works.</p>
+<h3>What does AICloudStrategist do here?</h3><p>We map what your AI can open, share and do, set limits and test them. We do not sell a stand-alone penetration test, a legal opinion or an official certificate.</p>
+<p class="gd-svc">Need a hand with this? See <a href="/services/cloud-security/">AI Security &amp; Compliance</a>.</p>
+<h2>Sources</h2><ul><li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">Top 10 for Large Language Model Applications, OWASP</a></li></ul>
+</article></div></section>
+<section class="section"><div class="container"><h2>More guides</h2><ul class="gd-cards"><li><a href="/guides/ai-monitoring-checklist/"><b>What to watch when your AI is live</b><span>Alerts that notice a problem before customers do.</span></a></li><li><a href="/guides/whatsapp-lead-follow-up/"><b>WhatsApp lead follow-up that does not lose people</b><span>CRM, automation or both, and the WhatsApp rules.</span></a></li><li><a href="/guides/dpdp-readiness-checklist/"><b>DPDP readiness: a plain checklist</b><span>The dates, your forms and what to do first.</span></a></li></ul></div></section>
+<section class="section ea-final-cta"><div class="container"><div class="ea-final-panel"><div><h2>Tell us what you are working on.</h2><p>The first conversation is free, and you do not need to share private data.</p></div><div class="ea-final-action"><a class="btn btn-primary" href="/contact.html?service=ai-security-sovereignty">Talk to us for free</a><a class="btn btn-light" href="https://cal.com/contact-ai-cloud-8abdmc/30-min-fit-review" target="_blank" rel="noopener">Book a 30-minute call</a><span>We reply within one business day.</span></div></div></div></section>
+</main>
+<script src="/js/main.js?v=20261227a" defer></script>
+<footer class="aics-global-footer" data-aics-global-footer>
+  <div class="aics-footer-inner">
+    <div class="aics-footer-grid">
+      <section class="aics-footer-brand-block">
+        <a class="aics-footer-brand" href="/" aria-label="AICloudStrategist home"><img class="aics-footer-mark" src="/assets/brand/aics-logo.svg?v=ae1" width="84" height="66" alt=""><img class="aics-footer-name" src="/assets/brand/aics-name-2.svg?v=ae1" width="216" height="63" alt=""></a>
+        <p>We help businesses build AI, launch it safely and control what it costs.</p>
+        <a class="aics-footer-line" href="mailto:contact@aicloudstrategist.com">contact@aicloudstrategist.com</a><a class="aics-footer-line" href="tel:+918796302608">+91 87963 02608</a>
+      </section>
+      <section class="aics-footer-group"><h2>Enterprise AI</h2>
+        <a href="/services/ai-mlops/">Production AI Assurance</a><a href="/services/ai-automation/">AI Systems &amp; Agents</a><a href="/services/cloud-finops/">AI FinOps &amp; Cloud Costs</a><a href="/services/cloud-security/">AI Security &amp; Compliance</a><a href="/services/devops-observability/">Managed AI Operations</a>
+      </section>
+      <section class="aics-footer-group"><h2>Growth &amp; Creative</h2>
+        <a href="/services/website-digital-presence/">Get Online <small>Websites</small></a><a href="/growth-control-os/">Get Found <small>Digital marketing</small></a><a href="/lead-capture-follow-up/">Get Leads <small>Follow-up</small></a><a href="/trust-compliance/">Get Trusted <small>Privacy</small></a><a href="/get-growing/">Get Growing <small>Growth OS</small></a><a href="/ai-creative-studio/">AI Creative Studio</a>
+      </section>
+      <section class="aics-footer-group"><h2>Company</h2>
+        <a href="/about/">About us</a><a href="/#engagement">How we work</a><a href="/about/#data-safety">Data safety</a><a href="/guides/">Guides</a><a href="/#faq">Common questions</a><a href="/contact.html">Contact</a>
+      </section>
+    </div>
+    <div class="aics-footer-bottom"><span>© 2026 AICLOUDSTRATEGIST PRIVATE LIMITED</span><span>CIN U62020DC2026PTC470945</span><span class="aics-footer-legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></span></div>
+  </div>
+</footer></body>
+</html>

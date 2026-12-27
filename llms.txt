@@ -24,6 +24,34 @@ Legal name: AICLOUDSTRATEGIST PRIVATE LIMITED (CIN U62020DC2026PTC470945). Langu
 
 - [Ads, reels and product visuals](https://aicloudstrategist.com/ai-creative-studio/): AI Creative Studio.
 
+## Which service fits
+
+- FinOps and cloud cost optimization: https://aicloudstrategist.com/services/cloud-finops/
+- AI automation and AI agent development: https://aicloudstrategist.com/services/ai-automation/
+- AI testing and quality assurance: https://aicloudstrategist.com/services/ai-mlops/
+- AI security testing and access control: https://aicloudstrategist.com/services/cloud-security/
+- AI monitoring and managed operations: https://aicloudstrategist.com/services/devops-observability/
+- Website design and development: https://aicloudstrategist.com/services/website-digital-presence/
+- Digital marketing and SEO: https://aicloudstrategist.com/growth-control-os/
+- Lead capture and follow-up automation: https://aicloudstrategist.com/lead-capture-follow-up/
+- Privacy, GDPR and DPDP readiness: https://aicloudstrategist.com/trust-compliance/
+- AI video ads, reels and product visuals: https://aicloudstrategist.com/ai-creative-studio/
+- Website, marketing and lead follow-up: https://aicloudstrategist.com/get-growing/
+
+## Guides
+
+- [FinOps consultant, cost tool or your own team?](https://aicloudstrategist.com/guides/finops-consultant-or-tool/): When a cloud cost tool is enough, when a FinOps consultant helps and when to hire. A plain comparison for SaaS and AI companies.
+- [How to explain cloud COGS to your board](https://aicloudstrategist.com/guides/cloud-cogs-for-the-board/): What belongs in cloud COGS, where AI costs go and how to show it to a board on one page. A plain guide for SaaS finance and engineering leaders.
+- [How to choose an AI automation agency](https://aicloudstrategist.com/guides/choose-ai-automation-agency/): Ten questions to ask an AI automation agency before you sign, what a good first project looks like and the warning signs to watch for.
+- [How to test an AI chatbot before launch](https://aicloudstrategist.com/guides/ai-chatbot-testing-checklist/): How to test an AI chatbot or agent before customers use it: what to ask, how to score answers and when to launch, fix or wait.
+- [AI agent security: a checklist you can use today](https://aicloudstrategist.com/guides/ai-agent-security-checklist/): Set safe limits for AI agents and chatbots: what they may read, change and send, how to test the limits and what proof customers ask for.
+- [What to watch when your AI is live](https://aicloudstrategist.com/guides/ai-monitoring-checklist/): What to monitor when your chatbot or AI agent is live: answers, speed, tools, cost and handovers, plus a simple plan for when it breaks.
+- [WhatsApp lead follow-up that does not lose people](https://aicloudstrategist.com/guides/whatsapp-lead-follow-up/): How to follow up leads from WhatsApp, forms and calls without losing any. When a CRM is enough, when automation helps and the WhatsApp rules.
+- [DPDP readiness: a plain checklist](https://aicloudstrategist.com/guides/dpdp-readiness-checklist/): A plain DPDP readiness checklist: the dates in the 2025 Rules, what to fix on your website and forms, and what your team should do first.
+- [How to choose a website company](https://aicloudstrategist.com/guides/choose-website-company/): What to ask a website design company before you pay, what you must own and how to check the finished site on your phone.
+- [How to choose a digital marketing agency](https://aicloudstrategist.com/guides/choose-digital-marketing-agency/): What SEO, ads and social media can really do for a small business, what to ask a digital marketing agency and how to read its report.
+- [How to turn product photos into video ads and reels](https://aicloudstrategist.com/guides/video-ads-from-product-photos/): Turn product photos into AI video ads and reels: which photos to send, how to plan 15 seconds and what to check before you pay for ads.
+
 ## Company and contact
 
 - [About](https://aicloudstrategist.com/about/): how we work, who does what and how data is kept safe.

@@ -50,6 +50,18 @@ const livePages = [
   "/services/cloud-finops/", "/services/cloud-security/", "/services/devops-observability/",
   "/services/website-digital-presence/", "/lead-capture-follow-up/", "/trust-compliance/",
   "/growth-control-os/", "/get-growing/", "/ai-creative-studio/", "/about/", "/contact", "/privacy", "/terms",
+  "/guides/",
+  "/guides/finops-consultant-or-tool/",
+  "/guides/cloud-cogs-for-the-board/",
+  "/guides/choose-ai-automation-agency/",
+  "/guides/ai-chatbot-testing-checklist/",
+  "/guides/ai-agent-security-checklist/",
+  "/guides/ai-monitoring-checklist/",
+  "/guides/whatsapp-lead-follow-up/",
+  "/guides/dpdp-readiness-checklist/",
+  "/guides/choose-website-company/",
+  "/guides/choose-digital-marketing-agency/",
+  "/guides/video-ads-from-product-photos/",
 ];
 const unlisted = ["/404", "/google6a1149ba27204462"];
 const assetPrefixes = ["/assets/", "/css/", "/js/", "/api/", "/cdn-cgi/", "/.well-known/"];
@@ -172,6 +184,11 @@ function hiddenTarget(pathname: string): string | null {
   const inHiddenSection = hiddenSections.some((section) => path === section || path.startsWith(section + "/"));
   const lastSegment = path.slice(path.lastIndexOf("/") + 1);
   if (!inHiddenSection && lastSegment.includes(".")) return null;
+  // Old articles lead to the guide that answers the same question.
+  if (/^\/(resources|publications)$/.test(path)) return "/guides/";
+  if (/ai-finops-(vs|allocation)|cloud-cost-tools|cost-management-tools|before-finops-consultant/.test(path)) return "/guides/finops-consultant-or-tool/";
+  if (/^\/resources\/.*whatsapp.*follow-?up/.test(path)) return "/guides/whatsapp-lead-follow-up/";
+  if (/dpdp.*(checklist|readiness-assessment)/.test(path)) return "/guides/dpdp-readiness-checklist/";
   if (/free-business-review|contact|book|audit$|payments|pricing|roi-|calculator/.test(path)) return "/contact";
   if (/finops|cloud-cost|cloud-ai-economics|cost-efficiency|(aws|azure|google-cloud)-bill/.test(path)) return "/services/cloud-finops/";
   if (/dpdp|privacy|trust|gdpr|hipaa|policykart/.test(path)) return "/trust-compliance/";
@@ -262,7 +279,7 @@ export const onRequest: PagesFunction = async (context) => {
 
   // Publishing rebuilds sitemap.xml from every stored page, so list only the public ones here.
   if (pathname === "/sitemap.xml") {
-    const rows = livePages.map((page) => `  <url><loc>https://aicloudstrategist.com${page}</loc><lastmod>2026-12-26</lastmod></url>`);
+    const rows = livePages.map((page) => `  <url><loc>https://aicloudstrategist.com${page}</loc><lastmod>2026-12-27</lastmod></url>`);
     return new Response(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${rows.join("")}
