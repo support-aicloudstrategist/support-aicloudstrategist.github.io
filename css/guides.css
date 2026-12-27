@@ -9,7 +9,7 @@ html body.inner-page main h2 + .gd-cards { margin-top: 32px; }
 html body.inner-page main .gd-cards li { margin: 0; padding: 0; }
 html body.inner-page main .gd-cards li::before { content: none; }
 html body.inner-page main .gd-cards a { position: relative; isolation: isolate; display: flex; align-items: flex-end; gap: 16px; height: 390px; padding: 26px; overflow: hidden; border-radius: 26px; background: #0b2030; color: #dcebf2; font-size: 17px; line-height: 1.5; text-decoration: none; }
-html body.inner-page main .gd-cards a::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--pic) var(--at, 50% 50%) / cover no-repeat; transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+html body.inner-page main .gd-cards a::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--pic) var(--at, 50% 50%) / var(--fit, cover) no-repeat; transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
 html body.inner-page main .gd-cards a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(3, 12, 20, .05) 25%, rgba(3, 12, 20, .95) 74%); }
 html body.inner-page main .gd-cards a:hover::before { transform: scale(1.05); }
 html body.inner-page main .gd-cards span { flex: 1; min-height: 124px; }

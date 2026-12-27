@@ -2,12 +2,12 @@
 // Run from the project root, after build_inner_pages.mjs if that was run: node scripts/build_guides.mjs
 import fs from "node:fs";
 import { guides, services } from "./guides_content.mjs";
-const site = "https://aicloudstrategist.com", V = "20261227d", day = "2026-12-27";
+const site = "https://aicloudstrategist.com", V = "20261227e", day = "2026-12-27";
 // Picture and focus point for each guide.
 const pics = {
   "finops-consultant-or-tool": ["/assets/hero/50.jpg", "50% 45%"], "cloud-cogs-for-the-board": ["/assets/hero/33.jpg", "64% 55%"], "choose-ai-automation-agency": ["/assets/hero/16.jpg", "50% 75%"],
   "ai-chatbot-testing-checklist": ["/assets/hero/55.jpg", "28% 45%"], "ai-agent-security-checklist": ["/assets/hero/8.jpg", "85% 30%"], "ai-monitoring-checklist": ["/assets/hero/101.jpg", "64% 45%"],
-  "whatsapp-lead-follow-up": ["/assets/hero/3.jpg", "50% 45%"], "dpdp-readiness-checklist": ["/assets/hero/203.jpg", "80% 30%"], "choose-website-company": ["/assets/hero/2.jpg", "50% 90%"],
+  "whatsapp-lead-follow-up": ["/assets/hero/3.jpg", "50% 45%"], "dpdp-readiness-checklist": ["/assets/hero/203.jpg", "80% 30%"], "choose-website-company": ["/assets/hero/2.jpg", "55% 100%", "auto 160%"],
   "choose-digital-marketing-agency": ["/assets/hero/75-still.jpg", "50% 60%"], "video-ads-from-product-photos": ["/assets/ai-creative-studio/images/ad-wall.jpg", "50% 45%"],
 };
 const text = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
@@ -50,7 +50,7 @@ const block = (b) => {
 };
 const end = (contact, h, p) => `<section class="section ea-final-cta"><div class="container"><div class="ea-final-panel"><div><h2>${h}</h2><p>${p}</p></div><div class="ea-final-action"><a class="btn btn-primary" href="/contact.html${contact ? `?service=${contact}` : ""}">Talk to us for free</a><a class="btn btn-light" href="https://cal.com/contact-ai-cloud-8abdmc/30-min-fit-review" target="_blank" rel="noopener">Book a 30-minute call</a><span>We reply within one business day.</span></div></div></div></section>`;
 const page = (h, main) => `${h}<main>\n${main}\n</main>\n<script src="/js/main.js?v=20261227a" defer></script>\n${footer}</body>\n</html>\n`;
-const pic = (g) => `--pic:url(${pics[g.slug][0]}?v=2);--at:${pics[g.slug][1]}`;
+const pic = (g) => `--pic:url(${pics[g.slug][0]}?v=2);--at:${pics[g.slug][1]}${pics[g.slug][2] ? `;--fit:${pics[g.slug][2]}` : ""}`;
 const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const cards = (list, shape = "") => `<ul class="gd-cards ${shape}">${list.map((g) => `<li><a href="/guides/${g.slug}/" style="${pic(g)}"><span><b>${g.h1}</b>${g.card}</span>${arrow}</a></li>`).join("")}</ul>`;
 
