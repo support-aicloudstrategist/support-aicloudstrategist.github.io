@@ -2,7 +2,7 @@
 // Run from the project root, after build_inner_pages.mjs if that was run: node scripts/build_guides.mjs
 import fs from "node:fs";
 import { guides, services } from "./guides_content.mjs";
-const site = "https://aicloudstrategist.com", V = "20261227c", day = "2026-12-27";
+const site = "https://aicloudstrategist.com", V = "20261227d", day = "2026-12-27";
 // Picture and focus point for each guide.
 const pics = {
   "finops-consultant-or-tool": ["/assets/hero/50.jpg", "50% 45%"], "cloud-cogs-for-the-board": ["/assets/hero/33.jpg", "64% 55%"], "choose-ai-automation-agency": ["/assets/hero/16.jpg", "50% 75%"],

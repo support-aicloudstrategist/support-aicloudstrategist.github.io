@@ -94,7 +94,7 @@ html body.inner-page main .gd-side > p a:hover { text-decoration: underline; tex
   html body.inner-page main .gd-cards a, html body.inner-page main .gd-cards.is-1 a, html body.inner-page main .gd-split .gd-cards a { height: 270px; padding: 22px; }
   html body.inner-page main .gd-cards span { min-height: 0; }
   html body.inner-page main > section.gd-hero { min-height: 74svh; padding: 160px 0 44px !important; }
-  html body.inner-page main > .gd-hero > .container { width: 100% !important; padding: 0 18px !important; }
+  html body.reform-site.inner-page main > section.gd-hero > .container { width: 100% !important; max-width: none !important; padding: 0 18px !important; }
   html body.inner-page main > .gd-hero::after { background: linear-gradient(rgba(4, 16, 26, .55), transparent 30%), linear-gradient(rgba(4, 16, 26, .1) 20%, rgba(4, 16, 26, .86) 62%, #04101a); }
   html body.reform-site.inner-page main .gd h2 { margin-top: 50px; }
   html body.inner-page main .gd > p { font-size: 18px; }
