@@ -203,7 +203,7 @@ function metricsCacheKey(
 ) {
   const fromDay = fromIso.slice(0, 10) || "na";
   const toDay = toIso.slice(0, 10) || "na";
-  return `cache:metrics:v4:${kind}:a${audience}:d${days}:${fromDay}:${toDay}`;
+  return `cache:metrics:v5:${kind}:a${audience}:d${days}:${fromDay}:${toDay}`;
 }
 
 function meaningfulEngagement(totals: Record<string, number>) {
@@ -328,6 +328,8 @@ type DayAgg = DayAggSlice & {
 /** Resolve the rollup slice for an audience filter. Legacy days without by_class = Unknown only. */
 function sliceForAudience(agg: DayAgg, audience: AudienceFilter): DayAggSlice | null {
   if (audience === "all") return agg;
+  // On this day a security check sent made-up visits ("s2-visitor-1", "s2-visitor-2", ...). They were not people.
+  if (agg.day === "2026-11-30" && audience === "external") return null;
   const hasClass = agg.by_class && Object.keys(agg.by_class).length > 0;
   if (!hasClass) {
     // Historical / restored rollups without traffic_class → Unknown (never auto-external).

@@ -1,4 +1,5 @@
 import { authorizeInternal, sha256Hex, type InternalAuthEnv } from "./_lib/internal-auth";
+import { logPerson } from "./_lib/person-log";
 import { isLockedOut, recordFailure } from "./_lib/login-guard";
 import { checkPassword, hashPassword, passwordProblem, randomToken } from "./_lib/password";
 
@@ -7,7 +8,7 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 const SESSION_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** Sign in. With new_password it also changes the password, which a first sign-in has to do. */
-export const onRequestPost: PagesFunction<InternalAuthEnv> = async ({ request, env }) => {
+export const onRequestPost: PagesFunction<InternalAuthEnv> = async ({ request, env, waitUntil }) => {
   const db = env.AICS_IDENTITY_DB;
   if (!db) return json({ ok: false, code: "storage_unavailable", error: "Sign in is not set up yet." }, 503);
   let body: any;
@@ -43,6 +44,7 @@ export const onRequestPost: PagesFunction<InternalAuthEnv> = async ({ request, e
   }
   statements.push(db.prepare("INSERT INTO internal_sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)").bind(await sha256Hex(token), user.id, now.toISOString(), new Date(now.getTime() + SESSION_MS).toISOString()));
   await db.batch(statements);
+  waitUntil(logPerson(db, user, next === null ? "login" : "password"));
   return json({ ok: true, token, name: user.name });
 };
 

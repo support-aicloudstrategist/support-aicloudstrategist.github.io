@@ -1,0 +1,71 @@
+{
+ "cdaeb43c1522": [
+  "Published the new design of the page: Home",
+  "Published the new design of the page: About",
+  "Published the new design of the page: Contact",
+  "Published the new design of the page: Privacy",
+  "Published the new design of the page: Terms",
+  "Published the new design of the page: Page not found",
+  "Published the new design of the page: AI Creative Studio",
+  "Published the new design of the page: Growth OS",
+  "Published the new design of the page: Digital Marketing and SEO",
+  "Published the new design of the page: WhatsApp and Lead Follow-up",
+  "Published the new design of the page: Privacy and Consent Help",
+  "Published the new design of the page: AI Agents and Automation",
+  "Published the new design of the page: AI Testing Before Launch",
+  "Published the new design of the page: Cloud and AI Cost Reduction",
+  "Published the new design of the page: AI Security Testing",
+  "Published the new design of the page: AI Monitoring and Support",
+  "Published the new design of the page: Website Design"
+ ],
+ "0e3426f59175": [
+  "Google Analytics now runs only after the visitor says yes",
+  "Changed the text for customers worldwide on the page: Home",
+  "Changed the text for customers worldwide on the page: About",
+  "Changed the text for customers worldwide on the page: Contact",
+  "Changed the text for customers worldwide on the page: Privacy",
+  "Changed the text for customers worldwide on the page: Terms",
+  "Changed the text for customers worldwide on the page: Page not found",
+  "Changed the text for customers worldwide on the page: AI Creative Studio",
+  "Changed the text for customers worldwide on the page: Growth OS",
+  "Changed the text for customers worldwide on the page: Digital Marketing and SEO",
+  "Changed the text for customers worldwide on the page: WhatsApp and Lead Follow-up",
+  "Changed the text for customers worldwide on the page: Privacy and Consent Help",
+  "Changed the text for customers worldwide on the page: AI Agents and Automation",
+  "Changed the text for customers worldwide on the page: AI Testing Before Launch",
+  "Changed the text for customers worldwide on the page: Cloud and AI Cost Reduction",
+  "Changed the text for customers worldwide on the page: AI Security Testing",
+  "Changed the text for customers worldwide on the page: AI Monitoring and Support",
+  "Changed the text for customers worldwide on the page: Website Design"
+ ],
+ "181e20dd175c": [
+  "Every website visit is now counted, in a database",
+  "Wrong access keys are stopped after 10 tries",
+  "AICloudStrategist and Digi Science Techsol data are kept apart",
+  "Fixed the visit counting on all public pages"
+ ],
+ "088d8e394386": [
+  "Built the new dashboard: Home, Customers, Projects, Tasks, Money, Website, Files and Settings",
+  "Gave Anushka and Rajiv their own login ID and password",
+  "Built the Activity page, with every change since April 2026",
+  "Brought messages from every website form into Customers",
+  "Brought emails from the support mailbox into Customers",
+  "Kept our own test messages out of Customers",
+  "Put advertising messages in a separate list",
+  "Made keys for AI helpers possible under Settings"
+ ],
+ "7c308ac5511b": [
+  "Added “Forgot or change password” to the login page",
+  "Added the email address for a new password under Settings",
+  "Every other device is now logged out when a password changes",
+  "An email now tells the person when their password was changed"
+ ],
+ "9aa53654e186": [
+  "Made the dashboard open faster: our own lists come first",
+  "Moved newsletters and sales emails out of New",
+  "All lists now load in one request"
+ ],
+ "0a62786b5416": [
+  "Made the website numbers load in 1 second instead of 14"
+ ]
+}

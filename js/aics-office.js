@@ -224,7 +224,7 @@
         teamBox(cards) + `<div class="home${owner() ? "" : " one"}"><section class="sec"><div class="sec-top"><h2>Waiting for an answer or a decision</h2>${total ? `<span class="pill">${total}</span>` : ""}</div>` +
         (list.length ? `<ul class="rows">${(S.allNeeds ? list : list.slice(0, 5)).map((x) => `<li>${badge(x.page || KIND[x.kind])}<div class="grow"><b>${esc(x.title)}</b><span class="quiet">${esc(x.why)}</span></div>${x.page ? `<a class="btn" href="#${x.page}">${x.act}</a>` : `<button class="btn" data-act="open" data-kind="${x.kind}" data-id="${esc(x.id)}">${x.act}</button>`}</li>`).join("")}</ul>` : `<p class="empty">Nothing is waiting. New messages, late payments and stuck projects show up here.</p>`) +
         `${list.length > 5 ? `<button class="link" data-act="all-needs">${S.allNeeds ? "Show less" : `Show ${list.length - 5} more`}</button>` : ""}</section>` +
-        (owner() ? `<section class="sec"><div class="sec-top"><h2>Latest changes</h2><a href="#activity">See all</a></div><ul class="rows">${feed().filter((x) => !x.customer).slice(0, 5).map((x) => feedRow(x, true)).join("")}</ul></section>` : "") + "</div>";
+        (owner() ? `<section class="sec"><div class="sec-top"><h2>Latest changes</h2><a href="#activity">See all</a></div><ul class="rows">${feed().filter((x) => !x.customer && !x.login).slice(0, 5).map((x) => feedRow(x, true)).join("")}</ul></section>` : "") + "</div>";
     },
     customers() {
       const all = S.recs.crm, lost = all.filter((r) => stageOf(r) === "lost");
@@ -273,7 +273,7 @@
     },
     website() {
       const seg = (name, now, opts) => `<div class="seg" role="group" aria-label="${name}">${opts.map(([v, t]) => `<button data-act="${name}" data-v="${v}" aria-pressed="${String(v) === String(now)}">${t}</button>`).join("")}</div>`;
-      const top = head("Website", "How many people visit our website, and what they do there.", `<div class="filters">${seg("range", S.range, [[7, "7 days"], [28, "28 days"], [90, "90 days"]])}<label class="sr" for="aud">Whose visits</label><select id="aud">${[["external", "Real visitors"], ["internal", "Our own visits"], ["bot", "Robots"], ["all", "Everything"]].map(([v, t]) => `<option value="${v}"${v === S.who ? " selected" : ""}>${t}</option>`).join("")}</select></div>`);
+      const top = head("Website", "How many people visit our website, and what they do there.", `<div class="filters">${seg("range", S.range, [[7, "7 days"], [28, "28 days"], [90, "90 days"]])}<label class="sr" for="aud">Whose visits</label><select id="aud">${[["external", "Outside visitors"], ["internal", "Our own visits"], ["bot", "Robots"], ["all", "Everything"]].map(([v, t]) => `<option value="${v}"${v === S.who ? " selected" : ""}>${t}</option>`).join("")}</select></div>`);
       const d = S.view;
       if (!d) { loadSite(); return top + `<p class="skel">Loading visits…</p>`; }
       if (d.failed) return top + `<section class="sec"><p class="empty">${esc(d.failed)}<br><button class="btn" data-act="range" data-v="${S.range}">Try again</button></p></section>`;
@@ -299,9 +299,9 @@
       const f = S.feedWho || "", l = all.filter((x) => !f || (f === "*ai" ? x.ai : f === "*people" ? !x.ai && !x.customer : f === "*customers" ? x.customer : x.who === f)), shown = l.slice(0, S.feedMax || 60);
       const opt = (v, n) => `<option value="${esc(v)}"${v === f ? " selected" : ""}>${esc(n)}</option>`;
       const groups = {}; for (const x of shown) (groups[iso(new Date(x.at))] ||= []).push(x);
-      const week = plus(-6), recent = all.filter((x) => iso(new Date(x.at)) >= week), cards = [...people.map((n) => [n, false]), ...ais.map((n) => [n, true])].map(([n, ai]) => ({ n, ai, c: recent.filter((x) => x.who === n && !x.customer).length, last: all.find((x) => x.who === n && !x.customer) || (S.web?.who || []).filter((x) => x.who === n).map((x) => ({ at: x.last }))[0] })).filter((x) => x.last);
+      const week = plus(-6), recent = all.filter((x) => iso(new Date(x.at)) >= week), cards = [...people.map((n) => [n, false]), ...ais.map((n) => [n, true])].map(([n, ai]) => ({ n, ai, c: recent.filter((x) => x.who === n && !x.customer && !x.login).length, last: all.find((x) => x.who === n && !x.customer) || (S.web?.who || []).filter((x) => x.who === n).map((x) => ({ at: x.last }))[0] })).filter((x) => x.last);
       return head("Activity", "Who changed what, and when. People and AI helpers.", `<div class="filters"><label class="sr" for="feedwho">Show changes of</label><select id="feedwho">${opt("", "Everyone")}${opt("*people", "Only people")}${opt("*ai", "Only AI")}${opt("*customers", "Messages from customers")}${[...people, ...ais].map((n) => opt(n, n)).join("")}</select><button class="btn main" data-act="log-work">Write down work</button></div>`) +
-        `<div class="whos">${cards.map((x) => `<button data-act="feed-who" data-name="${esc(x.n)}" aria-pressed="${x.n === f}">${x.ai ? '<span class="face ai" aria-hidden="true">AI</span>' : face(x.n)}<span><b>${esc(x.n)}</b><small>${x.c ? `${plural(x.c, "change")} in 7 days` : `Last change: ${lower(ago(x.last.at))}`}</small></span></button>`).join("")}</div>` +
+        `<div class="whos">${cards.map((x) => `<button data-act="feed-who" data-name="${esc(x.n)}" aria-pressed="${x.n === f}">${x.ai ? '<span class="face ai" aria-hidden="true">AI</span>' : face(x.n)}<span><b>${esc(x.n)}</b><small>${x.c ? `${plural(x.c, "change")} in 7 days` : `${x.last.login ? "Logged in" : "Last change"}: ${lower(ago(x.last.at))}`}</small></span></button>`).join("")}</div>` +
         (S.web?.problem ? `<p class="empty">${esc(S.web.problem)}</p>` : "") +
         `<section class="sec feed">${shown.length ? Object.entries(groups).map(([d, x]) => `<h2>${nice(d)}</h2><ul class="rows">${x.map((y) => feedRow(y)).join("")}</ul>`).join("") : '<p class="empty">Nothing here yet.</p>'}</section>` +
         (l.length > shown.length || (S.web?.total || 0) > (S.web?.items || []).length ? `<button class="btn" data-act="feed-more">Show older changes</button>` : "");
@@ -342,6 +342,9 @@
   const WORD = { crm: "customer", delivery: "project", finance: "invoice or bill", tasks: "task", evidence: "file", knowledge: "note", decisions: "note", history: "work day" };
   const didText = (a, t) => {
     const w = WORD[a.target_module] || "entry", it = `the ${w}${t ? ` ${esc(t)}` : ""}`;
+    if (a.action === "login") return "logged in";
+    if (a.action === "password") return "chose a new password";
+    if (a.action === "email") return "confirmed their email for a new password";
     if (a.action === "restore") return "put a safety copy back";
     if (a.action === "log") return a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">${esc(a.what)}</a>` : esc(a.what);
     const say = { finished: `finished ${it}`, reopened: `opened ${it} again`, paid: `marked ${it} as paid`, stage: `moved ${it} to ${esc(stageName(a.detail))}`, state: `marked ${it} as ${esc((STATES.find((s) => s[0] === a.detail)?.[1] || "changed").toLowerCase())}`, step: `finished the step “${esc(a.detail)}” in ${esc(t || "a project")}`, "step-new": `added the step “${esc(a.detail)}” to ${esc(t || "a project")}`, "step-gone": `removed the step “${esc(a.detail)}” from ${esc(t || "a project")}`, "step-who": `gave the step “${esc(a.detail)}, in ${esc(t || "a project")}`, "step-open": `opened the step “${esc(a.detail)}” in ${esc(t || "a project")} again`, note: `wrote a note on ${it}`, given: `gave ${it} to ${esc(a.detail)}` }[a.did];
@@ -373,7 +376,7 @@
   };
   // Everything that happened, newest first: the dashboard, the website, and messages from customers.
   const feed = () => [
-    ...S.audit.map((r) => ({ who: r.data.actor_name && r.data.actor_name !== "Owner" ? r.data.actor_name : "Spare key", ai: Boolean(r.data.ai), at: r.created_at, html: didText(r.data, r.data.title || find(r.data.target_module, r.data.target_id)?.data.title), where: r.data.action === "log" ? r.data.where || "Other work" : "Dashboard" })),
+    ...S.audit.map((r) => ({ who: r.data.actor_name && r.data.actor_name !== "Owner" ? r.data.actor_name : "Spare key", ai: Boolean(r.data.ai), at: r.created_at, login: r.data.action === "login", html: didText(r.data, r.data.title || find(r.data.target_module, r.data.target_id)?.data.title), where: r.data.action === "log" ? r.data.where || "Other work" : "Dashboard" })),
     ...(S.web?.items || []).map((x) => ({ who: x.who, ai: x.ai, at: x.at, html: `<a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.what)}</a>`, where: x.repo ? `Code: ${x.repo}` : "Website" })),
     ...(S.site?.leads?.items || []).filter((l) => !l.junk).map((l) => ({ who: l.name || l.company || "Someone", customer: true, at: l.submitted_at, html: `wrote to us with the form “${esc(FORMS[l.source] || "Website")}”`, where: "Website form" })),
     ...(S.mail?.items || []).filter((m) => !m.junk).map((m) => ({ who: m.name || m.email, customer: true, at: m.received_at, html: `sent an email: ${esc(m.subject || "No subject")}`, where: "Email" })),
@@ -682,6 +685,14 @@
   });
   const tip = (g) => { const c = g.closest(".chart"); $(".tip", c)?.remove(); const x = Math.min(92, Math.max(8, Number(g.dataset.x))); c.insertAdjacentHTML("beforeend", `<span class="tip" style="left:${x}%">${esc(g.dataset.tip)}</span>`); };
   document.addEventListener("pointerover", (e) => { const g = e.target.closest?.("[data-tip]"); if (g) tip(g); else $(".tip")?.remove(); });
+  // An open page moves to a newer version of the dashboard by itself, but never while someone is writing.
+  const mine0 = /v=(\d+)/.exec(document.querySelector('script[src*="aics-office"]').src)?.[1];
+  const newer = async () => {
+    if (document.visibilityState !== "visible" || dlg.open || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName || "")) return;
+    try { const now = /aics-office\.js\?v=(\d+)/.exec(await (await fetch(location.pathname, { cache: "no-store" })).text())?.[1]; if (S.id && now && mine0 && Number(now) > Number(mine0) && !dlg.open) location.reload(); } catch {}
+  };
+  setInterval(newer, 5 * 6e4);
+  document.addEventListener("visibilitychange", newer);
   // Fresh numbers when someone comes back to the page after a while.
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.id && !dlg.open && Date.now() - S.loadedAt > 12e4) guard(async () => { await loadAll(); S.view = null; if (!dlg.open) draw(); }); });
 

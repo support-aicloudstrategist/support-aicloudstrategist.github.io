@@ -1,4 +1,5 @@
 import { authorizeInternal, sha256Hex, type InternalAuthEnv } from "./_lib/internal-auth";
+import { logPerson } from "./_lib/person-log";
 import { isLockedOut, recordFailure } from "./_lib/login-guard";
 import { checkPassword, hashPassword, passwordProblem, randomToken } from "./_lib/password";
 import { canSend, sendMail, testBase, type SendEnv } from "./_lib/send-mail";
@@ -64,6 +65,7 @@ export const onRequestPut: PagesFunction<ResetEnv> = async ({ request, env, wait
       db.prepare("DELETE FROM internal_links WHERE user_id = ?").bind(link.id),
     ]);
     if (link.reset_email && link.reset_email !== link.value && canSend(env)) waitUntil(sendMail(env, link.reset_email, "Your email for the company office was changed", `Hello ${link.name},\n\nLinks for a new password now go to another address, not this one.\n\nIf this was not you, change your password now and tell the other owner.\n\nAICloudStrategist`).catch((error) => console.error("notice could not be sent", error)));
+    waitUntil(logPerson(db, link, "email"));
     return json({ ok: true, purpose: "email", email: link.value });
   }
   if (body.new_password === undefined) return json({ ok: true, purpose: "password", login_id: link.login_id });
@@ -79,6 +81,7 @@ export const onRequestPut: PagesFunction<ResetEnv> = async ({ request, env, wait
     db.prepare("DELETE FROM internal_links WHERE user_id = ?").bind(link.id),
     db.prepare("INSERT INTO internal_sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)").bind(await sha256Hex(token), link.id, new Date(now).toISOString(), new Date(now + 7 * 24 * HOUR_MS).toISOString()),
   ]);
+  waitUntil(logPerson(db, link, "password"));
   if (link.reset_email && canSend(env)) waitUntil(sendMail(env, link.reset_email, "Your password was changed", `Hello ${link.name},\n\nYour password for the company office was just changed. Every other device was logged out.\n\nIf this was not you, tell the other owner at once.\n\nAICloudStrategist`).catch((error) => console.error("notice could not be sent", error)));
   return json({ ok: true, purpose: "password", token });
 };

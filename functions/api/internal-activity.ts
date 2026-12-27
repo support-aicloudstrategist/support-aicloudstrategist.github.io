@@ -1,8 +1,9 @@
+import notes from "./_lib/change-notes.json";
 import past from "./_lib/past-changes.json";
 import { authorizeInternal, canAccessCompany, type InternalAuthEnv } from "./_lib/internal-auth";
 
 type Env = InternalAuthEnv & { GITHUB_TOKEN?: string };
-type Raw = { id: string; what: string; at: string; signed: string[] };
+type Raw = { id: string; what: string; at: string; signed: string[]; parts?: string[] };
 
 const REPO = "support-aicloudstrategist/support-aicloudstrategist.github.io";
 const CACHE = "internal:website-changes:v3";
@@ -13,6 +14,11 @@ const clean = (value: unknown, max: number) => String(value ?? "").replace(/\s+/
 
 // Everything up to 27 December 2026, from all company repositories, read once: [id, time, who, is it an AI, what, repository].
 const PAST = past as unknown as [string, string, string, number, string, string][];
+
+// One publish often holds many changes. These lists name them, for publishes that did not list them themselves.
+const NOTES = notes as Record<string, string[]>;
+/** Lines such as "- Made the menu larger" under the title of a publish. */
+const partsOf = (message: string) => message.split("\n").slice(1).map((line) => /^\s*[-*] +(.+)$/.exec(line)?.[1] || "").filter(Boolean).map((line) => clean(line, 200)).slice(0, 40);
 
 // AI helpers sign their website changes, either as the author or in a "Co-Authored-By" line.
 const HELPERS: [RegExp, string][] = [[/\bclaude\b/i, "Claude"], [/\bcursor/i, "Cursor"], [/\bhermes\b/i, "Hermes"], [/\bcodex\b/i, "Codex"], [/chat ?gpt|openai/i, "ChatGPT"], [/\bcopilot\b/i, "Copilot"], [/\bgemini\b/i, "Gemini"], [/\bdevin\b/i, "Devin"], [/openclaw/i, "OpenClaw"], [/paperclip/i, "Paperclip"]];
@@ -44,7 +50,7 @@ async function readPage(env: Env, page: number): Promise<Raw[]> {
   if (!response.ok) throw new Error(`status ${response.status}`);
   return ((await response.json()) as any[]).map((row) => {
     const message = String(row?.commit?.message || "");
-    return { id: String(row.sha), what: clean(message.split("\n")[0], 200), at: String(row?.commit?.author?.date || ""), signed: [...Array.from(message.matchAll(/^co-authored-by:\s*(.+)$/gim), (match) => match[1].trim()), String(row?.commit?.author?.name || "")] };
+    return { id: String(row.sha), what: clean(message.split("\n")[0], 200), parts: partsOf(message), at: String(row?.commit?.author?.date || ""), signed: [...Array.from(message.matchAll(/^co-authored-by:\s*(.+)$/gim), (match) => match[1].trim()), String(row?.commit?.author?.name || "")] };
   });
 }
 
@@ -56,7 +62,7 @@ async function readFeed(): Promise<Raw[]> {
   return (await response.text()).split("<entry>").slice(1).map((entry) => {
     const pick = (tag: string) => new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`).exec(entry)?.[1] || "";
     const message = plain(plain(pick("content")));
-    return { id: pick("id").split("/").pop() || "", what: clean(message.split("\n").find((line) => line.trim()) || pick("title"), 200), at: pick("updated"), signed: [...Array.from(message.matchAll(/^\s*co-authored-by:\s*(.+)$/gim), (match) => match[1].trim()), plain(pick("name"))] };
+    return { id: pick("id").split("/").pop() || "", what: clean(message.split("\n").find((line) => line.trim()) || pick("title"), 200), parts: partsOf(message.trim()), at: pick("updated"), signed: [...Array.from(message.matchAll(/^\s*co-authored-by:\s*(.+)$/gim), (match) => match[1].trim()), plain(pick("name"))] };
   }).filter((row) => row.id && row.at);
 }
 
@@ -91,10 +97,14 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const added = (helpers?.results || []).map((row) => row.name).filter((name) => name.length > 1);
   const { items, problem } = await newChanges(env);
   const owner = REPO.split("/")[0];
-  const all = [
-    ...items.map((row) => ({ id: row.id, ...whoMade(row.signed, added), what: row.what, at: row.at, repo: "", link: `https://github.com/${REPO}/commit/${row.id}` })),
-    ...PAST.map(([id, at, name, ai, what, repo]) => ({ id, who: name, ai: Boolean(ai), what, at, repo, link: `https://github.com/${owner}/${repo || REPO.split("/")[1]}/commit/${id}` })),
+  const published = [
+    ...items.map((row) => ({ id: row.id, parts: row.parts, ...whoMade(row.signed, added), what: row.what, at: row.at, repo: "", link: `https://github.com/${REPO}/commit/${row.id}` })),
+    ...PAST.map(([id, at, name, ai, what, repo]) => ({ id, parts: undefined as string[] | undefined, who: name, ai: Boolean(ai), what, at, repo, link: `https://github.com/${owner}/${repo || REPO.split("/")[1]}/commit/${id}` })),
   ];
+  const all = published.flatMap(({ parts, ...row }) => {
+    const list = NOTES[row.id.slice(0, 12)] || parts || [];
+    return list.length ? list.map((what) => ({ ...row, what })) : [row];
+  });
   const who = new Map<string, { who: string; ai: boolean; count: number; last: string }>();
   for (const row of all) {
     const one = who.get(row.who);
