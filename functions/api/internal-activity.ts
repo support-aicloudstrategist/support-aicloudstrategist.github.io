@@ -3,11 +3,12 @@ import past from "./_lib/past-changes.json";
 import { authorizeInternal, canAccessCompany, type InternalAuthEnv } from "./_lib/internal-auth";
 
 type Env = InternalAuthEnv & { GITHUB_TOKEN?: string };
-type Raw = { id: string; what: string; at: string; signed: string[]; parts?: string[] };
+type Raw = { id: string; what: string; at: string; signed: string[]; parts?: string[]; repo?: string; draft?: string };
 
 const REPO = "support-aicloudstrategist/support-aicloudstrategist.github.io";
 const CACHE = "internal:website-changes:v3";
-const FRESH_MS = 60 * 1000;
+const WORK = "internal:work-log:v1";
+const FRESH_S = 45;
 const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers });
 const clean = (value: unknown, max: number) => String(value ?? "").replace(/\s+/g, " ").trim().slice(0, max);
@@ -55,29 +56,55 @@ async function readPage(env: Env, page: number): Promise<Raw[]> {
 }
 
 /** GitHub limits how often it may be asked. This feed has no such limit but holds only the newest 20 changes. */
-async function readFeed(): Promise<Raw[]> {
-  const response = await fetch(`https://github.com/${REPO}/commits/main.atom`, { headers: { "User-Agent": "office-dashboard" }, signal: AbortSignal.timeout(8000) });
+async function readFeed(repo = "", branch = ""): Promise<Raw[]> {
+  const response = await fetch(`https://github.com/${repo ? `${REPO.split("/")[0]}/${repo}` : REPO}/commits/${(branch || "main").split("/").map(encodeURIComponent).join("/")}.atom`, { headers: { "User-Agent": "office-dashboard" }, signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error(`feed status ${response.status}`);
   const plain = (text = "") => text.replace(/<[^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
   return (await response.text()).split("<entry>").slice(1).map((entry) => {
     const pick = (tag: string) => new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`).exec(entry)?.[1] || "";
     const message = plain(plain(pick("content")));
-    return { id: pick("id").split("/").pop() || "", what: clean(message.split("\n").find((line) => line.trim()) || pick("title"), 200), parts: partsOf(message.trim()), at: pick("updated"), signed: [...Array.from(message.matchAll(/^\s*co-authored-by:\s*(.+)$/gim), (match) => match[1].trim()), plain(pick("name"))] };
+    return { id: pick("id").split("/").pop() || "", what: clean(message.split("\n").find((line) => line.trim()) || pick("title"), 200), parts: partsOf(message.trim()), at: pick("updated"), signed: [...Array.from(message.matchAll(/^\s*co-authored-by:\s*(.+)$/gim), (match) => match[1].trim()), plain(pick("name"))], ...(repo ? { repo } : {}) };
   }).filter((row) => row.id && row.at);
 }
 
-/** Website changes newer than the kept past. Each one is saved, so it stays even when GitHub no longer lists it. */
+/** Every branch of a code folder with its newest change. An AI often works on its own branch first. This list has no limit either. */
+async function branches(repo: string): Promise<[string, string][]> {
+  const response = await fetch(`https://github.com/${REPO.split("/")[0]}/${repo}.git/info/refs?service=git-upload-pack`, { headers: { "User-Agent": "git/2.45.0" }, signal: AbortSignal.timeout(8000) });
+  if (!response.ok) throw new Error(`branches status ${response.status}`);
+  return Array.from((await response.text()).matchAll(/([0-9a-f]{40}) refs\/heads\/([^\n\0]+)/g), (match) => [match[2], match[1]] as [string, string]);
+}
+
+/** The names of all code folders of the company, so a new one is found by itself. */
+async function folders(env: Env): Promise<string[]> {
+  const response = await fetch(`https://api.github.com/users/${REPO.split("/")[0]}/repos?per_page=100&sort=pushed`, {
+    headers: { Accept: "application/vnd.github+json", "User-Agent": "office-dashboard", ...(env.GITHUB_TOKEN ? { Authorization: `Bearer ${env.GITHUB_TOKEN}` } : {}) },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error(`folders status ${response.status}`);
+  return ((await response.json()) as any[]).map((row) => String(row.name));
+}
+
+/** Changes in the website and in every other code folder, newer than the kept past. Each one is saved, so it stays even when GitHub no longer lists it. */
 async function newChanges(env: Env): Promise<{ items: Raw[]; problem?: string }> {
   const store = env.AICS_INTERNAL_OS;
-  const saved = await store?.get<{ at: number; items: Raw[] }>(CACHE, "json").catch(() => null);
-  if (saved && Date.now() - saved.at < FRESH_MS) return { items: saved.items };
+  const saved = await store?.get<{ at: number; items: Raw[]; repos?: string[] }>(CACHE, "json").catch(() => null);
+  // This short note says that GitHub was asked a moment ago. It costs no storage write.
+  const asked = new Request("https://office.internal/website-changes-asked"), notes = (caches as unknown as { default: Cache }).default;
+  if (saved && await notes.match(asked).catch(() => null)) return { items: saved.items };
   try {
-    const known = new Set([...PAST.slice(0, 400).map((row) => row[0]), ...(saved?.items || []).map((row) => row.id.slice(0, 12))]);
+    const known = new Set([...PAST.map((row) => row[0]), ...(saved?.items || []).map((row) => row.id.slice(0, 12))]);
+    const main = REPO.split("/")[1], seen = await folders(env).catch(() => [] as string[]);
+    const repos = Array.from(new Set([...seen, ...PAST.map((row) => row[5]).filter(Boolean), ...(saved?.repos || [])])).filter((name) => name !== main).slice(0, 35);
+    // Only a branch whose newest change we have not seen is read, at most 15 at a time. The rest follow on the next look.
+    const others = Promise.all([main, ...repos].map(async (name) => (await branches(name).catch(() => [])).filter(([branch, head]) => !(name === main && branch === "main") && !known.has(head.slice(0, 12))).map(([branch]) => [name, branch] as const)))
+      .then((lists) => Promise.all(lists.flat().slice(0, 15).map(([name, branch]) => readFeed(name, branch).then((rows) => rows.map((row) => ({ ...row, repo: name === main ? "" : name, draft: branch }))).catch(() => [] as Raw[]))));
     let latest: Raw[], full = true;
     try { latest = await readPage(env, 1); } catch { latest = await readFeed(); full = false; }
     for (let page = 2; full && page <= 10 && !latest.some((row) => known.has(row.id.slice(0, 12))); page += 1) latest.push(...await readPage(env, page));
-    const items = [...latest.filter((row) => !known.has(row.id.slice(0, 12))), ...(saved?.items || [])];
-    await store?.put(CACHE, JSON.stringify({ at: Date.now(), items })).catch(() => {});
+    const fresh = [...latest, ...(await others).flat()].filter((row) => { const id = row.id.slice(0, 12); return !known.has(id) && known.add(id); });
+    const items = [...fresh, ...(saved?.items || [])].sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+    if (fresh.length || !saved || repos.length > (saved.repos || []).length) await store?.put(CACHE, JSON.stringify({ at: Date.now(), items, repos })).catch(() => {});
+    await notes.put(asked, new Response("1", { headers: { "Cache-Control": `max-age=${FRESH_S}` } })).catch(() => {});
     return { items };
   } catch (error) {
     console.error("website changes could not be read", error);
@@ -97,10 +124,16 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const added = (helpers?.results || []).map((row) => row.name).filter((name) => name.length > 1);
   const { items, problem } = await newChanges(env);
   const owner = REPO.split("/")[0];
-  const published = [
-    ...items.map((row) => ({ id: row.id, parts: row.parts, ...whoMade(row.signed, added), what: row.what, at: row.at, repo: "", link: `https://github.com/${REPO}/commit/${row.id}` })),
+  // Work done on a separate branch shows once: when the same change reaches the main line, only that one stays.
+  const main = new Set([...items.filter((row) => !row.draft).map((row) => `${row.repo || ""}|${row.what.slice(0, 60).toLowerCase()}`), ...PAST.map((row) => `${row[5]}|${row[4].slice(0, 60).toLowerCase()}`)]);
+  const published: { id: string; parts?: string[]; who: string; ai: boolean; what: string; at: string; repo: string; link: string; where?: string }[] = [
+    ...items.filter((row) => !row.draft || !main.has(`${row.repo || ""}|${row.what.slice(0, 60).toLowerCase()}`)).map((row) => ({ id: row.id, parts: row.parts, ...whoMade(row.signed, added), what: row.what, at: row.at, repo: row.repo || "", ...(row.draft ? { where: `${row.repo ? `Code: ${row.repo}` : "Website"}, on a separate branch` } : {}), link: `https://github.com/${owner}/${row.repo || REPO.split("/")[1]}/commit/${row.id}` })),
     ...PAST.map(([id, at, name, ai, what, repo]) => ({ id, parts: undefined as string[] | undefined, who: name, ai: Boolean(ai), what, at, repo, link: `https://github.com/${owner}/${repo || REPO.split("/")[1]}/commit/${id}` })),
   ];
+  // Work an AI did outside the code, or left unpublished on a computer. It is kept in private storage, never in the code.
+  const work = (await env.AICS_INTERNAL_OS?.get<{ at: string; who: string; what: string; where: string }[]>(WORK, "json").catch(() => null)) || [];
+  published.push(...work.map((row, index) => ({ id: `work-${index}`, parts: undefined as string[] | undefined, who: row.who, ai: true, what: row.what, at: row.at, repo: "", link: "", where: row.where })));
+  published.sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
   const all = published.flatMap(({ parts, ...row }) => {
     const list = NOTES[row.id.slice(0, 12)] || parts || [];
     return list.length ? list.map((what) => ({ ...row, what })) : [row];

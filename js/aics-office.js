@@ -379,7 +379,7 @@
   // Everything that happened, newest first: the dashboard, the website, and messages from customers.
   const feed = () => [
     ...S.audit.map((r) => ({ who: r.data.actor_name && r.data.actor_name !== "Owner" ? r.data.actor_name : "Spare key", ai: Boolean(r.data.ai), at: r.created_at, login: r.data.action === "login", html: didText(r.data, r.data.title || find(r.data.target_module, r.data.target_id)?.data.title), where: r.data.action === "log" ? r.data.where || "Other work" : "Dashboard" })),
-    ...(S.web?.items || []).map((x) => ({ who: x.who, ai: x.ai, at: x.at, link: x.link, html: `<a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.what)}</a>`, where: x.repo ? `Code: ${x.repo}` : "Website" })),
+    ...(S.web?.items || []).map((x) => ({ who: x.who, ai: x.ai, at: x.at, link: x.link, html: x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.what)}</a>` : esc(x.what), where: x.where || (x.repo ? `Code: ${x.repo}` : "Website") })),
     ...(S.site?.leads?.items || []).filter((l) => !l.junk).map((l) => ({ who: l.name || l.company || "Someone", customer: true, at: l.submitted_at, html: `wrote to us with the form “${esc(FORMS[l.source] || "Website")}”`, where: "Website form" })),
     ...(S.mail?.items || []).filter((m) => !m.junk).map((m) => ({ who: m.name || m.email, customer: true, at: m.received_at, html: `sent an email: ${esc(m.subject || "No subject")}`, where: "Email" })),
   ].filter((x) => Date.parse(x.at)).sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
