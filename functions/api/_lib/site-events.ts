@@ -261,15 +261,25 @@ export function foldDay(day: string, events: SiteEvent[], now = Date.now()): Day
   return agg;
 }
 
+type StoredRow = { id: string; day: string; received_at: string; name: string; path: string; session: string; props: string };
+
+/** All days in one question. Asking day by day made a 90-day report wait for 90 answers in a row. */
 export async function loadStoredDays(db: D1Database, days: string[]): Promise<DayAgg[]> {
-  const out: DayAgg[] = [];
-  for (const day of days) {
+  if (!days.length) return [];
+  const sorted = [...days].sort(), wanted = new Set(days), byDay = new Map<string, SiteEvent[]>();
+  const page = 5000;
+  for (let from = 0; ; from += page) {
     const rows = await db
-      .prepare("SELECT id, received_at, name, path, session, props FROM site_events WHERE day = ? ORDER BY received_at")
-      .bind(day)
-      .all<{ id: string; received_at: string; name: string; path: string; session: string; props: string }>();
-    const events = (rows.results || []).map((row) => ({ ...row, event_id: row.id, props: JSON.parse(row.props || "{}") as Record<string, string> }));
-    if (events.length) out.push(foldDay(day, events));
+      .prepare("SELECT id, day, received_at, name, path, session, props FROM site_events WHERE day >= ? AND day <= ? ORDER BY day, received_at, id LIMIT ? OFFSET ?")
+      .bind(sorted[0], sorted[sorted.length - 1], page, from)
+      .all<StoredRow>();
+    const list = rows.results || [];
+    for (const { day, ...row } of list) {
+      if (!wanted.has(day)) continue;
+      if (!byDay.has(day)) byDay.set(day, []);
+      byDay.get(day)!.push({ ...row, event_id: row.id, props: JSON.parse(row.props || "{}") as Record<string, string> } as SiteEvent);
+    }
+    if (list.length < page) break;
   }
-  return out;
+  return days.filter((day) => byDay.has(day)).map((day) => foldDay(day, byDay.get(day)!));
 }
