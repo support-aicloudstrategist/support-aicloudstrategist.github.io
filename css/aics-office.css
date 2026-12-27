@@ -274,3 +274,8 @@ dialog.small { margin: auto; height: auto; width: min(440px, calc(100vw - 32px))
 .rows .grow a { color: inherit; text-decoration-color: var(--line-2); }
 .feed time { color: var(--soft); font-size: 14px; min-width: 48px; }
 @media (max-width: 760px) { .whos { grid-template-columns: 1fr 1fr; gap: 8px; } .whos button { padding: 11px; gap: 9px; } }
+.login[hidden] { display: none; }
+.old { margin: -4px 0 16px; } .old .whos { margin: 6px 0 0; }
+.rows > li.many { align-items: flex-start; }
+.many ul { list-style: none; margin: 6px 0 2px; padding: 0; } .many ul li { position: relative; padding: 3px 0 3px 16px; } .many ul li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 5px; height: 5px; border-radius: 50%; background: var(--line-2); }
+.many .grow > .quiet { display: inline; margin-left: 6px; }

@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const KEY = "aics_report_token_v1", MARK = "aics_traffic_mark_v1", COMPANY = "aics_office_company_v1";
+  const KEY = "aics_report_token_v1", SEEN = "aics_office_seen", MARK = "aics_traffic_mark_v1", COMPANY = "aics_office_company_v1";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const store = { get: (k) => { try { return sessionStorage.getItem(k) || ""; } catch { return ""; } }, set: (k, v) => { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch {} } };
@@ -299,11 +299,13 @@
       const f = S.feedWho || "", l = all.filter((x) => !f || (f === "*ai" ? x.ai : f === "*people" ? !x.ai && !x.customer : f === "*customers" ? x.customer : x.who === f)), shown = l.slice(0, S.feedMax || 60);
       const opt = (v, n) => `<option value="${esc(v)}"${v === f ? " selected" : ""}>${esc(n)}</option>`;
       const groups = {}; for (const x of shown) (groups[iso(new Date(x.at))] ||= []).push(x);
-      const week = plus(-6), recent = all.filter((x) => iso(new Date(x.at)) >= week), cards = [...people.map((n) => [n, false]), ...ais.map((n) => [n, true])].map(([n, ai]) => ({ n, ai, c: recent.filter((x) => x.who === n && !x.customer && !x.login).length, last: all.find((x) => x.who === n && !x.customer) || (S.web?.who || []).filter((x) => x.who === n).map((x) => ({ at: x.last }))[0] })).filter((x) => x.last);
+      const cards = [...people.map((n) => [n, false]), ...ais.map((n) => [n, true])].map(([n, ai]) => ({ n, ai, last: all.find((x) => x.who === n && !x.customer) || (S.web?.who || []).filter((x) => x.who === n).map((x) => ({ at: x.last }))[0] })).filter((x) => x.last).sort((a, b) => Date.parse(b.last.at) - Date.parse(a.last.at));
+      const team = (x) => S.users.some((u) => u.name === x.n) || Date.now() - Date.parse(x.last.at) < 30 * 864e5 || x.n === f, quiet = cards.filter((x) => !team(x));
+      const card = (x) => `<button data-act="feed-who" data-name="${esc(x.n)}" aria-pressed="${x.n === f}">${x.ai ? '<span class="face ai" aria-hidden="true">AI</span>' : face(x.n)}<span><b>${esc(x.n)}</b><small>${x.last.login ? "Logged in" : "Last change"} ${lower(ago(x.last.at))}</small></span></button>`;
       return head("Activity", "Who changed what, and when. People and AI helpers.", `<div class="filters"><label class="sr" for="feedwho">Show changes of</label><select id="feedwho">${opt("", "Everyone")}${opt("*people", "Only people")}${opt("*ai", "Only AI")}${opt("*customers", "Messages from customers")}${[...people, ...ais].map((n) => opt(n, n)).join("")}</select><button class="btn main" data-act="log-work">Write down work</button></div>`) +
-        `<div class="whos">${cards.map((x) => `<button data-act="feed-who" data-name="${esc(x.n)}" aria-pressed="${x.n === f}">${x.ai ? '<span class="face ai" aria-hidden="true">AI</span>' : face(x.n)}<span><b>${esc(x.n)}</b><small>${x.c ? `${plural(x.c, "change")} in 7 days` : `${x.last.login ? "Logged in" : "Last change"}: ${lower(ago(x.last.at))}`}</small></span></button>`).join("")}</div>` +
+        `<div class="whos">${cards.filter(team).map(card).join("")}</div>${quiet.length ? `<details class="old"><summary>No change in the last 30 days (${quiet.length})</summary><div class="whos">${quiet.map(card).join("")}</div></details>` : ""}` +
         (S.web?.problem ? `<p class="empty">${esc(S.web.problem)}</p>` : "") +
-        `<section class="sec feed">${shown.length ? Object.entries(groups).map(([d, x]) => `<h2>${nice(d)}</h2><ul class="rows">${x.map((y) => feedRow(y)).join("")}</ul>`).join("") : '<p class="empty">Nothing here yet.</p>'}</section>` +
+        `<section class="sec feed">${shown.length ? Object.entries(groups).map(([d, x]) => `<h2>${nice(d)}</h2><ul class="rows">${publishes(x).map((y) => y.length > 1 ? feedGroup(y) : feedRow(y[0])).join("")}</ul>`).join("") : '<p class="empty">Nothing here yet.</p>'}</section>` +
         (l.length > shown.length || (S.web?.total || 0) > (S.web?.items || []).length ? `<button class="btn" data-act="feed-more">Show older changes</button>` : "");
     },
     settings() {
@@ -377,7 +379,7 @@
   // Everything that happened, newest first: the dashboard, the website, and messages from customers.
   const feed = () => [
     ...S.audit.map((r) => ({ who: r.data.actor_name && r.data.actor_name !== "Owner" ? r.data.actor_name : "Spare key", ai: Boolean(r.data.ai), at: r.created_at, login: r.data.action === "login", html: didText(r.data, r.data.title || find(r.data.target_module, r.data.target_id)?.data.title), where: r.data.action === "log" ? r.data.where || "Other work" : "Dashboard" })),
-    ...(S.web?.items || []).map((x) => ({ who: x.who, ai: x.ai, at: x.at, html: `<a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.what)}</a>`, where: x.repo ? `Code: ${x.repo}` : "Website" })),
+    ...(S.web?.items || []).map((x) => ({ who: x.who, ai: x.ai, at: x.at, link: x.link, html: `<a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.what)}</a>`, where: x.repo ? `Code: ${x.repo}` : "Website" })),
     ...(S.site?.leads?.items || []).filter((l) => !l.junk).map((l) => ({ who: l.name || l.company || "Someone", customer: true, at: l.submitted_at, html: `wrote to us with the form “${esc(FORMS[l.source] || "Website")}”`, where: "Website form" })),
     ...(S.mail?.items || []).filter((m) => !m.junk).map((m) => ({ who: m.name || m.email, customer: true, at: m.received_at, html: `sent an email: ${esc(m.subject || "No subject")}`, where: "Email" })),
   ].filter((x) => Date.parse(x.at)).sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
@@ -385,6 +387,9 @@
   const allWeb = async () => { if (S.web && (S.web.total || 0) > S.web.items.length) S.web = await api("internal-activity", { params: { company: S.company, all: 1 } }); };
   const clock = (v) => new Date(v).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   const feedRow = (x, day) => `<li>${x.ai ? '<span class="face ai" aria-hidden="true">AI</span>' : face(x.who)}<div class="grow"><b>${esc(x.who)}</b> ${x.html}<span class="quiet">${line(day ? `${nice(iso(new Date(x.at)))}, ${clock(x.at)}` : "", x.where)}</span></div>${day ? "" : `<time class="right" datetime="${esc(x.at)}">${clock(x.at)}</time>`}</li>`;
+  // Changes that went live together stand together, under one name and one time.
+  const publishes = (l) => l.reduce((out, x) => { const g = out[out.length - 1]; if (x.link && g && g[0].link === x.link && g[0].who === x.who) g.push(x); else out.push([x]); return out; }, []);
+  const feedGroup = (g) => `<li class="many">${g[0].ai ? '<span class="face ai" aria-hidden="true">AI</span>' : face(g[0].who)}<div class="grow"><b>${esc(g[0].who)}</b> <span class="quiet">${line(g[0].where, plural(g.length, "change"))}</span><ul>${g.map((x) => `<li>${x.html}</li>`).join("")}</ul></div><time class="right" datetime="${esc(g[0].at)}">${clock(g[0].at)}</time></li>`;
   const history = (n, who) => S.audit.length ? `<ul class="rows">${S.audit.filter((r) => !who || r.data.actor_name === who).slice(0, n).map((r) => { const a = r.data; const t = a.title || find(a.target_module, a.target_id)?.data.title; return `<li>${face(a.actor_name || "Owner")}<div class="grow"><b>${esc(a.actor_name || "Owner")}</b> ${didText(a, t)}<span class="quiet">${ago(r.created_at)}</span></div></li>`; }).join("")}</ul>` : `<p class="empty">Every change will be listed here with the name of the person.</p>`;
 
   async function loadSite() {
@@ -573,12 +578,17 @@
   const pagesFor = () => Object.keys(PAGES).filter((p) => p !== "more" && (!PAGES[p].owner || owner()) && (!PAGES[p].area || can(PAGES[p].area)));
   const route = () => { const [p, ...x] = location.hash.slice(1).split("/"); return [VIEW[p] && (p === "more" || p === "search" || pagesFor().includes(p)) ? p : "home", decodeURIComponent(x.join("/"))]; };
   const companyOptions = () => S.id.companies.map((c) => `<option value="${c}"${c === S.company ? " selected" : ""}>${esc(COMPANIES[c] || c)}</option>`).join("");
-  function draw() {
-    const [p] = route(), list = pagesFor(), leads = S.recs.crm.filter((r) => r.lead).length, count = { home: needs().reduce((n, x) => n + x.n, 0), customers: leads + S.recs.crm.filter(newMail).length };
+  // The menu needs only the name and rights of the person, so it can stand before the lists arrive.
+  function frame() {
+    const [p] = route(), list = pagesFor(), crm = S.recs.crm || [], leads = crm.filter((r) => r.lead).length, count = { home: S.recs.crm ? needs().reduce((n, x) => n + x.n, 0) : 0, customers: leads + crm.filter(newMail).length };
     $("#nav").innerHTML = list.map((k, i) => `${GROUP[k] && GROUP[k] !== GROUP[list[i - 1]] ? `<span class="group">${GROUP[k]}</span>` : ""}<a href="#${k}"${k === p ? ' aria-current="page"' : ""}>${icon(k)}${PAGES[k].t}${count[k] ? `<span class="count" aria-label="${count[k]} waiting">${count[k]}</span>` : ""}</a>`).join("");
     const main = list.filter((k) => ["home", "customers", "projects", "money"].includes(k));
     $("#tabs").innerHTML = [...main, "more"].map((k) => `<a href="#${k}"${k === p || (k === "more" && !main.includes(p)) ? ' aria-current="page"' : ""}>${icon(k)}${PAGES[k].t}</a>`).join("");
     $("#company").innerHTML = companyOptions(); $("#who").innerHTML = person(S.id.name || "Owner");
+    return p;
+  }
+  function draw() {
+    const p = frame();
     const kinds = Object.keys(TYPES).filter(canAdd);
     // Pages with their own Add button do not need a second one.
     $(".menu-wrap").hidden = !kinds.length || ["customers", "projects", "money", "tasks", "files"].includes(p);
@@ -591,11 +601,12 @@
     const want = store.get(COMPANY);
     const out = await api("internal-session", { params: want ? { company: want } : {} }).catch((e) => { if (e.status === 403 && want) { store.set(COMPANY, ""); return api("internal-session"); } throw e; });
     S.id = out.identity; S.company = out.identity.active_company; S.ready = false; S.recs = {}; S.junk = []; S.site = S.view = S.mail = S.web = null;
-    $("#login").hidden = true; $("#app").hidden = false;
+    store.set(SEEN, JSON.stringify(S.id));
+    $("#login").hidden = true; $("#app").hidden = false; frame();
     $("#page").innerHTML = `<p class="skel">Loading…</p>`;
     try { await loadAll(); draw(); } catch (e) { if (e.status === 401 || e.status === 429) throw e; $("#page").innerHTML = `<section class="sec"><p class="empty">${esc(e.message)}<br><button class="btn" data-act="reload">Try again</button></p></section>`; }
   }
-  const leave = (why = "") => { store.set(KEY, ""); store.set(COMPANY, ""); close(); S.id = null; S.recs = {}; S.ready = false; S.site = S.view = S.mail = S.web = null; S.junk = []; S.users = []; S.audit = []; $("#page").innerHTML = ""; $("#nav").innerHTML = ""; document.body.append(toastEl); dlg.innerHTML = ""; $("#app").hidden = true; $("#login").hidden = false; $("#login-msg").textContent = why; mode("pass"); };
+  const leave = (why = "") => { store.set(KEY, ""); store.set(SEEN, ""); store.set(COMPANY, ""); close(); S.id = null; S.recs = {}; S.ready = false; S.site = S.view = S.mail = S.web = null; S.junk = []; S.users = []; S.audit = []; $("#page").innerHTML = ""; $("#nav").innerHTML = ""; document.body.append(toastEl); dlg.innerHTML = ""; $("#app").hidden = true; $("#login").hidden = false; $("#login-msg").textContent = why; mode("pass"); };
   // The same box is used to sign in, to choose the first password and for the spare key.
   const mode = (m) => { const f = $("#login-form"); f.dataset.mode = m; f.querySelectorAll("[data-for]").forEach((x) => { x.hidden = !x.dataset.for.split(" ").includes(m); }); f.querySelectorAll("input").forEach((x) => { if (m !== "new" || x.id === "np1" || x.id === "np2") x.value = x.id === "lid" ? x.value : ""; }); $("button.main", f).textContent = { forgot: "Email me a link", reset: "Save new password" }[m] || "Log in"; $({ pass: $("#lid").value ? "#lpw" : "#lid", new: "#np1", reset: "#np1", forgot: "#lid", sent: "[data-act=login-pass]", key: "#login-key" }[m]).focus(); };
   let link = ""; // the one-time part of a link from an email
@@ -693,6 +704,17 @@
   };
   setInterval(newer, 5 * 6e4);
   document.addEventListener("visibilitychange", newer);
+  // While Activity is open, new changes and the times beside the names keep up by themselves.
+  setInterval(async () => {
+    const busy = () => document.visibilityState !== "visible" || !S.id || !S.ready || !S.web || dlg.open || route()[0] !== "activity" || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName || "");
+    if (busy()) return;
+    const run = S.run, params = { company: S.company }, whole = S.web.items.length >= (S.web.total || 0);
+    try {
+      const [web, all] = await Promise.all([api("internal-activity", { params: whole ? { ...params, all: 1 } : params }), api("internal-records", { params: { module: "all", ...params } })]);
+      if (run !== S.run || busy()) return;
+      S.web = web; S.audit = all.lists.audit || []; const open = $(".old")?.open; draw(); if (open && $(".old")) $(".old").open = true;
+    } catch {}
+  }, 6e4);
   // Fresh numbers when someone comes back to the page after a while.
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.id && !dlg.open && Date.now() - S.loadedAt > 12e4) guard(async () => { await loadAll(); S.view = null; if (!dlg.open) draw(); }); });
 
@@ -712,6 +734,11 @@
     return true;
   }
   addEventListener("hashchange", fromEmail);
-  if (/^#(reset|confirm)=/.test(location.hash)) fromEmail();
-  else if (store.get(KEY)) enter().catch((e) => leave(e.status === 401 ? "" : e.message));
+  if (/^#(reset|confirm)=/.test(location.hash)) { if (!store.get(KEY)) $("#login").hidden = false; fromEmail(); }
+  else if (store.get(KEY)) {
+    // Someone who is logged in never sees the login box while the page opens again.
+    try { S.id = JSON.parse(store.get(SEEN) || "null"); if (S.id) { S.company = S.id.active_company; $("#page").innerHTML = `<p class="skel">Loading…</p>`; frame(); $("#app").hidden = false; } } catch {}
+    S.id = null;
+    enter().catch((e) => leave(e.status === 401 ? "" : e.message));
+  } else $("#login").hidden = false;
 })();

@@ -7,7 +7,7 @@ type Raw = { id: string; what: string; at: string; signed: string[]; parts?: str
 
 const REPO = "support-aicloudstrategist/support-aicloudstrategist.github.io";
 const CACHE = "internal:website-changes:v3";
-const FRESH_MS = 5 * 60 * 1000;
+const FRESH_MS = 60 * 1000;
 const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers });
 const clean = (value: unknown, max: number) => String(value ?? "").replace(/\s+/g, " ").trim().slice(0, max);
