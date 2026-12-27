@@ -103,35 +103,43 @@
   }
   const rec = (mod, o = {}) => api("internal-records", { ...o, params: { company: S.company, module: mod, ...(o.id ? { id: o.id } : {}), limit: 500 } });
 
+  // Our own lists come first and are shown at once. Website, emails and older changes follow when they are ready.
   async function loadAll() {
-    const mods = Object.keys(MODS).filter((m) => can(MODS[m]));
-    const wantSite = can("website") || can("customers");
-    const [lists, site, users, audit, web, mail] = await Promise.all([
-      Promise.all(mods.map((m) => rec(m))),
-      wantSite ? api("metrics", { params: { days: 90, audience: "external", company: S.company } }).catch((e) => ({ failed: e.message })) : null,
-      owner() ? api("internal-users").catch(() => ({ users: [] })) : null,
-      owner() ? rec("audit").catch(() => ({ records: [] })) : null,
-      owner() ? api("internal-activity", { params: { company: S.company } }).catch((e) => ({ items: [], problem: e.message })) : null,
-      can("customers") ? api("internal-mail", { params: { company: S.company } }).catch((e) => ({ items: [], message: e.message })) : null,
-    ]);
-    S.recs = {}; S.junk = [];
-    Object.keys(MODS).forEach((m) => { S.recs[m] = []; });
-    mods.forEach((m, i) => { S.recs[m] = lists[i].records || []; });
+    const run = S.run = (S.run || 0) + 1, still = () => run === S.run && S.id, params = { company: S.company };
+    const later = (job, put) => job.then((x) => { if (still()) { put(x); addNew(); redraw(); } });
+    if (can("website") || can("customers")) later(api("metrics", { params: { days: 90, audience: "external", ...params } }).catch((e) => ({ failed: e.message })), (x) => { S.site = x; });
+    if (can("customers")) later(api("internal-mail", { params }).catch((e) => ({ items: [], message: e.message })), (x) => { S.mail = x; });
+    if (owner()) later(api("internal-activity", { params }).catch((e) => ({ items: [], problem: e.message })), (x) => { S.web = x; });
+    const [all, users] = await Promise.all([api("internal-records", { params: { module: "all", ...params } }), owner() ? api("internal-users").catch(() => ({ users: [] })) : null]);
+    if (!still()) return;
+    Object.keys(MODS).forEach((m) => { S.recs[m] = all.lists[m] || []; });
     S.recs.tasks = S.recs.tasks.filter((r) => r.data.kind === "task");
-    S.site = site; S.mail = mail || { items: [] }; const everyone = users?.users || []; S.users = everyone.filter((u) => u.kind !== "ai"); S.helpers = everyone.filter((u) => u.kind === "ai"); S.web = web || { items: [] }; S.audit = audit?.records || [];
-    S.loadedAt = Date.now();
+    S.audit = owner() ? all.lists.audit || [] : [];
+    const everyone = users?.users || []; S.users = everyone.filter((u) => u.kind !== "ai"); S.helpers = everyone.filter((u) => u.kind === "ai");
+    S.loadedAt = Date.now(); S.ready = true;
+    addNew();
+  }
+  // Never redraws under someone's hands: it waits until an open form is closed or typing is over.
+  function redraw() {
+    if (!S.ready) return;
+    if (dlg.open || $("#page").contains(document.activeElement) && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) { S.dirty = true; return; }
+    S.dirty = false; draw();
+  }
+  function addNew() {
+    if (!S.recs.crm || !can("customers")) return;
+    S.recs.crm = S.recs.crm.filter((r) => !r.lead); S.junk = [];
     // Messages from the website become customers in "New" until someone touches them.
     const known = new Set(S.recs.crm.map((r) => r.id));
-    if (can("customers")) for (const l of site?.leads?.items || []) {
+    for (const l of S.site?.leads?.items || []) {
       if (known.has(l.contact_id)) continue;
       (l.junk ? S.junk : S.recs.crm).push({ id: l.contact_id, lead: true, version: 0, updated_at: l.submitted_at, created_at: l.submitted_at, data: { title: l.company || l.name || l.email, contact_name: l.name, email: l.email.includes("@") ? l.email : "", phone: l.phone || (l.email.includes("@") ? "" : l.email), stage: "new", source: FORMS[l.source] || "Website", need: [l.service, l.need, l.message, l.website].filter((x) => x && x !== "Not specified").join("\n"), written_at: l.submitted_at } });
     }
     // Someone who emailed us and is not a customer yet becomes one in "New". Known people keep their own card.
     const emails = new Set(S.recs.crm.map((r) => String(r.data.email || "").toLowerCase()).filter(Boolean)), ids = new Set(S.recs.crm.map((r) => r.id));
-    if (can("customers")) for (const m of S.mail.items) {
+    for (const m of S.mail?.items || []) {
       if (emails.has(m.email) || ids.has(m.person_id)) continue;
       emails.add(m.email);
-      S.recs.crm.push({ id: m.person_id, lead: true, version: 0, updated_at: m.received_at, created_at: m.received_at, data: { title: m.name || m.email, contact_name: m.name, email: m.email, stage: "new", source: "Email", need: [m.subject, m.preview].filter(Boolean).join("\n"), written_at: m.received_at } });
+      (m.junk ? S.junk : S.recs.crm).push({ id: m.person_id, lead: true, version: 0, updated_at: m.received_at, created_at: m.received_at, data: { title: m.name || m.email, contact_name: m.name, email: m.email, stage: "new", source: "Email", need: [m.subject, m.preview].filter(Boolean).join("\n"), written_at: m.received_at } });
     }
   }
   const mailsOf = (r) => { const e = String(r.data.email || "").toLowerCase(); return (S.mail?.items || []).filter((m) => m.person_id === r.id || (e && m.email === e)); };
@@ -206,10 +214,10 @@
       const say = [cards.includes(me) && (mineToday ? `You have ${plural(mineToday, "thing")} to do today.` : "You have nothing due today."), waiting && `${plural(waiting, "person", "people")} ${waiting === 1 ? "is" : "are"} waiting for an answer.`].filter(Boolean).join(" ");
       const n = (page, label, value, note, bad) => `<a href="#${page}"><span>${label}</span><strong class="num">${esc(value)}</strong><small${bad ? ' class="bad"' : ""}>${esc(note)}</small></a>`;
       const figs = [
-        can("customers") && n("customers", "Open customers", deals().length, waiting ? `${waiting} not answered` : "All answered", waiting),
+        can("customers") && n("customers", "Open customers", deals().length, waiting ? `${waiting} not answered` : S.site && S.mail ? "All answered" : "Checking messages…", waiting),
         can("projects") && n("projects", "Projects running", run, stuck ? `${stuck} stuck` : run ? "None stuck" : "No projects yet", stuck),
         can("money") && n("money", "Money to come", sumText(owed()), late ? `${plural(late, "payment")} late` : "Nothing late", late),
-        can("website") && !S.site?.failed && n("website", "Website visits this week", week("sessions")[0], visits[0]),
+        can("website") && !S.site?.failed && n("website", "Website visits this week", S.site ? week("sessions")[0] : "…", S.site ? visits[0] : "Loading"),
       ].filter(Boolean);
       return `<section class="hero"><div class="hello"><p>${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p><h1>${hour}${me ? `, ${esc(me.split(" ")[0])}` : ""}</h1>${say ? `<p class="say">${esc(say)}</p>` : ""}</div><div class="nums">${figs.join("")}</div></section>` +
         (S.id.login_id && !S.id.reset_email ? `<section class="sec sec-top"><div><b>Add your email</b><p class="quiet">Then you can choose a new password yourself if you forget it.</p></div><button class="btn" data-act="my-email">Add email</button></section>` : "") +
@@ -226,8 +234,9 @@
         return `<button class="cardx" data-act="open" data-kind="customer" data-id="${esc(r.id)}"><b>${esc(r.data.title)}</b>${r.data.contact_name && r.data.contact_name !== r.data.title ? `<span class="quiet">${esc(r.data.contact_name)}</span>` : ""}${label}${r.data.owner ? `<span class="foot">${person(r.data.owner)}</span>` : ""}</button>`;
       };
       return head("Customers", "Everyone who may buy from us, from the first message to yes.", addBtn("customer", "Add customer")) +
+        (S.site && S.mail ? "" : `<p class="empty">Checking for new messages and emails…</p>`) +
         (S.site?.failed ? `<p class="empty">Website messages could not be loaded: ${esc(S.site.failed)}</p>` : "") +
-        (owner() && S.company === "aics" && !S.mail.connected ? `<p class="empty">Emails are not shown here yet. ${esc(S.mail.message)}</p>` : "") +
+        (owner() && S.company === "aics" && S.mail && !S.mail.connected ? `<p class="empty">Emails are not shown here yet. ${esc(S.mail.message)}</p>` : "") +
         `<div class="board">${STAGES.slice(0, 5).map(([id, t, d]) => { const l = all.filter((r) => stageOf(r) === id).sort((a, b) => (b.lead ? 1 : 0) - (a.lead ? 1 : 0) || byDate("next_date")(a, b)); return `<section class="col ${id}"><h2>${t} <span>${l.length}</span></h2><p>${d}</p>${l.map(card).join("")}</section>`; }).join("")}</div>` +
         (lost.length ? `<details class="more"><summary>Not now (${lost.length})</summary><section class="sec"><ul class="rows">${lost.map((r) => `<li><div class="grow">${openBtn("customer", r)}<span class="quiet">${esc(r.data.contact_name)}</span></div></li>`).join("")}</ul></section></details>` : "") +
         (S.junk.length ? `<details class="more"><summary>Looks like advertising (${S.junk.length})</summary><section class="sec"><ul class="rows">${S.junk.map((r) => `<li><div class="grow"><b>${esc(r.data.contact_name || r.data.title)}</b><span class="quiet">${line(r.data.email, String(r.data.need || "").slice(0, 160))}</span></div>${can("customers", "edit") ? `<button class="btn" data-act="not-junk" data-id="${esc(r.id)}">Move to New</button>` : ""}</li>`).join("")}</ul></section></details>` : "");
@@ -367,10 +376,10 @@
     ...S.audit.map((r) => ({ who: r.data.actor_name && r.data.actor_name !== "Owner" ? r.data.actor_name : "Spare key", ai: Boolean(r.data.ai), at: r.created_at, html: didText(r.data, r.data.title || find(r.data.target_module, r.data.target_id)?.data.title), where: r.data.action === "log" ? r.data.where || "Other work" : "Dashboard" })),
     ...(S.web?.items || []).map((x) => ({ who: x.who, ai: x.ai, at: x.at, html: `<a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.what)}</a>`, where: x.repo ? `Code: ${x.repo}` : "Website" })),
     ...(S.site?.leads?.items || []).filter((l) => !l.junk).map((l) => ({ who: l.name || l.company || "Someone", customer: true, at: l.submitted_at, html: `wrote to us with the form “${esc(FORMS[l.source] || "Website")}”`, where: "Website form" })),
-    ...(S.mail?.items || []).map((m) => ({ who: m.name || m.email, customer: true, at: m.received_at, html: `sent an email: ${esc(m.subject || "No subject")}`, where: "Email" })),
+    ...(S.mail?.items || []).filter((m) => !m.junk).map((m) => ({ who: m.name || m.email, customer: true, at: m.received_at, html: `sent an email: ${esc(m.subject || "No subject")}`, where: "Email" })),
   ].filter((x) => Date.parse(x.at)).sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
   // The first load brings the newest 200 website changes. The rest is only fetched when someone looks further back.
-  const allWeb = async () => { if ((S.web?.total || 0) > S.web.items.length) S.web = await api("internal-activity", { params: { company: S.company, all: 1 } }); };
+  const allWeb = async () => { if (S.web && (S.web.total || 0) > S.web.items.length) S.web = await api("internal-activity", { params: { company: S.company, all: 1 } }); };
   const clock = (v) => new Date(v).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   const feedRow = (x, day) => `<li>${x.ai ? '<span class="face ai" aria-hidden="true">AI</span>' : face(x.who)}<div class="grow"><b>${esc(x.who)}</b> ${x.html}<span class="quiet">${line(day ? `${nice(iso(new Date(x.at)))}, ${clock(x.at)}` : "", x.where)}</span></div>${day ? "" : `<time class="right" datetime="${esc(x.at)}">${clock(x.at)}</time>`}</li>`;
   const history = (n, who) => S.audit.length ? `<ul class="rows">${S.audit.filter((r) => !who || r.data.actor_name === who).slice(0, n).map((r) => { const a = r.data; const t = a.title || find(a.target_module, a.target_id)?.data.title; return `<li>${face(a.actor_name || "Owner")}<div class="grow"><b>${esc(a.actor_name || "Owner")}</b> ${didText(a, t)}<span class="quiet">${ago(r.created_at)}</span></div></li>`; }).join("")}</ul>` : `<p class="empty">Every change will be listed here with the name of the person.</p>`;
@@ -578,12 +587,12 @@
   async function enter() {
     const want = store.get(COMPANY);
     const out = await api("internal-session", { params: want ? { company: want } : {} }).catch((e) => { if (e.status === 403 && want) { store.set(COMPANY, ""); return api("internal-session"); } throw e; });
-    S.id = out.identity; S.company = out.identity.active_company; S.view = null;
+    S.id = out.identity; S.company = out.identity.active_company; S.ready = false; S.recs = {}; S.junk = []; S.site = S.view = S.mail = S.web = null;
     $("#login").hidden = true; $("#app").hidden = false;
     $("#page").innerHTML = `<p class="skel">Loading…</p>`;
     try { await loadAll(); draw(); } catch (e) { if (e.status === 401 || e.status === 429) throw e; $("#page").innerHTML = `<section class="sec"><p class="empty">${esc(e.message)}<br><button class="btn" data-act="reload">Try again</button></p></section>`; }
   }
-  const leave = (why = "") => { store.set(KEY, ""); store.set(COMPANY, ""); close(); S.id = null; S.recs = {}; S.site = S.view = null; S.users = []; S.audit = []; $("#page").innerHTML = ""; $("#nav").innerHTML = ""; document.body.append(toastEl); dlg.innerHTML = ""; $("#app").hidden = true; $("#login").hidden = false; $("#login-msg").textContent = why; mode("pass"); };
+  const leave = (why = "") => { store.set(KEY, ""); store.set(COMPANY, ""); close(); S.id = null; S.recs = {}; S.ready = false; S.site = S.view = S.mail = S.web = null; S.junk = []; S.users = []; S.audit = []; $("#page").innerHTML = ""; $("#nav").innerHTML = ""; document.body.append(toastEl); dlg.innerHTML = ""; $("#app").hidden = true; $("#login").hidden = false; $("#login-msg").textContent = why; mode("pass"); };
   // The same box is used to sign in, to choose the first password and for the spare key.
   const mode = (m) => { const f = $("#login-form"); f.dataset.mode = m; f.querySelectorAll("[data-for]").forEach((x) => { x.hidden = !x.dataset.for.split(" ").includes(m); }); f.querySelectorAll("input").forEach((x) => { if (m !== "new" || x.id === "np1" || x.id === "np2") x.value = x.id === "lid" ? x.value : ""; }); $("button.main", f).textContent = { forgot: "Email me a link", reset: "Save new password" }[m] || "Log in"; $({ pass: $("#lid").value ? "#lpw" : "#lid", new: "#np1", reset: "#np1", forgot: "#lid", sent: "[data-act=login-pass]", key: "#login-key" }[m]).focus(); };
   let link = ""; // the one-time part of a link from an email
@@ -614,7 +623,8 @@
   $("#search").onsubmit = (e) => { e.preventDefault(); S.q = $("#q").value; if (S.q.trim()) { if (route()[0] === "search") draw(); else location.hash = "search"; } };
   addEventListener("hashchange", () => { if (!S.id) return; S.q ??= ""; if (route()[0] !== "search") $("#q").value = ""; close(); menu(false); draw(); scrollTo(0, 0); $("#page").focus({ preventScroll: true }); });
   dlg.addEventListener("click", (e) => { if (e.target === dlg && !$("#edit", dlg)) close(); });
-  dlg.addEventListener("close", () => document.body.append(toastEl));
+  dlg.addEventListener("close", () => { document.body.append(toastEl); setTimeout(() => { if (S.dirty) redraw(); }, 60); });
+  document.addEventListener("focusout", () => setTimeout(() => { if (S.dirty) redraw(); }, 60));
 
   const ACT = {
     logout: async () => { await api("internal-login", { method: "DELETE" }).catch(() => {}); window.history.replaceState(null, "", "#home"); leave(); }, close, reload: () => enter().catch((e) => leave(e.message)),

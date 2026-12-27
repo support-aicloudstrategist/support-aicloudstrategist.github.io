@@ -50,12 +50,13 @@ async function context(request: Request, env: InternalRecordsEnv) {
   const company = clean(url.searchParams.get("company") || "aics", 40).toLowerCase();
   const module = clean(url.searchParams.get("module"), 40).toLowerCase();
   if (!canAccessCompany(auth.identity, company)) return { response: json({ ok: false, code: "company_forbidden", error: "Company access is not allowed.", request_id: requestId }, 403) };
-  if (!MODULES.has(module)) return { response: json({ ok: false, code: "invalid_module", error: "A supported module is required.", request_id: requestId }, 400) };
+  const every = module === "all" && request.method === "GET";
+  if (!every && !MODULES.has(module)) return { response: json({ ok: false, code: "invalid_module", error: "A supported module is required.", request_id: requestId }, 400) };
   // The change history names every record, so only people who see everything may read it.
-  const mayView = module === "audit" ? auth.identity.role === "owner" || !auth.identity.access : canUse(auth.identity, MODULE_AREA[module], "view");
-  if (!mayView) return { response: json({ ok: false, code: "area_forbidden", error: "You do not have access to this part.", request_id: requestId }, 403) };
+  const mayView = (name: string) => name === "audit" ? auth.identity.role === "owner" || !auth.identity.access : canUse(auth.identity, MODULE_AREA[name], "view");
+  if (!every && !mayView(module)) return { response: json({ ok: false, code: "area_forbidden", error: "You do not have access to this part.", request_id: requestId }, 403) };
   if (!env.AICS_IDENTITY_DB || !env.AICS_INTERNAL_OS) return { response: json({ ok: false, code: "storage_unavailable", error: "Transactional internal storage is not configured.", request_id: requestId }, 503) };
-  return { auth: auth.identity, company, module, db: env.AICS_IDENTITY_DB, rateStore: env.AICS_INTERNAL_OS, url, requestId };
+  return { auth: auth.identity, company, module, lists: every ? [...MODULES].filter(mayView) : null, db: env.AICS_IDENTITY_DB, rateStore: env.AICS_INTERNAL_OS, url, requestId };
 }
 
 export const onRequestGet: PagesFunction<InternalRecordsEnv> = async ({ request, env }) => {
@@ -70,6 +71,11 @@ export const onRequestGet: PagesFunction<InternalRecordsEnv> = async ({ request,
     return row ? json({ ok: true, record: rowToRecord(row), request_id: ctx.requestId }) : json({ ok: false, code: "not_found", error: "Record was not found.", request_id: ctx.requestId }, 404);
   }
   const limit = Math.min(500, Math.max(1, Number(ctx.url.searchParams.get("limit") || 100)));
+  if (ctx.lists) {
+    // The page needs every list at once. One request is much quicker than nine.
+    const found = ctx.lists.length ? await ctx.db.batch(ctx.lists.map((name) => ctx.db.prepare("SELECT * FROM internal_records WHERE company = ? AND module = ? ORDER BY updated_at DESC LIMIT 500").bind(ctx.company, name))) : [];
+    return json({ ok: true, company: ctx.company, lists: Object.fromEntries(ctx.lists.map((name, i) => [name, (found[i].results || []).map(rowToRecord)])), request_id: ctx.requestId });
+  }
   const result = await ctx.db.prepare("SELECT * FROM internal_records WHERE company = ? AND module = ? ORDER BY updated_at DESC LIMIT ?").bind(ctx.company, ctx.module, limit).all();
   return json({ ok: true, company: ctx.company, module: ctx.module, records: (result.results || []).map(rowToRecord), cursor: null, request_id: ctx.requestId });
 };

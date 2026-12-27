@@ -54,24 +54,27 @@ export async function authorizeInternal(request: Request, env: InternalAuthEnv):
   if (!supplied) {
     return { ok: false, status: 401, code: "missing_authorization", error: "Sign in is required." };
   }
+  const hash = await sha256Hex(supplied);
+  const db = env.AICS_IDENTITY_DB, now = new Date().toISOString();
+  type Person = { id?: string; login_id?: string | null; reset_email?: string | null; kind?: string; name?: string; access?: string | null; role?: InternalRole; companies?: string; status?: string; expires_at?: string };
+  // Asked at the same time, so that every page opens faster.
+  const [locked, session] = await Promise.all([
+    isLockedOut(request, env),
+    db ? db.prepare("SELECT u.* FROM internal_sessions s JOIN internal_users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ? AND u.must_change = 0").bind(hash, now).first<Person>().catch(() => null) : null,
+  ]);
   // While locked, even a right key is refused. Otherwise guessing would still work.
-  if (await isLockedOut(request, env)) {
+  if (locked) {
     return { ok: false, status: 429, code: "too_many_tries", error: TOO_MANY_TRIES };
   }
   if (ownerToken && (await sameSecret(supplied, ownerToken))) {
     return { ok: true, identity: { subject: "aics-owner", role: "owner", companies: ["aics", "dst"] } };
   }
-  if ((await sha256Hex(supplied)) === PRODUCT_READER_SHA256) {
+  if (hash === PRODUCT_READER_SHA256) {
     return { ok: true, identity: { subject: "company-agents-reader", role: "viewer", companies: ["aics"] } };
   }
-  if (env.AICS_IDENTITY_DB) {
-    const hash = await sha256Hex(supplied);
-    const db = env.AICS_IDENTITY_DB, now = new Date().toISOString();
+  if (db) {
     // Someone signed in with a password has a session. Older access keys are kept with the person.
-    const session = await db.prepare("SELECT user_id FROM internal_sessions WHERE token_hash = ? AND expires_at > ?").bind(hash, now).first<{ user_id: string }>().catch(() => null);
-    const access = await (session
-      ? db.prepare("SELECT * FROM internal_users WHERE id = ? AND must_change = 0 LIMIT 1").bind(session.user_id)
-      : db.prepare("SELECT * FROM internal_users WHERE token_hash = ? LIMIT 1").bind(hash)).first<{ id?: string; login_id?: string | null; reset_email?: string | null; kind?: string; name?: string; access?: string | null; role?: InternalRole; companies?: string; status?: string; expires_at?: string }>();
+    const access = session || await db.prepare("SELECT * FROM internal_users WHERE token_hash = ? LIMIT 1").bind(hash).first<Person>();
     const unexpired = Boolean(session) || Boolean(access?.expires_at && Date.parse(access.expires_at) > Date.now());
     let companies: string[] = [];
     try { companies = JSON.parse(access?.companies || "[]"); } catch { companies = []; }

@@ -1,4 +1,5 @@
 import { canUse } from "./_lib/access";
+import { looksLikeBulkMail } from "./_lib/message-kind";
 import { authorizeInternal, canAccessCompany, sha256Hex, type InternalAuthEnv } from "./_lib/internal-auth";
 
 type MailEnv = InternalAuthEnv & {
@@ -17,6 +18,7 @@ type GraphMessage = {
   bodyPreview?: string;
   receivedDateTime?: string;
   webLink?: string;
+  internetMessageHeaders?: Array<{ name?: string; value?: string }>;
   from?: { emailAddress?: { name?: string; address?: string } };
 };
 
@@ -70,7 +72,7 @@ export const onRequestGet: PagesFunction<MailEnv> = async ({ request, env }) => 
   try {
     const token = await getToken(env, base);
     const since = new Date(Date.now() - DAYS * 864e5).toISOString();
-    const query = new URLSearchParams({ $top: "100", $select: "subject,bodyPreview,receivedDateTime,webLink,from", $filter: `receivedDateTime ge ${since}`, $orderby: "receivedDateTime desc" });
+    const query = new URLSearchParams({ $top: "100", $select: "subject,bodyPreview,receivedDateTime,webLink,from,internetMessageHeaders", $filter: `receivedDateTime ge ${since}`, $orderby: "receivedDateTime desc" });
     let next = `${graph}/users/${encodeURIComponent(mailbox)}/mailFolders/inbox/messages?${query}`;
     const found: GraphMessage[] = [];
     for (let page = 0; page < MAX_PAGES && next; page++) {
@@ -98,6 +100,7 @@ export const onRequestGet: PagesFunction<MailEnv> = async ({ request, env }) => 
         subject: clean(mail.subject).slice(0, 200),
         preview: clean(mail.bodyPreview).slice(0, 400),
         received_at: clean(mail.receivedDateTime),
+        ...(looksLikeBulkMail({ email: address, subject: clean(mail.subject), preview: clean(mail.bodyPreview), headers: mail.internetMessageHeaders || [] }) ? { junk: true } : {}),
         link: /^https:\/\/outlook\.(office365|office|live)\.com\//.test(clean(mail.webLink)) ? clean(mail.webLink) : "",
       });
     }

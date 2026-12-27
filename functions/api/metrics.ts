@@ -265,6 +265,16 @@ async function listKeysForPrefix(store: KVNamespace, prefix: string, maxKeys: nu
 
 async function getMany(store: KVNamespace, names: string[], batchSize = 40) {
   const out = new Map<string, string | null>();
+  try {
+    // Up to 100 values come back in one go, which is many times faster than asking for each.
+    const chunks = Array.from({ length: Math.ceil(names.length / 100) }, (_, i) => names.slice(i * 100, i * 100 + 100));
+    const parts = (await Promise.all(chunks.map((chunk) => (store as any).get(chunk)))) as Array<Map<string, string | null>>;
+    for (const part of parts) for (const [name, value] of part) out.set(name, value);
+    return out;
+  } catch (error) {
+    if (isKvQuotaError(error)) throw error;
+    out.clear();
+  }
   for (let i = 0; i < names.length; i += batchSize) {
     const chunk = names.slice(i, i + batchSize);
     const values = await Promise.all(chunk.map((name) => store.get(name)));
@@ -432,7 +442,7 @@ async function loadLeads(
   return leads;
 }
 
-const serveMetrics: PagesFunction<MetricsEnv> = async ({ request, env }) => {
+const serveMetrics: PagesFunction<MetricsEnv> = async ({ request, env, waitUntil }) => {
   const started = Date.now();
   try {
     const auth = await authorizeInternal(request, env);
@@ -531,14 +541,13 @@ const serveMetrics: PagesFunction<MetricsEnv> = async ({ request, env }) => {
         ? eachDay(now - liveWindowMs - 86400000, now)
         : eachDay(cutoff, rangeEnd);
       // Older days live in KV totals, newer ones in the database. A change-over day can have both.
-      const aggs = await loadDayAggregates(eventStore, dayList);
-      if (env.AICS_IDENTITY_DB) {
-        try {
-          aggs.push(...(await loadStoredDays(env.AICS_IDENTITY_DB, dayList)));
-        } catch (error) {
-          console.error("site event database read failed", error);
-        }
-      }
+      const wantLeads = !realtimeOnly && (audience === "external" || audience === "all");
+      const [aggs, stored, leads] = await Promise.all([
+        loadDayAggregates(eventStore, dayList),
+        env.AICS_IDENTITY_DB ? loadStoredDays(env.AICS_IDENTITY_DB, dayList).catch((error) => { console.error("site event database read failed", error); return []; }) : [],
+        wantLeads ? loadLeads([env.CONTACT_LOG, env.LEAD_LOG], cutoff, rangeEnd, 400, env.AICS_IDENTITY_DB) : [],
+      ]);
+      aggs.push(...stored);
       const lastEventAt = aggs.map((agg) => clean(agg.updated_at, 40)).sort().pop() || null;
       const dailyEngaged: Record<string, number> = {};
       const totals: Record<string, number> = {};
@@ -730,10 +739,6 @@ const serveMetrics: PagesFunction<MetricsEnv> = async ({ request, env }) => {
         contacts: 0,
       }));
 
-      const leads =
-        audience === "external" || audience === "all"
-          ? await loadLeads([env.CONTACT_LOG, env.LEAD_LOG], cutoff, rangeEnd, 400, env.AICS_IDENTITY_DB)
-          : [];
       for (const row of growth) row.contacts = leads.filter((lead) => lead.submitted_at.slice(0, 10) === row.day).length;
       const conversions =
         (totals.form_submit_success || 0) + (totals.email_capture_submit_success || 0);
@@ -889,7 +894,7 @@ const serveMetrics: PagesFunction<MetricsEnv> = async ({ request, env }) => {
       };
 
       if (Number(dashboardPayload.aggregate_days) > 0 || pageViews > 0) {
-        await writeMetricsCache(cacheStore, cacheKey, dashboardPayload, cacheTtl);
+        waitUntil(writeMetricsCache(cacheStore, cacheKey, dashboardPayload, cacheTtl));
       }
       return new Response(JSON.stringify(dashboardPayload), { status: 200, headers });
     }
