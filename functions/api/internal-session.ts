@@ -30,6 +30,7 @@ export const onRequestGet: PagesFunction<InternalAuthEnv> = async ({ request, en
       active_company: requestedCompany,
       name: auth.identity.name || "",
       login_id: auth.identity.login_id || "",
+      reset_email: auth.identity.reset_email || "",
       access: accessOf(auth.identity),
     },
   }), { status: 200, headers });

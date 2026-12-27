@@ -1,6 +1,6 @@
 import { authorizeInternal, sha256Hex, type InternalAuthEnv } from "./_lib/internal-auth";
 import { isLockedOut, recordFailure } from "./_lib/login-guard";
-import { checkPassword, hashPassword, randomToken } from "./_lib/password";
+import { checkPassword, hashPassword, passwordProblem, randomToken } from "./_lib/password";
 
 const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers });
@@ -25,9 +25,9 @@ export const onRequestPost: PagesFunction<InternalAuthEnv> = async ({ request, e
   }
   if (next === null && user.must_change) return json({ ok: false, code: "choose_password", error: "Choose your own password." }, 409);
   if (next !== null) {
-    if (next.length < 10) return json({ ok: false, code: "weak_password", error: "Use at least 10 letters or numbers." }, 400);
     if (next === password) return json({ ok: false, code: "weak_password", error: "The new password must be different." }, 400);
-    if (next.toLowerCase().includes(loginId) || new Set(next).size < 5) return json({ ok: false, code: "weak_password", error: "This is too easy to guess. Do not use your name or the same letter again and again." }, 400);
+    const problem = passwordProblem(next, loginId);
+    if (problem) return json({ ok: false, code: "weak_password", error: problem }, 400);
   }
 
   const token = randomToken();
@@ -38,6 +38,7 @@ export const onRequestPost: PagesFunction<InternalAuthEnv> = async ({ request, e
       db.prepare("UPDATE internal_users SET password_hash = ?, must_change = 0 WHERE id = ?").bind(await hashPassword(next), user.id),
       // A new password signs this person out everywhere else.
       db.prepare("DELETE FROM internal_sessions WHERE user_id = ?").bind(user.id),
+      db.prepare("DELETE FROM internal_links WHERE user_id = ?").bind(user.id),
     );
   }
   statements.push(db.prepare("INSERT INTO internal_sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)").bind(await sha256Hex(token), user.id, now.toISOString(), new Date(now.getTime() + SESSION_MS).toISOString()));

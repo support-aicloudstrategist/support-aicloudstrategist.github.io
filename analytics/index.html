@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="/favicon.svg?v=ae1" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/aics-office.css?v=19">
+  <link rel="stylesheet" href="/css/aics-office.css?v=20">
 </head>
 <body>
   <main id="login" class="login">
@@ -15,17 +15,21 @@
       <img src="/assets/brand/aics-logo.svg?v=ae1" alt="" width="84" height="66">
       <h1>Company office</h1>
       <p>Customers, projects, money and tasks of AICloudStrategist in one place.</p>
-      <div class="lf" data-for="pass"><label for="lid">Login ID</label><input id="lid" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+      <p data-for="forgot" hidden><b>Forgot or want to change your password?</b> Write your login ID. We send a link to your email.</p>
+      <div class="lf" data-for="pass forgot"><label for="lid">Login ID</label><input id="lid" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
       <div class="lf" data-for="pass"><label for="lpw">Password</label><input id="lpw" type="password" autocomplete="current-password"></div>
       <p data-for="new" hidden><b>Choose your own password.</b> From now on you log in with this one. Use at least 10 letters or numbers.</p>
-      <div class="lf" data-for="new" hidden><label for="np1">New password</label><input id="np1" type="password" autocomplete="new-password"></div>
-      <div class="lf" data-for="new" hidden><label for="np2">New password again</label><input id="np2" type="password" autocomplete="new-password"></div>
+      <p data-for="reset" hidden><b>Choose a new password.</b> Use at least 10 letters or numbers. Every other device is logged out.</p>
+      <p data-for="sent" hidden><b>Check your email.</b> If this login ID has an email, a link is on its way. It works once, for 30 minutes. Look in the spam folder too.</p>
+      <div class="lf" data-for="new reset" hidden><label for="np1">New password</label><input id="np1" type="password" autocomplete="new-password"></div>
+      <div class="lf" data-for="new reset" hidden><label for="np2">New password again</label><input id="np2" type="password" autocomplete="new-password"></div>
       <div class="lf" data-for="key" hidden><label for="login-key">Access key</label><input id="login-key" type="password" autocomplete="off"></div>
-      <button class="btn main" type="submit">Log in</button>
+      <button class="btn main" type="submit" data-for="pass new key forgot reset">Log in</button>
       <p id="login-msg" class="msg" role="status" aria-live="polite"></p>
-      <p class="quiet" data-for="pass">Forgot your password? The other owner can make a new one under Settings.</p>
+      <button type="button" class="link" data-act="login-forgot" data-for="pass">Forgot or change password</button>
+      <p class="quiet" data-for="forgot sent" hidden>No email came? You may not have added one yet. Then the other owner can make a new password for you under Settings.</p>
       <button type="button" class="link" data-act="login-key" data-for="pass">Use an access key</button>
-      <button type="button" class="link" data-act="login-pass" data-for="new key" hidden>Back to log in</button>
+      <button type="button" class="link" data-act="login-pass" data-for="new key forgot reset sent" hidden>Back to log in</button>
     </form>
   </main>
 
@@ -52,6 +56,6 @@
 
   <dialog id="dlg"></dialog>
   <p id="toast" class="toast" role="status" aria-live="polite"></p>
-  <script defer src="/js/aics-office.js?v=19"></script>
+  <script defer src="/js/aics-office.js?v=20"></script>
 </body>
 </html>

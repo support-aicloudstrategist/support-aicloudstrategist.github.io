@@ -26,6 +26,13 @@ export async function checkPassword(password: string, stored?: string | null) {
   return sameSecret(await derive(password, fromBase64(salt), Number(rounds)), want);
 }
 
+/** What is wrong with a new password, or an empty text. */
+export function passwordProblem(next: string, loginId: string) {
+  if (next.length < 10) return "Use at least 10 letters or numbers.";
+  if (next.toLowerCase().includes(loginId) || new Set(next).size < 5) return "This is too easy to guess. Do not use your name or the same letter again and again.";
+  return "";
+}
+
 export const randomToken = () =>
   toBase64(crypto.getRandomValues(new Uint8Array(32))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 

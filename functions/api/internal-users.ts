@@ -74,6 +74,7 @@ export const onRequestPatch: PagesFunction<UsersEnv> = async ({ request, env }) 
   await ctx.db.batch([
     ctx.db.prepare("UPDATE internal_users SET password_hash = ?, must_change = 1 WHERE id = ?").bind(await hashPassword(password), id),
     ctx.db.prepare("DELETE FROM internal_sessions WHERE user_id = ?").bind(id),
+    ctx.db.prepare("DELETE FROM internal_links WHERE user_id = ?").bind(id),
   ]);
   return json({ ok: true, login_id: user.login_id, first_password: password });
 };
@@ -89,6 +90,7 @@ export const onRequestDelete: PagesFunction<UsersEnv> = async ({ request, env })
   await ctx.db.batch([
     ctx.db.prepare("UPDATE internal_users SET status = 'revoked', token_hash = ?, password_hash = NULL WHERE id = ?").bind(`revoked:${crypto.randomUUID()}`, id),
     ctx.db.prepare("DELETE FROM internal_sessions WHERE user_id = ?").bind(id),
+    ctx.db.prepare("DELETE FROM internal_links WHERE user_id = ?").bind(id),
   ]);
   return json({ ok: true, revoked: id });
 };

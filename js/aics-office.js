@@ -212,6 +212,7 @@
         can("website") && !S.site?.failed && n("website", "Website visits this week", week("sessions")[0], visits[0]),
       ].filter(Boolean);
       return `<section class="hero"><div class="hello"><p>${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p><h1>${hour}${me ? `, ${esc(me.split(" ")[0])}` : ""}</h1>${say ? `<p class="say">${esc(say)}</p>` : ""}</div><div class="nums">${figs.join("")}</div></section>` +
+        (S.id.login_id && !S.id.reset_email ? `<section class="sec sec-top"><div><b>Add your email</b><p class="quiet">Then you can choose a new password yourself if you forget it.</p></div><button class="btn" data-act="my-email">Add email</button></section>` : "") +
         teamBox(cards) + `<div class="home${owner() ? "" : " one"}"><section class="sec"><div class="sec-top"><h2>Waiting for an answer or a decision</h2>${total ? `<span class="pill">${total}</span>` : ""}</div>` +
         (list.length ? `<ul class="rows">${(S.allNeeds ? list : list.slice(0, 5)).map((x) => `<li>${badge(x.page || KIND[x.kind])}<div class="grow"><b>${esc(x.title)}</b><span class="quiet">${esc(x.why)}</span></div>${x.page ? `<a class="btn" href="#${x.page}">${x.act}</a>` : `<button class="btn" data-act="open" data-kind="${x.kind}" data-id="${esc(x.id)}">${x.act}</button>`}</li>`).join("")}</ul>` : `<p class="empty">Nothing is waiting. New messages, late payments and stuck projects show up here.</p>`) +
         `${list.length > 5 ? `<button class="link" data-act="all-needs">${S.allNeeds ? "Show less" : `Show ${list.length - 5} more`}</button>` : ""}</section>` +
@@ -302,7 +303,7 @@
         (owner() ? `<section class="sec"><div class="sec-top"><h2>People</h2><button class="btn main" data-act="add-person">Add person</button></div><ul class="rows"><li>${face("Owner")}<div class="grow"><b>Spare key</b><span class="quiet">The old access key. Keep it safe for the day someone is locked out.</span></div></li>${S.users.map((u) => `<li>${face(u.name)}<div class="grow"><b>${esc(u.name)}</b><span class="quiet">${line(u.login_id && `Login ID: ${u.login_id}`, u.email !== u.login_id && u.email, u.companies.map((c) => COMPANIES[c]).join(" and "), u.login_id ? u.must_change ? "Has not signed in yet" : "" : Date.parse(u.expires_at) < Date.now() ? "Key has expired" : `Key works until ${nice(u.expires_at.slice(0, 10))}`)}</span></div>${tag(jobOf(u), u.role === "owner" ? "green" : "")}${u.login_id && u.login_id !== S.id.login_id ? `<button class="btn" data-act="new-password" data-id="${u.id}">New password</button>` : ""}${u.login_id && u.login_id === S.id.login_id ? "" : `<button class="btn danger" data-act="remove-person" data-id="${u.id}">Remove</button>`}</li>`).join("")}</ul></section>` +
           `<section class="sec"><div class="sec-top"><h2>AI helpers</h2><button class="btn" data-act="add-ai">Add AI helper</button></div><p class="quiet">Website changes by any AI show up in Activity on their own, also by one you start using later. For work in other places, give each AI its own key, so its name stands next to what it did.</p>${S.helpers.length ? `<ul class="rows">${S.helpers.map((u) => `<li><span class="face ai" aria-hidden="true">AI</span><div class="grow"><b>${esc(u.name)}</b><span class="quiet">${line(u.companies.map((c) => COMPANIES[c]).join(" and "), Date.parse(u.expires_at) < Date.now() ? "Key has expired" : `Key works until ${nice(u.expires_at.slice(0, 10))}`)}</span></div>${tag(jobOf(u))}<button class="btn danger" data-act="remove-person" data-id="${u.id}">Remove</button></li>`).join("")}</ul>` : ""}</section>` +
           `<section class="sec"><h2>Who sees what</h2><div class="scroll"><table><thead><tr><th>Job</th>${PAGE_AREAS.map((a) => `<th>${PAGES[a].t}</th>`).join("")}</tr></thead><tbody>${Object.values(JOBS).map((j) => `<tr><td><b>${j.t}</b></td>${PAGE_AREAS.map((a) => { const l = j.role ? "edit" : j.a[a]; return `<td>${l === "edit" ? a === "website" ? tag("Sees") : tag("Changes", "green") : l ? tag("Sees") : '<span class="quiet">Hidden</span>'}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div></section>` : "") +
-        (S.id.login_id ? `<section class="sec"><div class="sec-top"><div><h2>Your password</h2><p class="quiet">Your login ID is ${esc(S.id.login_id)}.</p></div><button class="btn" data-act="my-password">Change password</button></div></section>` : "") +
+        (S.id.login_id ? `<section class="sec"><div class="sec-top"><div><h2>Your password</h2><p class="quiet">Your login ID is ${esc(S.id.login_id)}.</p></div><button class="btn" data-act="my-password">Change password</button></div><ul class="rows"><li><div class="grow"><b>Email for a new password</b><span class="quiet">${S.id.reset_email ? esc(S.id.reset_email) : "Not added yet. Without it you cannot reset a forgotten password yourself."}</span></div><button class="btn" data-act="my-email">${S.id.reset_email ? "Change" : "Add email"}</button></li></ul></section>` : "") +
         `<section class="sec"><h2>This device</h2><label style="display:flex;gap:12px;align-items:center;min-height:44px"><input type="checkbox" id="mark"${marked ? " checked" : ""}> <span>Do not count my own visits to our website from this device</span></label></section>` +
         (owner() ? `<section class="sec"><h2>Safety copy</h2><p class="quiet">Save everything from ${esc(COMPANIES[S.company])} in one file on your computer. You can put it back later.</p><div class="acts"><button class="btn" data-act="backup">Download a copy</button><button class="btn" data-act="restore">Put a copy back</button></div></section>` : "");
     },
@@ -495,6 +496,15 @@
       catch (err) { msg.textContent = err.code === "wrong_login" ? "Your password now is not right." : err.message; btn.disabled = false; }
     };
   }
+  function emailForm() {
+    show(dHead("Email for a new password") + `<form class="form" id="edit" novalidate><p>If you forget your password, we send a link to this address. Use an email that only you can open.</p><input type="text" autocomplete="username" value="${esc(S.id.login_id)}" hidden><label class="f" for="re">Your email<input id="re" type="email" autocomplete="email" value="${esc(S.id.reset_email)}" required></label><label class="f" for="rp">Your password now<input id="rp" type="password" autocomplete="current-password" required><small>So we know it is you</small></label><p class="msg" role="alert"></p><div class="acts"><button class="btn main">Send me a link to confirm</button></div></form>`);
+    $("#edit").onsubmit = async (e) => {
+      e.preventDefault(); const el = e.currentTarget, msg = $(".msg", el), btn = $(".btn.main", el), email = $("#re").value.trim();
+      btn.disabled = true; msg.textContent = "";
+      try { await api("internal-reset", { method: "PATCH", body: { email, password: $("#rp").value } }); show(dHead("Check your email") + `<p>We sent a link to <b>${esc(email)}</b>. Open it within 30 minutes to finish. Look in the spam folder too.</p><div class="acts"><button class="btn main" data-act="close">OK</button></div>`); }
+      catch (err) { msg.textContent = err.message; btn.disabled = false; }
+    };
+  }
   function aiForm() {
     show(dHead("Add AI helper") + `<form class="form" id="edit" novalidate><label class="f" for="an">Name<input id="an" name="name" maxlength="60" required><small>Such as Claude or Hermes</small></label><fieldset class="jobs"><legend>What may it do here?</legend>${Object.entries(JOBS).filter(([k]) => k !== "owner").map(([k, j]) => `<label><input type="radio" name="job" value="${k}"${k === "view" ? " checked" : ""}><span><b>${j.t}</b><small>${j.d}</small></span></label>`).join("")}</fieldset><p class="msg" role="alert"></p><div class="acts"><button class="btn main">Add AI helper</button></div></form>`);
     $("#edit").onsubmit = async (e) => {
@@ -575,16 +585,24 @@
   }
   const leave = (why = "") => { store.set(KEY, ""); store.set(COMPANY, ""); close(); S.id = null; S.recs = {}; S.site = S.view = null; S.users = []; S.audit = []; $("#page").innerHTML = ""; $("#nav").innerHTML = ""; document.body.append(toastEl); dlg.innerHTML = ""; $("#app").hidden = true; $("#login").hidden = false; $("#login-msg").textContent = why; mode("pass"); };
   // The same box is used to sign in, to choose the first password and for the spare key.
-  const mode = (m) => { const f = $("#login-form"); f.dataset.mode = m; f.querySelectorAll("[data-for]").forEach((x) => { x.hidden = !x.dataset.for.split(" ").includes(m); }); f.querySelectorAll("input").forEach((x) => { if (m !== "new" || x.id === "np1" || x.id === "np2") x.value = x.id === "lid" ? x.value : ""; }); $({ pass: $("#lid").value ? "#lpw" : "#lid", new: "#np1", key: "#login-key" }[m]).focus(); };
+  const mode = (m) => { const f = $("#login-form"); f.dataset.mode = m; f.querySelectorAll("[data-for]").forEach((x) => { x.hidden = !x.dataset.for.split(" ").includes(m); }); f.querySelectorAll("input").forEach((x) => { if (m !== "new" || x.id === "np1" || x.id === "np2") x.value = x.id === "lid" ? x.value : ""; }); $("button.main", f).textContent = { forgot: "Email me a link", reset: "Save new password" }[m] || "Log in"; $({ pass: $("#lid").value ? "#lpw" : "#lid", new: "#np1", reset: "#np1", forgot: "#lid", sent: "[data-act=login-pass]", key: "#login-key" }[m]).focus(); };
+  let link = ""; // the one-time part of a link from an email
   const setCompany = async (c) => { store.set(COMPANY, c); S.person = ""; try { await enter(); } catch (e) { leave(e.message); } };
 
   $("#login-form").onsubmit = async (e) => {
     e.preventDefault(); const f = e.currentTarget, how = f.dataset.mode, b = $("button.main", f), m = $("#login-msg");
-    if (how === "key" ? !$("#login-key").value.trim() : !$("#lid").value.trim() || !$("#lpw").value) { m.textContent = how === "key" ? "Write the key." : "Write your login ID and password."; return; }
-    if (how === "new" && $("#np1").value !== $("#np2").value) { m.textContent = "The two passwords are not the same."; return; }
+    if (how === "forgot") {
+      if (!$("#lid").value.trim()) { m.textContent = "Write your login ID."; return; }
+      b.disabled = true; m.textContent = "";
+      try { await api("internal-reset", { method: "POST", body: { login_id: $("#lid").value } }); mode("sent"); } catch (err) { m.textContent = err.message; }
+      b.disabled = false; return;
+    }
+    if (how === "reset" ? !$("#np1").value : how === "key" ? !$("#login-key").value.trim() : !$("#lid").value.trim() || !$("#lpw").value) { m.textContent = how === "reset" ? "Write the new password." : how === "key" ? "Write the key." : "Write your login ID and password."; return; }
+    if ((how === "new" || how === "reset") && $("#np1").value !== $("#np2").value) { m.textContent = "The two passwords are not the same."; return; }
     b.disabled = true; m.textContent = "";
     try {
       if (how === "key") store.set(KEY, $("#login-key").value.trim());
+      else if (how === "reset") { store.set(KEY, (await api("internal-reset", { method: "PUT", body: { token: link, new_password: $("#np1").value } })).token); link = ""; }
       else store.set(KEY, (await api("internal-login", { method: "POST", body: { login_id: $("#lid").value, password: $("#lpw").value, ...(how === "new" ? { new_password: $("#np1").value } : {}) } })).token);
       await enter(); f.reset();
     } catch (err) {
@@ -617,7 +635,7 @@
     restore: restoreForm, "add-person": personForm, "add-ai": aiForm, "log-work": logForm,
     "feed-who": async (b) => { S.feedWho = S.feedWho === b.dataset.name ? "" : b.dataset.name; S.feedMax = 60; if (S.feedWho) await allWeb(); draw(); }, "feed-more": async () => { S.feedMax = (S.feedMax || 60) + 60; await allWeb(); draw(); }, "my-password": passwordForm,
     "new-password": (b) => { const u = S.users.find((x) => x.id === b.dataset.id); confirmBox(`New password for ${u.name}?`, "Their old password stops working at once.", "Make new password", async () => { const out = await api("internal-users", { method: "PATCH", params: { id: u.id } }); u.must_change = 1; setTimeout(() => firstPw(`New password for ${u.name}`, out.login_id, out.first_password)); }); },
-    "login-key": () => mode("key"), "login-pass": () => mode("pass"),
+    "login-key": () => mode("key"), "login-pass": () => { $("#login-msg").textContent = ""; mode("pass"); }, "login-forgot": () => { $("#login-msg").textContent = ""; mode("forgot"); }, "my-email": () => emailForm(),
     "remove-person": (b) => { const u = [...S.users, ...S.helpers].find((x) => x.id === b.dataset.id); confirmBox(`Remove ${u.name}?`, u.kind === "ai" ? "Its key stops working at once. Its past work stays here." : "They cannot sign in from now on. Their work stays here.", "Remove", async () => { await api("internal-users", { method: "DELETE", params: { id: u.id } }); S.users = S.users.filter((x) => x !== u); S.helpers = S.helpers.filter((x) => x !== u); }); },
     copy: async (b) => { try { await navigator.clipboard.writeText($("#newkey").textContent); b.textContent = "Copied"; } catch { getSelection().selectAllChildren($("#newkey")); } },
     range: (b) => { S.range = Number(b.dataset.v); S.view = null; draw(); },
@@ -658,5 +676,21 @@
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.id && !dlg.open && Date.now() - S.loadedAt > 12e4) guard(async () => { await loadAll(); S.view = null; if (!dlg.open) draw(); }); });
 
   mode("pass");
-  if (store.get(KEY)) enter().catch((e) => leave(e.status === 401 ? "" : e.message));
+  // A link from one of our emails. The one-time part leaves the address bar at once.
+  async function fromEmail() {
+    const [, what, token] = /^#(reset|confirm)=([\w-]{20,})$/.exec(location.hash) || [];
+    if (!what) return false;
+    window.history.replaceState(null, "", location.pathname);
+    const say = (text) => { if (S.id) toast(text); else $("#login-msg").textContent = text; };
+    try {
+      const out = await api("internal-reset", { method: "PUT", body: { token } });
+      if (out.purpose === "email") { if (S.id) { S.id.reset_email = out.email; draw(); } else if (store.get(KEY)) await enter().catch(() => leave()); toast("Your email is confirmed"); if (!S.id) say("Your email is confirmed. You can log in."); return true; }
+      if (S.id || store.get(KEY)) leave();
+      link = token; $("#lid").value = out.login_id; mode("reset");
+    } catch (err) { if (!S.id && store.get(KEY)) await enter().catch(() => leave()); else if (!S.id) mode("forgot"); say(err.message); }
+    return true;
+  }
+  addEventListener("hashchange", fromEmail);
+  if (/^#(reset|confirm)=/.test(location.hash)) fromEmail();
+  else if (store.get(KEY)) enter().catch((e) => leave(e.status === 401 ? "" : e.message));
 })();

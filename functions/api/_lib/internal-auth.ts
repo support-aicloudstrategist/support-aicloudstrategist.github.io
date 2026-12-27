@@ -12,6 +12,8 @@ export type InternalIdentity = {
   /** Missing for the owner key and for people added before areas existed. */
   access?: Access | null;
   login_id?: string;
+  /** Where links for a new password go. */
+  reset_email?: string;
   /** True for a helper program, so that its work is marked as such. */
   ai?: boolean;
   /** Hash of the signed-in session, so that logging out can end it. */
@@ -69,7 +71,7 @@ export async function authorizeInternal(request: Request, env: InternalAuthEnv):
     const session = await db.prepare("SELECT user_id FROM internal_sessions WHERE token_hash = ? AND expires_at > ?").bind(hash, now).first<{ user_id: string }>().catch(() => null);
     const access = await (session
       ? db.prepare("SELECT * FROM internal_users WHERE id = ? AND must_change = 0 LIMIT 1").bind(session.user_id)
-      : db.prepare("SELECT * FROM internal_users WHERE token_hash = ? LIMIT 1").bind(hash)).first<{ id?: string; login_id?: string | null; kind?: string; name?: string; access?: string | null; role?: InternalRole; companies?: string; status?: string; expires_at?: string }>();
+      : db.prepare("SELECT * FROM internal_users WHERE token_hash = ? LIMIT 1").bind(hash)).first<{ id?: string; login_id?: string | null; reset_email?: string | null; kind?: string; name?: string; access?: string | null; role?: InternalRole; companies?: string; status?: string; expires_at?: string }>();
     const unexpired = Boolean(session) || Boolean(access?.expires_at && Date.parse(access.expires_at) > Date.now());
     let companies: string[] = [];
     try { companies = JSON.parse(access?.companies || "[]"); } catch { companies = []; }
@@ -77,7 +79,7 @@ export async function authorizeInternal(request: Request, env: InternalAuthEnv):
     // A damaged value must not open more than it should.
     if (access?.access) { try { areas = cleanAccess(JSON.parse(access.access)) || {}; } catch { areas = {}; } }
     if (access?.id && access.status === "active" && unexpired && (access.role === "owner" || access.role === "viewer") && Array.isArray(companies)) {
-      return { ok: true, identity: { subject: `user:${access.id}`, role: access.role, companies: companies.map((company) => String(company).toLowerCase()), name: access.name, access: areas, login_id: access.login_id || undefined, ai: access.kind === "ai" || undefined, session: session ? hash : undefined } };
+      return { ok: true, identity: { subject: `user:${access.id}`, role: access.role, companies: companies.map((company) => String(company).toLowerCase()), name: access.name, access: areas, login_id: access.login_id || undefined, reset_email: access.reset_email || undefined, ai: access.kind === "ai" || undefined, session: session ? hash : undefined } };
     }
   }
   if (!ownerToken) {
