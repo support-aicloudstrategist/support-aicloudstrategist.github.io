@@ -28,6 +28,7 @@ html body.inner-page main .gd-cards.is-1 a { justify-content: space-between; }
 /* Service pages: who we are, next to the guide */
 html body.inner-page main .gd-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 64px; align-items: center; }
 html body.inner-page main .gd-split .gd-cards.is-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+html body.inner-page main .gd-split .gd-cards.is-pair li:nth-child(3):last-child { grid-column: 1 / -1; }
 html body.inner-page main .gd-split .gd-cards a { height: 380px; }
 html body.inner-page main .gd-split .gd-cards a::after { background: linear-gradient(rgba(3, 12, 20, .05) 15%, rgba(3, 12, 20, .92) 58%); }
 html body.inner-page main .gd-split .gd-cards b { font-size: 23px; }

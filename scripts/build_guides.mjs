@@ -2,13 +2,14 @@
 // Run from the project root, after build_inner_pages.mjs if that was run: node scripts/build_guides.mjs
 import fs from "node:fs";
 import { guides, services } from "./guides_content.mjs";
-const site = "https://aicloudstrategist.com", V = "20261227e", day = "2026-12-27";
+const site = "https://aicloudstrategist.com", V = "20261227g", day = "2026-12-27";
 // Picture and focus point for each guide.
 const pics = {
   "finops-consultant-or-tool": ["/assets/hero/50.jpg", "50% 45%"], "cloud-cogs-for-the-board": ["/assets/hero/33.jpg", "64% 55%"], "choose-ai-automation-agency": ["/assets/hero/16.jpg", "50% 75%"],
   "ai-chatbot-testing-checklist": ["/assets/hero/55.jpg", "28% 45%"], "ai-agent-security-checklist": ["/assets/hero/8.jpg", "85% 30%"], "ai-monitoring-checklist": ["/assets/hero/101.jpg", "64% 45%"],
   "whatsapp-lead-follow-up": ["/assets/hero/3.jpg", "50% 45%"], "dpdp-readiness-checklist": ["/assets/hero/203.jpg", "80% 30%"], "choose-website-company": ["/assets/hero/2.jpg", "55% 100%", "auto 160%"],
-  "choose-digital-marketing-agency": ["/assets/hero/75-still.jpg", "50% 60%"], "video-ads-from-product-photos": ["/assets/ai-creative-studio/images/ad-wall.jpg", "50% 45%"],
+  "choose-digital-marketing-agency": ["/assets/hero/75-still.jpg", "50% 60%"], "agentic-finops": ["/assets/hero/7.jpg", "72% 25%"], "ai-cost-governance": ["/assets/hero/3.jpg", "50% 45%"], "ai-automation-singapore": ["/assets/hero/2.jpg", "55% 100%", "auto 160%"], "reduce-manual-work": ["/assets/hero/21-still.jpg", "50% 135%", "auto 160%"],
+  "video-ads-from-product-photos": ["/assets/ai-creative-studio/images/ad-wall.jpg", "50% 45%"],
 };
 const text = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
 const attr = (s) => text(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
@@ -80,7 +81,7 @@ for (const g of guides) {
 {
   const url = `${site}/guides/`, desc = "Plain guides on AI, cloud costs, websites, marketing, WhatsApp follow-up, privacy and video ads. Checklists and questions to ask before you pay anyone.";
   const growth = new Set(["whatsapp-lead-follow-up", "dpdp-readiness-checklist", "choose-website-company", "choose-digital-marketing-agency"]);
-  const groups = [["Enterprise AI", guides.filter((g) => g.svc.startsWith("/services/") && !growth.has(g.slug)), "Build AI, test it, protect it and know what it costs.", "is-3"], ["Business growth", guides.filter((g) => growth.has(g.slug)), "Get found, reply on time and earn trust.", "is-4"], ["Creative", guides.filter((g) => g.svc === "/ai-creative-studio/"), "Make people stop and look.", "is-1"]];
+  const groups = [["Enterprise AI", guides.filter((g) => g.svc.startsWith("/services/") && !growth.has(g.slug)), "Build AI, test it, protect it and know what it costs.", "is-4"], ["Business growth", guides.filter((g) => growth.has(g.slug)), "Get found, reply on time and earn trust.", "is-4"], ["Creative", guides.filter((g) => g.svc === "/ai-creative-studio/"), "Make people stop and look.", "is-1"]];
   if (groups.flatMap((x) => x[1]).length !== guides.length) throw new Error("A guide is missing from the list");
   const words = (s) => s.split(" ").map((w, i) => `<span style="--i:${i}">${w}</span>`).join(" ");
   const filmHero = `<section class="fh fh-33 fh--mid" id="hero"><video data-play-in-view muted loop playsinline preload="metadata" poster="/assets/hero/33.jpg?v=20261227a" src="/assets/hero/33.mp4?v=20261227a" aria-hidden="true" tabindex="-1"></video><div class="fh-in"><div class="fh-title"><p class="fh-name">Guides</p><h1><span class="fh-part">${"Read this before you pay anyone.".split(" ").map((w, i) => `<i><b style="--i:${i}">${w}</b></i>`).join(" ")}</span></h1></div><div class="fh-side"><p class="fh-lead">${words("Short checklists and the questions to ask. Use them with us, with someone else or on your own.")}</p></div></div></section>`;

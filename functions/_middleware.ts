@@ -62,6 +62,10 @@ const livePages = [
   "/guides/choose-website-company/",
   "/guides/choose-digital-marketing-agency/",
   "/guides/video-ads-from-product-photos/",
+  "/guides/agentic-finops/",
+  "/guides/ai-cost-governance/",
+  "/guides/ai-automation-singapore/",
+  "/guides/reduce-manual-work/",
 ];
 const unlisted = ["/404", "/google6a1149ba27204462"];
 const assetPrefixes = ["/assets/", "/css/", "/js/", "/api/", "/cdn-cgi/", "/.well-known/"];
@@ -161,10 +165,10 @@ const movedPages: Record<string, string> = {
   "/why/minimize-waste": "/services/cloud-finops/",
   "/aws-cost-optimization": "/services/cloud-finops/",
   "/aws-cost-explorer-alternatives": "/services/cloud-finops/",
-  "/cloud-ai-cost-governance-diagnostic": "/services/cloud-finops/",
+  "/cloud-ai-cost-governance-diagnostic": "/guides/ai-cost-governance/",
   "/cloud-waste-triage": "/services/cloud-finops/",
-  "/cloudability-alternatives": "/services/cloud-finops/",
-  "/prosperops-alternatives": "/services/cloud-finops/",
+  "/cloudability-alternatives": "/guides/agentic-finops/",
+  "/prosperops-alternatives": "/guides/agentic-finops/",
   "/company-details": "/about/",
   "/portfolio": "/",
   "/visibility-methodology": "/growth-control-os/",
@@ -186,9 +190,14 @@ function hiddenTarget(pathname: string): string | null {
   if (!inHiddenSection && lastSegment.includes(".")) return null;
   // Old articles lead to the guide that answers the same question.
   if (/^\/(resources|publications)$/.test(path)) return "/guides/";
+  if (/ai-automation-agency-singapore/.test(path)) return "/guides/ai-automation-singapore/";
+  if (/agentic.*finops|europe-saas-ai-finops/.test(path)) return "/guides/agentic-finops/";
+  if (/ai-cost-governance|llm-gpu|llm-cost|token-cost/.test(path)) return "/guides/ai-cost-governance/";
+  if (/manual-work|accounting-bookkeeping-workflow/.test(path)) return "/guides/reduce-manual-work/";
+  if (/cloud-cogs/.test(path)) return "/guides/cloud-cogs-for-the-board/";
   if (/ai-finops-(vs|allocation)|cloud-cost-tools|cost-management-tools|before-finops-consultant/.test(path)) return "/guides/finops-consultant-or-tool/";
   if (/^\/resources\/.*whatsapp.*follow-?up/.test(path)) return "/guides/whatsapp-lead-follow-up/";
-  if (/dpdp.*(checklist|readiness-assessment)/.test(path)) return "/guides/dpdp-readiness-checklist/";
+  if (/dpdp.*(checklist|readiness-assessment|compliance-for|consultant)/.test(path)) return "/guides/dpdp-readiness-checklist/";
   if (/free-business-review|contact|book|audit$|payments|pricing|roi-|calculator/.test(path)) return "/contact";
   if (/finops|cloud-cost|cloud-ai-economics|cost-efficiency|(aws|azure|google-cloud)-bill/.test(path)) return "/services/cloud-finops/";
   if (/dpdp|privacy|trust|gdpr|hipaa|policykart/.test(path)) return "/trust-compliance/";

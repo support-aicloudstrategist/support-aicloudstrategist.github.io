@@ -51,6 +51,10 @@ Legal name: AICLOUDSTRATEGIST PRIVATE LIMITED (CIN U62020DC2026PTC470945). Langu
 - [How to choose a website company](https://aicloudstrategist.com/guides/choose-website-company/): What to ask a website design company before you pay, what you must own and how to check the finished site on your phone.
 - [How to choose a digital marketing agency](https://aicloudstrategist.com/guides/choose-digital-marketing-agency/): What SEO, ads and social media can really do for a small business, what to ask a digital marketing agency and how to read its report.
 - [How to turn product photos into video ads and reels](https://aicloudstrategist.com/guides/video-ads-from-product-photos/): Turn product photos into AI video ads and reels: which photos to send, how to plan 15 seconds and what to check before you pay for ads.
+- [Agentic FinOps, explained simply](https://aicloudstrategist.com/guides/agentic-finops/): What agentic FinOps means, how it differs from traditional FinOps, what an agent may change alone and how to compare agentic FinOps platforms.
+- [How to keep AI costs under control](https://aicloudstrategist.com/guides/ai-cost-governance/): How to control AI costs: who owns the spend, cost per useful result, budgets and alerts, and ways to lower LLM, token and GPU costs.
+- [AI automation for Singapore businesses](https://aicloudstrategist.com/guides/ai-automation-singapore/): How to choose an AI automation agency in Singapore or a remote one: first tasks to automate, questions about data and PDPA, and what to check.
+- [Too much manual work? Start here](https://aicloudstrategist.com/guides/reduce-manual-work/): Too much manual IT or office work? Find the tasks that waste the most time, choose what to automate first and know what to leave to people.
 
 ## Company and contact
 
