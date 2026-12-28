@@ -40,7 +40,7 @@ export const onRequestPost: PagesFunction<UsersEnv> = async ({ request, env }) =
   const role: InternalRole = !ai && body?.role === "owner" ? "owner" : "viewer";
   const companies = Array.from(new Set((Array.isArray(body?.companies) ? body.companies : ["aics"]).map((company: unknown) => clean(company, 40).toLowerCase()).filter((company: string) => ["aics", "dst"].includes(company)))) as string[];
   const access = role === "owner" ? null : cleanAccess(body?.access);
-  if (access && !Object.keys(access).length) return json({ ok: false, code: "invalid_user", error: "Choose at least one part this person can see." }, 400);
+  if (!ai && access && !Object.keys(access).length) return json({ ok: false, code: "invalid_user", error: "Choose at least one part this person can see." }, 400);
   if (!ai && !validLogin(loginId)) return json({ ok: false, code: "invalid_user", error: "The login ID needs at least 3 small letters or numbers, without spaces." }, 400);
   if (!name || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) || !companies.length) return json({ ok: false, code: "invalid_user", error: "Name, a correct email and at least one company are required." }, 400);
   const password = firstPassword();

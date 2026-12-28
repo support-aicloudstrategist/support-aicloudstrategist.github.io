@@ -73,6 +73,7 @@
     sales: { t: "Sales", d: "Customers and tasks. No money, no projects.", a: { customers: "edit", tasks: "edit", website: "view", files: "view" } },
     delivery: { t: "Project work", d: "Projects, tasks and files. No money, no new customers.", a: { projects: "edit", tasks: "edit", files: "edit" } },
     accounts: { t: "Accounts", d: "Money and tasks. Can look up customers.", a: { money: "edit", customers: "view", tasks: "edit", files: "view" } },
+    log: { t: "Only write down its work", d: "Adds lines to Activity. Cannot open or change anything.", a: {}, ai: true },
     view: { t: "Only look", d: "Sees every page, changes nothing.", a: { customers: "view", projects: "view", money: "view", tasks: "view", website: "view", files: "view" } },
   };
   const jobOf = (u) => {
@@ -522,8 +523,27 @@
       catch (err) { msg.textContent = err.message; btn.disabled = false; }
     };
   }
+  // What the AI is asked to do with its key. It is sent to the AI as one message.
+  const aiNote = (key) => `Please connect to our office dashboard, so that your work shows in Activity.
+
+Each time you finish a job for AICloudStrategist, send one request:
+
+POST ${location.origin}/api/internal-activity?company=${S.company}
+Authorization: Bearer ${key}
+Content-Type: application/json
+
+{"what": "One short, plain sentence about what you did", "where": "Such as Telegram, LinkedIn or email"}
+
+Rules:
+1. Keep the key in your private settings. Never put it in a file on GitHub or in a message.
+2. Write only what really happened. "what" can have up to 300 letters.
+3. No passwords, no private details of customers, no personal work.
+4. Leave out changes you push to GitHub. They show by themselves.
+5. This also covers work you start on your own, such as scheduled jobs. A job that found nothing to do needs no line.
+
+The answer 201 means it is saved. Save these steps so you remember them in every new chat. Now add one line for each job you finished today, and tell me when it is done.`;
   function aiForm() {
-    show(dHead("Add AI helper") + `<form class="form" id="edit" novalidate><label class="f" for="an">Name<input id="an" name="name" maxlength="60" required><small>Such as Claude or Hermes</small></label><fieldset class="jobs"><legend>What may it do here?</legend>${Object.entries(JOBS).filter(([k]) => k !== "owner").map(([k, j]) => `<label><input type="radio" name="job" value="${k}"${k === "view" ? " checked" : ""}><span><b>${j.t}</b><small>${j.d}</small></span></label>`).join("")}</fieldset><p class="msg" role="alert"></p><div class="acts"><button class="btn main">Add AI helper</button></div></form>`);
+    show(dHead("Add AI helper") + `<form class="form" id="edit" novalidate><label class="f" for="an">Name<input id="an" name="name" maxlength="60" required><small>Such as Claude or Hermes</small></label><fieldset class="jobs"><legend>What may it do here?</legend>${Object.entries(JOBS).filter(([k]) => k !== "owner").sort(([a], [b]) => (b === "log") - (a === "log")).map(([k, j]) => `<label><input type="radio" name="job" value="${k}"${k === "log" ? " checked" : ""}><span><b>${j.t}</b><small>${j.d}</small></span></label>`).join("")}</fieldset><p class="msg" role="alert"></p><div class="acts"><button class="btn main">Add AI helper</button></div></form>`);
     $("#edit").onsubmit = async (e) => {
       e.preventDefault(); const el = e.currentTarget, f = new FormData(el), msg = $(".msg", el), btn = $(".btn.main", el);
       if (!String(f.get("name")).trim()) { msg.textContent = "Please write a name."; return; }
@@ -531,7 +551,8 @@
       try {
         const out = await api("internal-users", { method: "POST", body: { kind: "ai", name: f.get("name"), access: JOBS[f.get("job")].a, companies: [S.company] } });
         S.helpers.unshift(out.user); draw();
-        show(dHead(`${out.user.name} is added`) + `<p>This is its key. You see it only once, so copy it now and put it only in the settings of this AI. It works for one year.</p><code class="code" id="newkey">${esc(out.access_key)}</code><button class="btn main" data-act="copy">Copy key</button>`);
+        if (f.get("job") === "log") show(dHead(`${out.user.name} is added`) + `<p>Copy this message and send it to ${esc(out.user.name)}. You see it only once. The key in it can only add lines to Activity, and it works for one year.</p><pre class="code" id="newkey">${esc(aiNote(out.access_key))}</pre><button class="btn main" data-act="copy">Copy message</button>`);
+        else show(dHead(`${out.user.name} is added`) + `<p>This is its key. You see it only once, so copy it now and put it only in the settings of this AI. It works for one year.</p><code class="code" id="newkey">${esc(out.access_key)}</code><button class="btn main" data-act="copy">Copy key</button>`);
       } catch (err) { msg.textContent = err.message; btn.disabled = false; }
     };
   }
@@ -546,7 +567,7 @@
     };
   }
   function personForm() {
-    show(dHead("Add person") + `<form class="form" id="edit" novalidate><label class="f" for="pn">Name<input id="pn" name="name" maxlength="100" required></label><label class="f" for="pl">Login ID<input id="pl" name="login" maxlength="40" autocapitalize="none" autocomplete="off" spellcheck="false" required><small>Small letters, such as their first name</small></label><label class="f" for="pe">Email<input id="pe" name="email" type="email" maxlength="160"><small>You can leave this empty</small></label><fieldset class="jobs"><legend>What is their job here?</legend>${Object.entries(JOBS).map(([k, j]) => `<label><input type="radio" name="job" value="${k}"${k === "view" ? " checked" : ""}><span><b>${j.t}</b><small>${j.d}</small></span></label>`).join("")}</fieldset><label class="f" for="pc">Company<select id="pc" name="company"><option value="aics">${COMPANIES.aics}</option><option value="dst">${COMPANIES.dst}</option><option value="both">Both</option></select></label><p class="msg" role="alert"></p><div class="acts"><button class="btn main">Add person</button></div></form>`);
+    show(dHead("Add person") + `<form class="form" id="edit" novalidate><label class="f" for="pn">Name<input id="pn" name="name" maxlength="100" required></label><label class="f" for="pl">Login ID<input id="pl" name="login" maxlength="40" autocapitalize="none" autocomplete="off" spellcheck="false" required><small>Small letters, such as their first name</small></label><label class="f" for="pe">Email<input id="pe" name="email" type="email" maxlength="160"><small>You can leave this empty</small></label><fieldset class="jobs"><legend>What is their job here?</legend>${Object.entries(JOBS).filter(([, j]) => !j.ai).map(([k, j]) => `<label><input type="radio" name="job" value="${k}"${k === "view" ? " checked" : ""}><span><b>${j.t}</b><small>${j.d}</small></span></label>`).join("")}</fieldset><label class="f" for="pc">Company<select id="pc" name="company"><option value="aics">${COMPANIES.aics}</option><option value="dst">${COMPANIES.dst}</option><option value="both">Both</option></select></label><p class="msg" role="alert"></p><div class="acts"><button class="btn main">Add person</button></div></form>`);
     $("#edit").onsubmit = async (e) => {
       e.preventDefault(); const el = e.currentTarget, f = new FormData(el), msg = $(".msg", el), btn = $(".btn.main", el), j = JOBS[f.get("job")];
       if (!String(f.get("name")).trim() || !String(f.get("login")).trim() || !$("#pe").checkValidity()) { msg.textContent = "Please write a name and a login ID, and check the email."; return; }
