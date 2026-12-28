@@ -156,6 +156,8 @@ const movedPages: Record<string, string> = {
   "/company": "/about/#company",
   "/data-handling": "/about/#data-safety",
   "/request-fit-review": "/contact",
+  "/request-fit-review/fit-review-answer-card.json": "/contact",
+  "/pricing/pricing-answer-card.json": "/contact",
   "/thank-you": "/contact",
   "/scope-and-limits": "/about/",
   "/llms-full.txt": "/llms.txt",
